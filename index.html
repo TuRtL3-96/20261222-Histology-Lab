@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>高醫組織學實驗第三次｜跑台全能混考系統 (263題+PK+先備觀念)</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface2: #273549;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --radius: 14px;
+}
+body.light {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface2: #f1f5f9;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent2: #4f46e5;
+  --green: #059669;
+  --yellow: #d97706;
+  --red: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+body.light .topbar { background: rgba(255, 255, 255, 0.94); }
+.brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.brand span { color: var(--accent); }
+.nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab-btn {
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 999px; font-size: 0.86rem; cursor: pointer; font-weight: 600;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+body.light .tab-btn.active { color: #ffffff; }
+.theme-btn {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+}
+.container { max-width: 1120px; margin: 0 auto; padding: 18px 14px 60px; }
+.view { display: none; }
+.view.active { display: block; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+}
+.controls-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
+}
+.btn {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+  transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+body.light .btn-primary { color: #fff; }
+.btn-green { background: var(--green); color: #0f172a; border-color: var(--green); }
+.btn-red { background: rgba(248,113,113,0.18); color: var(--red); border-color: var(--red); }
+.btn-gemini { background: linear-gradient(135deg, #2563eb, #9333ea); color: #fff; border: none; }
+.btn-gemini:hover { opacity: 0.92; }
+select, input[type="text"], textarea {
+  background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+  padding: 9px 12px; border-radius: 10px; font-size: 0.95rem; outline: none;
+}
+select:focus, input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+
+.stats-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; font-size: 0.85rem; color: var(--muted);
+}
+.pill {
+  background: var(--surface2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-weight: 600;
+}
+.pill.good { color: var(--green); border-color: rgba(52,211,153,0.4); }
+.pill.bad { color: var(--red); border-color: rgba(248,113,113,0.4); }
+.pill.warn { color: var(--yellow); border-color: rgba(251,191,36,0.4); }
+
+.quiz-grid {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start;
+}
+@media (max-width: 820px) { .quiz-grid { grid-template-columns: 1fr; } }
+
+.img-stage {
+  background: #020617; border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; position: relative; min-height: 280px;
+  display: flex; align-items: center; justify-content: center; cursor: zoom-in;
+}
+.img-stage img { max-width: 100%; max-height: 520px; object-fit: contain; display: block; }
+.img-error {
+  padding: 24px; text-align: center; color: var(--yellow); font-size: 0.9rem;
+}
+.img-badge {
+  position: absolute; top: 10px; left: 10px; background: rgba(15,23,42,0.82);
+  color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;
+}
+.zoom-tip {
+  position: absolute; bottom: 8px; right: 10px; background: rgba(15,23,42,0.75);
+  color: #cbd5e1; padding: 2px 8px; border-radius: 6px; font-size: 0.74rem;
+}
+
+.input-row { display: flex; gap: 8px; margin: 10px 0; }
+.input-row input { flex: 1; font-size: 1rem; }
+
+.hint-box {
+  background: var(--surface2); border-left: 3px solid var(--accent);
+  padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 0.9rem;
+}
+.result-box {
+  margin-top: 12px; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface2);
+}
+.result-box.correct { border-color: var(--green); background: rgba(52,211,153,0.1); }
+.result-box.half { border-color: var(--yellow); background: rgba(251,191,36,0.1); }
+.result-box.wrong { border-color: var(--red); background: rgba(248,113,113,0.1); }
+
+.organ-banner {
+  display: inline-block; background: rgba(56,189,248,0.16); color: var(--accent);
+  border: 1px solid rgba(56,189,248,0.4); padding: 4px 10px; border-radius: 8px;
+  font-weight: 700; font-size: 0.88rem; margin: 6px 0 8px;
+}
+.ans-title { font-size: 1.25rem; font-weight: 800; color: var(--text); margin: 4px 0; }
+.step-list { list-style: none; margin: 8px 0; }
+.step-list li { margin-bottom: 6px; font-size: 0.9rem; }
+.step-tag {
+  display: inline-block; background: var(--accent2); color: #fff; font-size: 0.72rem;
+  font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-right: 6px;
+}
+.others-box {
+  margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 0.86rem;
+}
+.chip {
+  display: inline-block; background: var(--surface); border: 1px solid var(--border);
+  padding: 2px 8px; border-radius: 6px; margin: 3px 4px 0 0; font-size: 0.8rem;
+}
+.warn-alert {
+  margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+  background: rgba(248,113,113,0.14); color: var(--red); font-size: 0.85rem; font-weight: 600;
+}
+
+/* PK Grid */
+.pk-group { margin-bottom: 22px; }
+.pk-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 12px; }
+.pk-item {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.pk-item img { width: 100%; height: 220px; object-fit: cover; background: #020617; cursor: zoom-in; display: block; }
+.pk-body { padding: 12px; }
+.pk-label { font-weight: 800; font-size: 0.98rem; color: var(--accent); margin-bottom: 6px; }
+.pk-hidden { filter: blur(8px); user-select: none; cursor: pointer; }
+.pk-hidden:hover { filter: blur(5px); }
+
+/* Tables & Guide */
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--surface2); color: var(--accent); font-weight: 700; }
+.guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.guide-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+.guide-card h4 { color: var(--accent); margin-bottom: 6px; font-size: 0.98rem; }
+
+/* Gallery */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.g-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.g-card img { width: 100%; height: 180px; object-fit: cover; background: #020617; cursor: zoom-in; }
+.g-body { padding: 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* Modal */
+.modal {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(2, 6, 23, 0.92); align-items: center; justify-content: center; padding: 16px;
+}
+.modal.open { display: flex; }
+.modal img { max-width: 96vw; max-height: 90vh; object-fit: contain; border-radius: 8px; }
+.modal-close {
+  position: fixed; top: 16px; right: 20px; background: #ef4444; color: #fff;
+  border: none; border-radius: 999px; width: 38px; height: 38px; font-size: 1.2rem; cursor: pointer;
+}
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: #0f172a; color: #fff; border: 1px solid var(--accent);
+  padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 1000;
+}
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">🔬 高醫組織實三 <span>跑台全能混考</span></div>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('quiz')">🎯 跑台混考</button>
+    <button class="tab-btn" onclick="switchTab('pk')">⚔️ 易混淆PK</button>
+    <button class="tab-btn" onclick="switchTab('basics')">📖 先備觀念</button>
+    <button class="tab-btn" onclick="switchTab('m113')">🏛️ M113真題</button>
+    <button class="tab-btn" onclick="switchTab('browse')">🖼️ 263題帶讀</button>
+    <button class="tab-btn" onclick="switchTab('sync')">🔄 錯題與同步</button>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀️ 淺色</button>
+</div>
+
+<div class="container">
+
+<!-- ==================== VIEW 1: QUIZ ==================== -->
+<div id="view-quiz" class="view active">
+  <div class="card">
+    <div class="controls-bar">
+      <select id="modeSelect" onchange="startQuiz()">
+        <option value="mock25">🔥 25題模擬跑台（真實配額 4+4+4+5+4+4）</option>
+        <option value="all">🎲 全範圍 263 題隨機混考</option>
+        <option value="wrong">🚨 只刷錯題本（答對自動移出）</option>
+        <option value="skin">皮膚系統 (49題)</option>
+        <option value="resp">呼吸系統 (52題)</option>
+        <option value="male">男性生殖系統 (49題)</option>
+        <option value="female">女性生殖系統 (47題)</option>
+        <option value="urinary">泌尿系統 (30題)</option>
+        <option value="endo">內分泌系統 (36題)</option>
+      </select>
+      <button class="btn btn-primary" onclick="startQuiz()">🔀 重新抽題</button>
+      <button class="btn" id="studyTypeBtn" onclick="toggleAnswerMode()">⌨️ 目前：英文填空批改</button>
+    </div>
+
+    <div class="stats-strip">
+      <span class="pill" id="qProgress">題號 1 / 25</span>
+      <span class="pill good" id="qCorrect">答對 0</span>
+      <span class="pill warn" id="qHalf">半對 0</span>
+      <span class="pill bad" id="qWrongCount">錯題本 0 題</span>
+      <span class="pill" id="qTimer" style="display:none;">⏱️ 00:00</span>
+    </div>
+
+    <div id="quizEmptyMsg" style="display:none; padding:30px; text-align:center;">
+      <h3>🎉 目前錯題本是空的！</h3>
+      <p style="color:var(--muted); margin:8px 0 14px;">太棒了，沒有待複習的錯題，切換成「25題模擬跑台」或「全範圍混考」繼續衝刺吧。</p>
+      <button class="btn btn-primary" onclick="document.getElementById('modeSelect').value='mock25'; startQuiz();">開始 25 題模擬跑台</button>
+    </div>
+
+    <div id="quizMain" class="quiz-grid">
+      <div>
+        <div class="img-stage" onclick="openModal(currentCard().img)">
+          <span class="img-badge" id="cardBadge">#1</span>
+          <img id="quizImg" src="" alt="組織學切片" onerror="handleImgError(this)">
+          <div id="quizImgErr" class="img-error" style="display:none;">
+            ⚠️ 找不到圖片 <code id="missingPath"></code><br>
+            請確認已執行 <code>copy_images.ps1</code> 並將圖片上傳至 <code>images/</code> 資料夾。
+          </div>
+          <span class="zoom-tip">🔍 點擊放大</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:10px; gap:8px;">
+          <button class="btn" onclick="prevCard()">⬅️ 上一題</button>
+          <button class="btn btn-red" id="bookmarkBtn" onclick="toggleWrongManual()">⭐ 加入/移出錯題本</button>
+          <button class="btn btn-primary" onclick="nextCard()">下一題 ➡️</button>
+        </div>
+      </div>
+
+      <div>
+        <div id="typingArea">
+          <div style="font-size:0.88rem; color:var(--muted); margin-bottom:4px;">請輸入英文專有名詞（Enter 送出，套用高醫 0 分／半對標準）：</div>
+          <div class="input-row">
+            <input type="text" id="ansInput" placeholder="例：Sebaceous gland / Macula densa" autocomplete="off" onkeydown="if(event.key==='Enter') checkAnswer()">
+            <button class="btn btn-primary" onclick="checkAnswer()">送出</button>
+          </div>
+        </div>
+        <div id="flipArea" style="display:none; margin-bottom:10px;">
+          <button class="btn btn-primary" style="width:100%; justify-content:center; padding:12px;" onclick="revealAnswer()">👁️ 翻牌看器官、答案與 3 步推導</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn" onclick="showHint(0)">💡 Step 1 提示（低倍鎖器官）</button>
+          <button class="btn" onclick="showHint(1)">🔍 Step 2 提示（特徵排除）</button>
+          <button class="btn" onclick="revealAnswer()">👁️ 直接看詳解</button>
+        </div>
+
+        <div id="hintContainer"></div>
+
+        <div id="resultContainer" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 2: PK ==================== -->
+<div id="view-pk" class="view">
+  <div class="card">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+      <div>
+        <h2>⚔️ 7 大易混淆雙胞胎切片 PK 區</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">把最常跨系統看錯的真實切片左右並排，直接比出 1 秒分開的死特徵。</p>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" id="pkBlindBtn" onclick="togglePkBlind()">🙈 開啟遮名盲測 PK</button>
+        <button class="btn" onclick="renderPK(true)">🔀 打亂左右順序</button>
+      </div>
+    </div>
+    <div id="pkContainer"></div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 3: BASICS ==================== -->
+<div id="view-basics" class="view">
+  <div class="card">
+    <h2 style="margin-bottom:8px;">📖 看片先備觀念：3 秒先鎖器官，再認箭頭</h2>
+    <p style="color:var(--muted); margin-bottom:14px;">前 3 秒絕對不要盯著箭頭看！先看整張圖的大背景形狀（五大視覺派別），把範圍瞬間縮到 1 個器官。</p>
+
+    <h3 style="margin:14px 0 8px; color:var(--accent);">一、五大視覺派別（第一眼看形狀）</h3>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h4>1. 整片泡泡、網子或洞</h4>
+        <ul style="padding-left:18px; font-size:0.88rem;">
+          <li>白色蕾絲網＋紫色軟骨片 → <b>肺臟 (Bronchus / Bronchiole)</b></li>
+          <li>圓泡泡塞滿「均勻橘粉紅果凍」 → <b>甲狀腺 (Thyroid)</b></li>
+          <li>圓泡泡裡有大圓球（卵子）或大空腔 → <b>卵巢 (Ovary)</b></li>
+          <li>空白脂肪＋被厚粉紅 Septa 切塊的紫團（無表皮） → <b>乳腺</b></li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>2. 密密麻麻一堆小圓管</h4>
+        <ul style="padding-left:18px; font-size:0.88rem;">
+          <li>管間夾「毛線球（腎絲球）」或平行條紋 → <b>腎臟 (Kidney)</b></li>
+          <li>大圓管厚壁、內堆同心圓深紫小點 → <b>睪丸 (Testis)</b></li>
+          <li>圓滾滾整齊管腔＋超長靜纖毛 → <b>副睪 (Epididymis)</b></li>
+          <li>管腔內緣高低不平像鋸齒／星星 → <b>輸出小管 (Efferent tubules)</b></li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>3. 單一大管腔／最外層有邊界</h4>
+        <ul style="padding-left:18px; font-size:0.88rem;">
+          <li>深紫波浪表皮＋角質層＋毛囊／洋蔥小體 → <b>皮膚 (Skin)</b></li>
+          <li>管壁三層平滑肌厚到誇張＋極小星洞 → <b>輸精管 (Ductus deferens)</b></li>
+          <li>移形上皮（圓頂傘狀細胞） → <b>輸尿管（星腔薄肌）/ 膀胱（厚亂肌）</b></li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>4. 粉紅色皺褶迷宮</h4>
+        <ul style="padding-left:18px; font-size:0.88rem;">
+          <li>夾厚粉紅肉質間質＋同心圓結石 → <b>攝護腺 (Prostate gland)</b></li>
+          <li>無結石、極薄間質、超密集細皺褶 → <b>儲精囊 (Seminal vesicle)</b></li>
+          <li>單一管腔、極長樹枝迷宮＋纖毛/Peg cell → <b>輸卵管 (Oviduct)</b></li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h4>5. 整片實心紫紅肉塊（零管腔）</h4>
+        <ul style="padding-left:18px; font-size:0.88rem;">
+          <li>明顯千層蛋糕色階分層 → <b>腎上腺 (Adrenal gland)</b></li>
+          <li>低倍「深紅前葉＋淺白後葉」陰陽雙色 → <b>腦下垂體 (Pituitary)</b></li>
+          <li>整片紫點冒出超大深紫黑石頭（腦砂） → <b>松果體 (Pineal gland)</b></li>
+          <li>滿場均勻大顆淡粉紅多角形肥肉 → <b>黃體 (Corpus luteum)</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:20px 0 8px; color:var(--accent);">二、管狀與腺體秒分對照表</h3>
+    <table>
+      <tr><th>分組</th><th>代表構造</th><th>1 秒分開的死特徵</th></tr>
+      <tr><td><b>巨無霸大管子</b><br>(多層厚壁)</td><td>氣管 / 支氣管<br>輸精管<br>輸尿管</td><td>有紫藍透明軟骨＝氣管(C形) / 支氣管(軟骨板)<br>超厚 3 層平滑肌＋靜纖毛＝輸精管<br>海星腔＋移形上皮傘狀細胞＋薄肌＝輸尿管</td></tr>
+      <tr><td><b>迷你小管群</b><br>(單層細胞薄壁)</td><td>集尿管 (CD)<br>細支氣管<br>副睪 / 輸出小管</td><td>鄰居全是腎小管＋細胞側邊界線像鉛筆描過＝Collecting duct<br>鄰居是白色蕾絲肺泡＋無軟骨＝Bronchiole<br>圓滑腔＋長靜纖毛＝Epididymis；鋸齒星腔＝Efferent tubule</td></tr>
+      <tr><td><b>皮膚三大腺體</b><br>(鄰居為真皮/毛囊)</td><td>皮脂腺<br>小汗腺 (Eccrine)<br>大汗腺 (Apocrine)</td><td>根本沒空洞！毛囊旁整袋淡白肥皂泡＝Sebaceous gland<br>真皮深處緊密小腔圓管＋深紫雙層導管＝Eccrine sweat gland<br>管腔超級寬大如圓湖＋亮紅頂漿分泌物＝Apocrine sweat gland</td></tr>
+    </table>
+
+    <h3 style="margin:20px 0 8px; color:var(--accent);">三、特殊染色與 H&E 四大色系雷達</h3>
+    <table>
+      <tr><th>顏色／染法</th><th>對應切片與必考目標</th></tr>
+      <tr><td><b>特殊染色</b></td><td>• <b>黃褐／茶色 (IHC)</b>：皮膚神經受器 (Free nerve ending / Meissner's)<br>• <b>深藍膠原＋紅核 (Mallory)</b>：皮膚 Scalp、睪丸 Testis<br>• <b>藍紫蕾絲網 (AZAN)</b>：肺臟 Lung<br>• <b>灰黑高對比 (Iron hematoxylin)</b>：睪丸各期精子、游離精子抹片</td></tr>
+      <tr><td><b>鮮紅／亮粉紅 (嗜酸)</b></td><td>腦下垂體 Acidophil、甲狀腺 Colloid、副甲狀腺 Oxyphil cell、後葉 Herring body、腎 PCT、卵巢 Zona pellucida、黃體 Granulosa lutein cell、厚皮 Stratum lucidum、大汗腺分泌物</td></tr>
+      <tr><td><b>深紫／紫黑 (嗜鹼/鈣化)</b></td><td>松果體 Brain sand、腦下垂體 Basophil、副甲狀腺 Chief cell、表皮 Stratum granulosum (藍顆粒)、汗腺深紫 Duct、透明軟骨、支氣管 Serous acinus、腎 Macula densa</td></tr>
+      <tr><td><b>淡白／泡沫 (脂質/黏液)</b></td><td>腦下垂體 Chromophobe、後葉 Pars nervosa、甲狀腺 Parafollicular cell、腎上腺 Zona fasciculata、皮脂腺、支氣管 Mucus acinus / Goblet cell、腎 Collecting duct / DCT</td></tr>
+      <tr><td><b>棕褐／褐黃 (天然色素)</b></td><td>表皮基底層 Melanin、腎上腺 Zona reticularis (脂褐質)</td></tr>
+    </table>
+
+    <h3 style="margin:20px 0 8px; color:var(--red);">四、高醫師長 0 分／半對扣分鐵律（考前必看！）</h3>
+    <div class="guide-grid">
+      <div class="guide-card" style="border-color:rgba(248,113,113,0.5);">
+        <h4 style="color:var(--red);">❌ 一字之差直接 0 分</h4>
+        <ul style="padding-left:18px; font-size:0.86rem;">
+          <li><code>mucosa</code> 寫成 <code>mucous</code>（黏液）→ <b>0 分</b></li>
+          <li><code>Kidney</code> 寫成 <code>renal</code> → <b>0 分</b></li>
+          <li><code>Granulosa</code> 與 <code>Glomerulosa</code> 寫反 → <b>0 分</b></li>
+          <li><code>Myoepithelial cell</code> 寫成 <code>myoid cell</code> → <b>0 分</b></li>
+          <li><code>Efferent</code> 寫成 <code>afferent</code> → <b>0 分</b></li>
+          <li><code>Macula densa</code> 寫成 <code>medulla densa</code> → <b>0 分</b></li>
+          <li><code>Herring body</code> 寫成 <code>Herring cell</code> → <b>0 分</b></li>
+          <li><code>Granulosa lutein cell</code> 漏寫 <code>lutein</code> → <b>0 分</b></li>
+          <li><code>Leydig cell</code> 只寫 <code>interstitial cell</code> → <b>0 分</b></li>
+        </ul>
+      </div>
+      <div class="guide-card" style="border-color:rgba(251,191,36,0.5);">
+        <h4 style="color:var(--yellow);">⚠️ 漏寫單位字＝只拿半對</h4>
+        <ul style="padding-left:18px; font-size:0.86rem;">
+          <li>漏寫 <code>gland</code>：Sebaceous / Apocrine sweat / Pineal / Thyroid</li>
+          <li>漏寫 <code>corpuscle</code>：Pacinian / Meissner's</li>
+          <li>漏寫 <code>stratum</code> / <code>zona</code> / <code>tubule</code></li>
+          <li><code>Pseudostratified columnar ciliated epithelium</code> 漏 <code>columnar</code></li>
+          <li><code>Type I alveolar cell</code> 漏 <code>Type I</code> 或 <code>alveolar cell</code></li>
+          <li><code>Pampiniform plexus</code> 寫 <code>testicular vein</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 4: M113 ==================== -->
+<div id="view-m113" class="view">
+  <div class="card">
+    <h2 style="margin-bottom:6px;">🏛️ M113 去年真實考古題（30 題）＋ 今年輪換預測</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:14px;">整理自《組織實第三次.pdf》P.11–40（Exam2 皮膚呼吸 10 題 ＋ Exam3 生殖泌尿內分泌 20 題），並標出今年最危險的對偶輪換。</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>題號</th><th>系統 / 器官</th><th>標準答案</th><th>判讀重點與今年輪換防雷</th></tr></thead>
+        <tbody id="m113Body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 5: BROWSE ==================== -->
+<div id="view-browse" class="view">
+  <div class="card">
+    <div class="controls-bar">
+      <select id="browseSys" onchange="renderBrowse()">
+        <option value="all">全部 263 題</option>
+        <option value="skin">皮膚系統 (49)</option>
+        <option value="resp">呼吸系統 (52)</option>
+        <option value="male">男性生殖 (49)</option>
+        <option value="female">女性生殖 (47)</option>
+        <option value="urinary">泌尿系統 (30)</option>
+        <option value="endo">內分泌系統 (36)</option>
+      </select>
+      <input type="text" id="browseSearch" placeholder="搜尋關鍵字（如 Sertoli、lutein、腎臟）" oninput="renderBrowse()" style="flex:1; min-width:200px;">
+      <span class="pill" id="browseCount">顯示 263 題</span>
+    </div>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </div>
+</div>
+
+<!-- ==================== VIEW 6: SYNC & WRONG BOOK ==================== -->
+<div id="view-sync" class="view">
+  <div class="card">
+    <h2>🚨 錯題本快速管理</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">凡是答錯、半對或手動標記的題目都會收進這裡；進入「只刷錯題本」模式答對後就會自動移出。</p>
+    <div class="controls-bar">
+      <button class="btn btn-primary" onclick="document.getElementById('modeSelect').value='wrong'; switchTab('quiz'); startQuiz();">🔥 立刻開始只刷錯題本</button>
+      <button class="btn btn-red" onclick="clearWrongBook()">🗑️ 清空錯題本</button>
+    </div>
+    <div id="wrongListBox" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
+    <h2>🔄 跨裝置同步（電腦 ↔ 手機 3 秒搬運錯題）</h2>
+    <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">因為 GitHub Pages 是純靜態網站，錯題存在各裝置瀏覽器裡。換裝置時按「產生並複製進度碼」，貼到另一台裝置按「匯入」即可瞬間同步！</p>
+    <div class="controls-bar">
+      <button class="btn btn-primary" onclick="exportSyncCode()">📤 產生並複製進度碼</button>
+      <button class="btn btn-green" onclick="importSyncCode()">📥 匯入下方進度碼</button>
+    </div>
+    <textarea id="syncText" rows="3" style="width:100%; margin-top:8px; font-family:monospace; font-size:0.82rem;" placeholder="按「產生並複製進度碼」會出現在這裡；或把另一台裝置的進度碼貼進來按「匯入」。"></textarea>
+  </div>
+</div>
+
+</div>
+
+<!-- ZOOM MODAL -->
+<div class="modal" id="imgModal" onclick="closeModal()">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <img id="modalImg" src="" alt="放大切片">
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const CARDS = [{"id": "skin_01", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_01.png", "origFile": "skin1.png", "ans": "Stratum spinosum", "accepts": ["Stratum spinosum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於表皮中層、厚度最厚，多角形細胞之間可見棘狀突起（Desmosome）。", "表皮最厚的多角形有棘層 → Stratum spinosum。"], "others": ["Desmosome (細胞間橋)", "Stratum granulosum", "Stratum basale"], "warn": "漏寫 Stratum 給半對。"}, {"id": "skin_02", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_02.png", "origFile": "skin2.png", "ans": "Stratum basale", "accepts": ["Stratum basale"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼基底膜與真皮交界的「最底層單層立方／柱狀細胞」。", "細胞核深染、緊靠真皮乳頭交界，常含棕褐色黑色素顆粒 → Stratum basale。"], "others": ["Melanin (棕褐顆粒)", "Papillary layer (緊貼下方)"], "warn": "注意拼字 Stratum（不是 Struatum），漏寫 Stratum 給半對。"}, {"id": "skin_03", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_03.png", "origFile": "skin3.png", "ans": "Stratum corneum", "accepts": ["Stratum corneum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "看表皮最外側無細胞核、呈層狀剝落的粉紅角質帶（厚皮極厚、薄皮較薄）。", "確認箭頭指在最外層角質帶 → Stratum corneum。"], "others": ["Stratum lucidum (僅厚皮)", "Stratum granulosum (深藍顆粒)", "Stratum spinosum", "Stratum basale"], "warn": "漏寫 Stratum 只給半對，寫成 lamina 全錯。"}, {"id": "skin_04", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_04.png", "origFile": "skin4.png", "ans": "Papillary layer", "accepts": ["Papillary layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "表皮正下方向上凸起（Dermal papillae）的疏鬆結締組織層。", "套用口訣「扣除血管後，細胞核密度高、纖維較細淡」→ Papillary layer。"], "others": ["Reticular layer (下方粗粉紅膠原)", "Meissner's corpuscle (位在此層)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_05", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_05.png", "origFile": "skin5.png", "ans": "Sebaceous gland", "accepts": ["Sebaceous gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "直接附著在毛囊旁的梨形囊袋，整團實心、完全沒有空心管腔。", "裡面塞滿淡白透明、像肥皂泡般的油脂細胞（Holocrine）→ Sebaceous gland。"], "others": ["Hair follicle", "Arrector pili muscle (旁斜行平滑肌)"], "warn": "漏寫 gland 只給半對！歷屆重複 8 次以上鐵盤題。"}, {"id": "skin_06", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_06.png", "origFile": "skin6.png", "ans": "Arrector pili muscle", "accepts": ["Arrector pili muscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "在毛囊與皮脂腺旁邊尋找一條斜行走向的粉紅平滑肌束。", "連接毛囊與真皮乳頭層、擠壓皮脂腺的平滑肌 → Arrector pili muscle。"], "others": ["Sebaceous gland", "Hair follicle"], "warn": ""}, {"id": "skin_07", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_07.png", "origFile": "skin7.png", "ans": "Epidermis", "accepts": ["Epidermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Epidermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_08", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_08.png", "origFile": "skin8.png", "ans": "Dermis", "accepts": ["Dermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Dermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_09", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_09.png", "origFile": "skin9.png", "ans": "Hypodermis", "accepts": ["Hypodermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Hypodermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_10", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_10.png", "origFile": "skin10.png", "ans": "White adipose tissue", "accepts": ["White adipose tissue"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 White adipose tissue。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_11", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_11.png", "origFile": "skin11.png", "ans": "Hair follicle", "accepts": ["Hair follicle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "薄皮真皮內斜插進去的深紫長管狀／圓環狀構造，中心可見黃亮角質毛幹。", "旁必伴隨淡白泡泡皮脂腺與豎毛肌 → Hair follicle。"], "others": ["Sebaceous gland", "Arrector pili muscle", "Connective tissue sheath"], "warn": ""}, {"id": "skin_12", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_12.png", "origFile": "skin12.png", "ans": "Sweat gland", "accepts": ["Sweat gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Sweat gland。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_13", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_13.png", "origFile": "skin13.png", "ans": "Sebaceous gland", "accepts": ["Sebaceous gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "直接附著在毛囊旁的梨形囊袋，整團實心、完全沒有空心管腔。", "裡面塞滿淡白透明、像肥皂泡般的油脂細胞（Holocrine）→ Sebaceous gland。"], "others": ["Hair follicle", "Arrector pili muscle (旁斜行平滑肌)"], "warn": "漏寫 gland 只給半對！歷屆重複 8 次以上鐵盤題。"}, {"id": "skin_14", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_14.png", "origFile": "skin14.png", "ans": "Epidermis", "accepts": ["Epidermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Epidermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_15", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_15.png", "origFile": "skin15.png", "ans": "Dermis", "accepts": ["Dermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Dermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_16", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_16.png", "origFile": "skin16.png", "ans": "Hypodermis", "accepts": ["Hypodermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Hypodermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_17", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_17.png", "origFile": "skin17.png", "ans": "Sebaceous gland", "accepts": ["Sebaceous gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "直接附著在毛囊旁的梨形囊袋，整團實心、完全沒有空心管腔。", "裡面塞滿淡白透明、像肥皂泡般的油脂細胞（Holocrine）→ Sebaceous gland。"], "others": ["Hair follicle", "Arrector pili muscle (旁斜行平滑肌)"], "warn": "漏寫 gland 只給半對！歷屆重複 8 次以上鐵盤題。"}, {"id": "skin_18", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_18.png", "origFile": "skin18.png", "ans": "Papillary layer", "accepts": ["Papillary layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "表皮正下方向上凸起（Dermal papillae）的疏鬆結締組織層。", "套用口訣「扣除血管後，細胞核密度高、纖維較細淡」→ Papillary layer。"], "others": ["Reticular layer (下方粗粉紅膠原)", "Meissner's corpuscle (位在此層)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_19", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_19.png", "origFile": "skin19.png", "ans": "Reticular layer", "accepts": ["Reticular layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於真皮深部、佔真皮最大面積的緻密不規則結締組織。", "套用口訣「扣除血管後，細胞核密度低、滿滿粗大交錯鮮紅膠原束」→ Reticular layer。"], "others": ["Papillary layer", "Eccrine sweat gland", "Pacinian corpuscle (深處)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_20", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_20.png", "origFile": "skin20.png", "ans": "Epidermis", "accepts": ["Epidermis"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "從表皮（最外紫帶）→ 真皮（厚粉紅膠原）→ 皮下層（大片白泡泡脂肪）由外往內定位。", "對照層次邊界與附屬器特徵，確認目標為 Epidermis。"], "others": ["Epidermis", "Dermis (Papillary / Reticular)", "Hypodermis", "Sebaceous / Sweat gland"], "warn": ""}, {"id": "skin_21", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_21.png", "origFile": "skin21.png", "ans": "Stratum lucidum", "accepts": ["Stratum lucidum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "角質層極厚且無毛囊 → 厚皮 (Thick skin)，在角質層正下方尋找一條亮粉紅均勻半透明帶。", "無細胞核且折光亮粉紅的薄帶 → Stratum lucidum（薄皮沒有這層）。"], "others": ["Stratum corneum", "Stratum granulosum (深藍顆粒)", "Sweat duct 貫穿角質"], "warn": "歷屆常考！漏寫 Stratum 給半對，寫 lamina 全錯。"}, {"id": "skin_22", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_22.png", "origFile": "skin22.png", "ans": "Stratum granulosum", "accepts": ["Stratum granulosum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於角質層／透明層正下方，細胞略扁且細胞質內充滿嗜鹼性深藍紫顆粒。", "看到深藍色顆粒（Keratohyalin granules）排成薄帶 → Stratum granulosum（薄皮可能較薄或斷續）。"], "others": ["Stratum lucidum", "Stratum spinosum", "Stratum basale"], "warn": "漏寫 Stratum 給半對。"}, {"id": "skin_23", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_23.png", "origFile": "skin23.png", "ans": "Stratum spinosum", "accepts": ["Stratum spinosum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於表皮中層、厚度最厚，多角形細胞之間可見棘狀突起（Desmosome）。", "表皮最厚的多角形有棘層 → Stratum spinosum。"], "others": ["Desmosome (細胞間橋)", "Stratum granulosum", "Stratum basale"], "warn": "漏寫 Stratum 給半對。"}, {"id": "skin_24", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_24.png", "origFile": "skin24.png", "ans": "Stratum basale", "accepts": ["Stratum basale"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼基底膜與真皮交界的「最底層單層立方／柱狀細胞」。", "細胞核深染、緊靠真皮乳頭交界，常含棕褐色黑色素顆粒 → Stratum basale。"], "others": ["Melanin (棕褐顆粒)", "Papillary layer (緊貼下方)"], "warn": "注意拼字 Stratum（不是 Struatum），漏寫 Stratum 給半對。"}, {"id": "skin_25", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_25.png", "origFile": "skin25.png", "ans": "Papillary layer", "accepts": ["Papillary layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "表皮正下方向上凸起（Dermal papillae）的疏鬆結締組織層。", "套用口訣「扣除血管後，細胞核密度高、纖維較細淡」→ Papillary layer。"], "others": ["Reticular layer (下方粗粉紅膠原)", "Meissner's corpuscle (位在此層)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_26", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_26.png", "origFile": "skin26.png", "ans": "Reticular layer", "accepts": ["Reticular layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於真皮深部、佔真皮最大面積的緻密不規則結締組織。", "套用口訣「扣除血管後，細胞核密度低、滿滿粗大交錯鮮紅膠原束」→ Reticular layer。"], "others": ["Papillary layer", "Eccrine sweat gland", "Pacinian corpuscle (深處)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_27", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 (Thick skin)", "img": "images/skin_27.png", "origFile": "skin27.png", "ans": "Desmosome", "accepts": ["Desmosome"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "高倍聚焦在 Stratum spinosum 的多角形細胞交界處。", "細胞間呈現細小刺狀／拉鍊狀的橋樑構造 → Desmosome。"], "others": ["Stratum spinosum", "Keratinocyte"], "warn": ""}, {"id": "skin_28", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_28.png", "origFile": "skin28.png", "ans": "Stratum corneum", "accepts": ["Stratum corneum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "看表皮最外側無細胞核、呈層狀剝落的粉紅角質帶（厚皮極厚、薄皮較薄）。", "確認箭頭指在最外層角質帶 → Stratum corneum。"], "others": ["Stratum lucidum (僅厚皮)", "Stratum granulosum (深藍顆粒)", "Stratum spinosum", "Stratum basale"], "warn": "漏寫 Stratum 只給半對，寫成 lamina 全錯。"}, {"id": "skin_29", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_29.png", "origFile": "skin29.png", "ans": "Stratum granulosum", "accepts": ["Stratum granulosum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於角質層／透明層正下方，細胞略扁且細胞質內充滿嗜鹼性深藍紫顆粒。", "看到深藍色顆粒（Keratohyalin granules）排成薄帶 → Stratum granulosum（薄皮可能較薄或斷續）。"], "others": ["Stratum lucidum", "Stratum spinosum", "Stratum basale"], "warn": "漏寫 Stratum 給半對。"}, {"id": "skin_30", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_30.png", "origFile": "skin30.png", "ans": "Stratum spinosum", "accepts": ["Stratum spinosum"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於表皮中層、厚度最厚，多角形細胞之間可見棘狀突起（Desmosome）。", "表皮最厚的多角形有棘層 → Stratum spinosum。"], "others": ["Desmosome (細胞間橋)", "Stratum granulosum", "Stratum basale"], "warn": "漏寫 Stratum 給半對。"}, {"id": "skin_31", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_31.png", "origFile": "skin31.png", "ans": "Stratum basale", "accepts": ["Stratum basale"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼基底膜與真皮交界的「最底層單層立方／柱狀細胞」。", "細胞核深染、緊靠真皮乳頭交界，常含棕褐色黑色素顆粒 → Stratum basale。"], "others": ["Melanin (棕褐顆粒)", "Papillary layer (緊貼下方)"], "warn": "注意拼字 Stratum（不是 Struatum），漏寫 Stratum 給半對。"}, {"id": "skin_32", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_32.png", "origFile": "skin32.png", "ans": "Papillary layer", "accepts": ["Papillary layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "表皮正下方向上凸起（Dermal papillae）的疏鬆結締組織層。", "套用口訣「扣除血管後，細胞核密度高、纖維較細淡」→ Papillary layer。"], "others": ["Reticular layer (下方粗粉紅膠原)", "Meissner's corpuscle (位在此層)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_33", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_33.png", "origFile": "skin33.png", "ans": "Reticular layer", "accepts": ["Reticular layer"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於真皮深部、佔真皮最大面積的緻密不規則結締組織。", "套用口訣「扣除血管後，細胞核密度低、滿滿粗大交錯鮮紅膠原束」→ Reticular layer。"], "others": ["Papillary layer", "Eccrine sweat gland", "Pacinian corpuscle (深處)"], "warn": "問層次 (Be specific) 不可只寫 Dermis。"}, {"id": "skin_34", "sys": "skin", "sysLabel": "皮膚系統", "organ": "腋下／體表皮膚 (Axillary / Thin skin)", "img": "images/skin_34.png", "origFile": "skin34.png", "ans": "Sebaceous gland", "accepts": ["Sebaceous gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "直接附著在毛囊旁的梨形囊袋，整團實心、完全沒有空心管腔。", "裡面塞滿淡白透明、像肥皂泡般的油脂細胞（Holocrine）→ Sebaceous gland。"], "others": ["Hair follicle", "Arrector pili muscle (旁斜行平滑肌)"], "warn": "漏寫 gland 只給半對！歷屆重複 8 次以上鐵盤題。"}, {"id": "skin_35", "sys": "skin", "sysLabel": "皮膚系統", "organ": "腋下／體表皮膚 (Axillary / Thin skin)", "img": "images/skin_35.png", "origFile": "skin35.png", "ans": "Eccrine sweat gland", "accepts": ["Eccrine sweat gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "嵌在真皮深處或皮下交界的一小團「緊密纏繞、管腔很小」的圓管群（無毛囊開口）。", "同團內可見淡粉分泌部＋染色特別深紫的雙層立方導管（Duct），管腔小 → Eccrine sweat gland。"], "others": ["Duct segment (深紫雙層)", "Reticular layer", "Apocrine sweat gland (大腔對比)"], "warn": "須寫完整 Eccrine sweat gland（注意拼字不是 swaet），只寫 sweat gland 恐不給分。"}, {"id": "skin_36", "sys": "skin", "sysLabel": "皮膚系統", "organ": "腋下／體表皮膚 (Axillary / Thin skin)", "img": "images/skin_36.png", "origFile": "skin36.png", "ans": "Apocrine sweat gland", "accepts": ["Apocrine sweat gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "腋下皮膚真皮深處，與小汗腺相比管腔「超級寬大」如圓湖，旁常伴隨毛囊。", "單層立方／柱狀上皮，頂端常見亮粉紅分泌物鼓出（分泌掉則偏白）→ Apocrine sweat gland。"], "others": ["Eccrine sweat gland (小腔對比)", "Sebaceous gland", "Duct segment (深紫)"], "warn": "歷屆答對率僅 51.6%！注意拼字 Apocrine（不是 Apocirne），漏寫 gland 給半對。"}, {"id": "skin_37", "sys": "skin", "sysLabel": "皮膚系統", "organ": "腋下／體表皮膚 (Axillary / Thin skin)", "img": "images/skin_37.png", "origFile": "skin37.png", "ans": "Eccrine sweat gland", "accepts": ["Eccrine sweat gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "嵌在真皮深處或皮下交界的一小團「緊密纏繞、管腔很小」的圓管群（無毛囊開口）。", "同團內可見淡粉分泌部＋染色特別深紫的雙層立方導管（Duct），管腔小 → Eccrine sweat gland。"], "others": ["Duct segment (深紫雙層)", "Reticular layer", "Apocrine sweat gland (大腔對比)"], "warn": "須寫完整 Eccrine sweat gland（注意拼字不是 swaet），只寫 sweat gland 恐不給分。"}, {"id": "skin_38", "sys": "skin", "sysLabel": "皮膚系統", "organ": "腋下／體表皮膚 (Axillary / Thin skin)", "img": "images/skin_38.png", "origFile": "skin38.png", "ans": "Apocrine sweat gland", "accepts": ["Apocrine sweat gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "腋下皮膚真皮深處，與小汗腺相比管腔「超級寬大」如圓湖，旁常伴隨毛囊。", "單層立方／柱狀上皮，頂端常見亮粉紅分泌物鼓出（分泌掉則偏白）→ Apocrine sweat gland。"], "others": ["Eccrine sweat gland (小腔對比)", "Sebaceous gland", "Duct segment (深紫)"], "warn": "歷屆答對率僅 51.6%！注意拼字 Apocrine（不是 Apocirne），漏寫 gland 給半對。"}, {"id": "skin_39", "sys": "skin", "sysLabel": "皮膚系統", "organ": "薄皮 (Thin skin - 色素比較)", "img": "images/skin_39.png", "origFile": "skin39.png", "ans": "Melanin", "accepts": ["Melanin"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "觀察表皮最底層（Stratum basale）細胞核上方聚集的顆粒。", "呈明顯棕褐色的天然色素顆粒（白人係因水解酵素功效強而非無黑色素細胞）→ Melanin。"], "others": ["Stratum basale", "Melanocyte"], "warn": ""}, {"id": "skin_40", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 / 指腹皮膚 (Thick skin / Footpad)", "img": "images/skin_40.png", "origFile": "skin40.png", "ans": "Meissner's corpuscle", "accepts": ["Meissner's corpuscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼表皮下方、嵌在真皮乳頭（Papillary layer）尖端的卵圓小體（或茶色 IHC 切片）。", "內部呈「平行排列的細絲／堆疊硬幣狀」→ Meissner's corpuscle。"], "others": ["Papillary layer", "Stratum basale", "Free nerve ending (IHC)"], "warn": "注意撇號與雙 s：Meissner's corpuscle，漏寫 corpuscle 半對。"}, {"id": "skin_41", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_41.png", "origFile": "skin41.png", "ans": "Nerve bundle", "accepts": ["Nerve bundle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "真皮深部或皮下脂肪中，被結締組織膜包成圓束狀、內部呈波浪粉紅絲狀與散在核的構造。", "周圍常伴隨血管或 Pacinian corpuscle → Nerve bundle (Nerve fiber bundle)。"], "others": ["Pacinian corpuscle", "White adipose tissue", "Blood vessel"], "warn": ""}, {"id": "skin_42", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_42.png", "origFile": "skin42.png", "ans": "Pacinian corpuscle", "accepts": ["Pacinian corpuscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於深層真皮（Deep reticular layer）或皮下脂肪層的大型被囊構造。", "超大顆、像「切開的洋蔥」般同心圓層層包裹 → Pacinian corpuscle。"], "others": ["Nerve bundle", "White adipose tissue", "Meissner's corpuscle (淺層平行絲狀)"], "warn": "歷屆重複 7 次！漏寫 corpuscle 只給半對。"}, {"id": "skin_43", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_43.png", "origFile": "skin43.png", "ans": "Nerve bundle", "accepts": ["Nerve bundle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "真皮深部或皮下脂肪中，被結締組織膜包成圓束狀、內部呈波浪粉紅絲狀與散在核的構造。", "周圍常伴隨血管或 Pacinian corpuscle → Nerve bundle (Nerve fiber bundle)。"], "others": ["Pacinian corpuscle", "White adipose tissue", "Blood vessel"], "warn": ""}, {"id": "skin_44", "sys": "skin", "sysLabel": "皮膚系統", "organ": "腋下／體表皮膚 (Axillary / Thin skin)", "img": "images/skin_44.png", "origFile": "skin44.png", "ans": "Eccrine sweat gland", "accepts": ["Eccrine sweat gland"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "嵌在真皮深處或皮下交界的一小團「緊密纏繞、管腔很小」的圓管群（無毛囊開口）。", "同團內可見淡粉分泌部＋染色特別深紫的雙層立方導管（Duct），管腔小 → Eccrine sweat gland。"], "others": ["Duct segment (深紫雙層)", "Reticular layer", "Apocrine sweat gland (大腔對比)"], "warn": "須寫完整 Eccrine sweat gland（注意拼字不是 swaet），只寫 sweat gland 恐不給分。"}, {"id": "skin_45", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_45.png", "origFile": "skin45.png", "ans": "Pacinian corpuscle", "accepts": ["Pacinian corpuscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "位於深層真皮（Deep reticular layer）或皮下脂肪層的大型被囊構造。", "超大顆、像「切開的洋蔥」般同心圓層層包裹 → Pacinian corpuscle。"], "others": ["Nerve bundle", "White adipose tissue", "Meissner's corpuscle (淺層平行絲狀)"], "warn": "歷屆重複 7 次！漏寫 corpuscle 只給半對。"}, {"id": "skin_46", "sys": "skin", "sysLabel": "皮膚系統", "organ": "皮膚 (Skin - Thin/Thick skin)", "img": "images/skin_46.png", "origFile": "skin46.png", "ans": "Nerve bundle", "accepts": ["Nerve bundle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "真皮深部或皮下脂肪中，被結締組織膜包成圓束狀、內部呈波浪粉紅絲狀與散在核的構造。", "周圍常伴隨血管或 Pacinian corpuscle → Nerve bundle (Nerve fiber bundle)。"], "others": ["Pacinian corpuscle", "White adipose tissue", "Blood vessel"], "warn": ""}, {"id": "skin_47", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 / 指腹皮膚 (Thick skin / Footpad)", "img": "images/skin_47.png", "origFile": "skin47.png", "ans": "Meissner's corpuscle", "accepts": ["Meissner's corpuscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼表皮下方、嵌在真皮乳頭（Papillary layer）尖端的卵圓小體（或茶色 IHC 切片）。", "內部呈「平行排列的細絲／堆疊硬幣狀」→ Meissner's corpuscle。"], "others": ["Papillary layer", "Stratum basale", "Free nerve ending (IHC)"], "warn": "注意撇號與雙 s：Meissner's corpuscle，漏寫 corpuscle 半對。"}, {"id": "skin_48", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 / 指腹皮膚 (Thick skin / Footpad)", "img": "images/skin_48.png", "origFile": "skin48.png", "ans": "Meissner's corpuscle", "accepts": ["Meissner's corpuscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼表皮下方、嵌在真皮乳頭（Papillary layer）尖端的卵圓小體（或茶色 IHC 切片）。", "內部呈「平行排列的細絲／堆疊硬幣狀」→ Meissner's corpuscle。"], "others": ["Papillary layer", "Stratum basale", "Free nerve ending (IHC)"], "warn": "注意撇號與雙 s：Meissner's corpuscle，漏寫 corpuscle 半對。"}, {"id": "skin_49", "sys": "skin", "sysLabel": "皮膚系統", "organ": "厚皮 / 指腹皮膚 (Thick skin / Footpad)", "img": "images/skin_49.png", "origFile": "skin49.png", "ans": "Meissner's corpuscle", "accepts": ["Meissner's corpuscle"], "steps": ["先看表層有無深紫波浪狀「角質化複層扁平上皮」與鮮紅真皮膠原，或茶色 IHC 神經染色，1 秒鎖定皮膚系統。", "緊貼表皮下方、嵌在真皮乳頭（Papillary layer）尖端的卵圓小體（或茶色 IHC 切片）。", "內部呈「平行排列的細絲／堆疊硬幣狀」→ Meissner's corpuscle。"], "others": ["Papillary layer", "Stratum basale", "Free nerve ending (IHC)"], "warn": "注意撇號與雙 s：Meissner's corpuscle，漏寫 corpuscle 半對。"}, {"id": "resp_01", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_01.png", "origFile": "Respiratory1.png", "ans": "Olfactory epithelium", "accepts": ["Olfactory epithelium"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "定位鼻腔上半部黏膜：上皮較厚且「完全缺乏杯狀細胞（Lack goblet cell）」。", "黏膜全層稱 Olfactory mucosa，表層為 Olfactory epithelium，LP 下方腺體為 Olfactory gland、神經束為 Olfactory nerves → Olfactory epithelium。"], "others": ["Olfactory mucosa", "Olfactory epithelium", "Olfactory gland", "Olfactory nerves", "Hyaline cartilage"], "warn": "寫成 mucous（黏液）直接 0 分！必寫 mucosa（黏膜）。"}, {"id": "resp_02", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_02.png", "origFile": "Respiratory2.png", "ans": "Lamina propria", "accepts": ["Lamina propria"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "先定位器官為 鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Lamina propria。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_03", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_03.png", "origFile": "Respiratory3.png", "ans": "Nasal septum", "accepts": ["Nasal septum"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "先定位器官為 鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Nasal septum。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_04", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_04.png", "origFile": "Respiratory4.png", "ans": "Olfactory mucosa", "accepts": ["Olfactory mucosa"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "定位鼻腔上半部黏膜：上皮較厚且「完全缺乏杯狀細胞（Lack goblet cell）」。", "黏膜全層稱 Olfactory mucosa，表層為 Olfactory epithelium，LP 下方腺體為 Olfactory gland、神經束為 Olfactory nerves → Olfactory mucosa。"], "others": ["Olfactory mucosa", "Olfactory epithelium", "Olfactory gland", "Olfactory nerves", "Hyaline cartilage"], "warn": "寫成 mucous（黏液）直接 0 分！必寫 mucosa（黏膜）。"}, {"id": "resp_05", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_05.png", "origFile": "Respiratory5.png", "ans": "Pseudostratified epithelium", "accepts": ["Pseudostratified epithelium"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_06", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_06.png", "origFile": "Respiratory6.png", "ans": "Olfactory gland", "accepts": ["Olfactory gland"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "定位鼻腔上半部黏膜：上皮較厚且「完全缺乏杯狀細胞（Lack goblet cell）」。", "黏膜全層稱 Olfactory mucosa，表層為 Olfactory epithelium，LP 下方腺體為 Olfactory gland、神經束為 Olfactory nerves → Olfactory gland。"], "others": ["Olfactory mucosa", "Olfactory epithelium", "Olfactory gland", "Olfactory nerves", "Hyaline cartilage"], "warn": "寫成 mucous（黏液）直接 0 分！必寫 mucosa（黏膜）。"}, {"id": "resp_07", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_07.png", "origFile": "Respiratory7.png", "ans": "Perichondrium", "accepts": ["Perichondrium"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "先定位器官為 鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Perichondrium。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_08", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_08.png", "origFile": "Respiratory8.png", "ans": "Hyaline cartilage", "accepts": ["Hyaline cartilage"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "先定位器官為 鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Hyaline cartilage。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_09", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_09.png", "origFile": "Respiratory9.png", "ans": "Olfactory nerves", "accepts": ["Olfactory nerves"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "定位鼻腔上半部黏膜：上皮較厚且「完全缺乏杯狀細胞（Lack goblet cell）」。", "黏膜全層稱 Olfactory mucosa，表層為 Olfactory epithelium，LP 下方腺體為 Olfactory gland、神經束為 Olfactory nerves → Olfactory nerves。"], "others": ["Olfactory mucosa", "Olfactory epithelium", "Olfactory gland", "Olfactory nerves", "Hyaline cartilage"], "warn": "寫成 mucous（黏液）直接 0 分！必寫 mucosa（黏膜）。"}, {"id": "resp_10", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_10.png", "origFile": "Respiratory10.png", "ans": "Conchae", "accepts": ["Conchae"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "先定位器官為 鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Conchae。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_11", "sys": "resp", "sysLabel": "呼吸系統", "organ": "鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)", "img": "images/resp_11.png", "origFile": "Respiratory11.png", "ans": "Nasal cavity", "accepts": ["Nasal cavity"], "steps": ["低倍見到鼻中膈（中央透明軟骨）與捲曲鼻甲（Conchae），1 秒鎖定鼻腔。", "先定位器官為 鼻腔 / 嗅覺黏膜 (Nasal cavity / Olfactory mucosa)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Nasal cavity。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_12", "sys": "resp", "sysLabel": "呼吸系統", "organ": "會厭 (Epiglottis)", "img": "images/resp_12.png", "origFile": "Respiratory12.png", "ans": "Stratified squamous epithelium", "accepts": ["Stratified squamous epithelium"], "steps": ["單片舌狀構造，中央貫穿一片「彈性軟骨（Elastic cartilage）」，雙面不同上皮 → 會厭 (Epiglottis)。", "先定位器官為 會厭 (Epiglottis)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Stratified squamous epithelium。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_13", "sys": "resp", "sysLabel": "呼吸系統", "organ": "會厭 (Epiglottis)", "img": "images/resp_13.png", "origFile": "Respiratory13.png", "ans": "Lamina propria", "accepts": ["Lamina propria"], "steps": ["單片舌狀構造，中央貫穿一片「彈性軟骨（Elastic cartilage）」，雙面不同上皮 → 會厭 (Epiglottis)。", "先定位器官為 會厭 (Epiglottis)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Lamina propria。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_14", "sys": "resp", "sysLabel": "呼吸系統", "organ": "會厭 (Epiglottis)", "img": "images/resp_14.png", "origFile": "Respiratory14.png", "ans": "Elastic cartilage", "accepts": ["Elastic cartilage"], "steps": ["單片舌狀構造，中央貫穿一片「彈性軟骨（Elastic cartilage）」，雙面不同上皮 → 會厭 (Epiglottis)。", "會厭正中央貫穿的軟骨片，染成深紫暗紅、可見大量分枝彈性纖維。", "區別於氣管的透明軟骨 → Elastic cartilage。"], "others": ["Stratified squamous epithelium (舌面)", "PsCCE + Goblet cell (喉面)", "Mixed gland"], "warn": ""}, {"id": "resp_15", "sys": "resp", "sysLabel": "呼吸系統", "organ": "會厭 (Epiglottis)", "img": "images/resp_15.png", "origFile": "Respiratory15.png", "ans": "Pseudostratified epithelium", "accepts": ["Pseudostratified epithelium"], "steps": ["單片舌狀構造，中央貫穿一片「彈性軟骨（Elastic cartilage）」，雙面不同上皮 → 會厭 (Epiglottis)。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_16", "sys": "resp", "sysLabel": "呼吸系統", "organ": "會厭 (Epiglottis)", "img": "images/resp_16.png", "origFile": "Respiratory16.png", "ans": "Goblet cell", "accepts": ["Goblet cell"], "steps": ["單片舌狀構造，中央貫穿一片「彈性軟骨（Elastic cartilage）」，雙面不同上皮 → 會厭 (Epiglottis)。", "夾在深紫粉紅的假複層柱狀纖毛上皮之間。", "像高腳酒杯一樣、頂端鼓起淡白泡沫黏液的單細胞腺體 → Goblet cell。"], "others": ["PsCCE", "Basement membrane", "Lamina propria"], "warn": ""}, {"id": "resp_17", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_17.png", "origFile": "Respiratory17.png", "ans": "Pseudostratified columnar ciliated epithelium", "accepts": ["Pseudostratified columnar ciliated epithelium"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_18", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_18.png", "origFile": "Respiratory18.png", "ans": "Stratified squamous epithelium", "accepts": ["Stratified squamous epithelium"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先定位器官為 喉部 / 聲帶 (Larynx / Vocal cord)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Stratified squamous epithelium。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_19", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_19.png", "origFile": "Respiratory19.png", "ans": "Skeletal muscle", "accepts": ["Skeletal muscle"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先定位器官為 喉部 / 聲帶 (Larynx / Vocal cord)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Skeletal muscle。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_20", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_20.png", "origFile": "Respiratory20.png", "ans": "Hyaline cartilage", "accepts": ["Hyaline cartilage"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先定位器官為 喉部 / 聲帶 (Larynx / Vocal cord)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Hyaline cartilage。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_21", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_21.png", "origFile": "Respiratory21.png", "ans": "False vocal cord", "accepts": ["False vocal cord"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先找中央凹槽 Ventricle：上方含腺體、鋪 PsCCE 的是假聲帶；下方無腺體、鋪複層扁平上皮且含聲帶肌的是真聲帶。", "依位置與上皮／骨骼肌特徵鎖定 → False vocal cord。"], "others": ["False vocal cord (PsCCE)", "Vocal fold (SSE)", "Ventricle", "Vocal ligament", "Vocalis muscle"], "warn": ""}, {"id": "resp_22", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_22.png", "origFile": "Respiratory22.png", "ans": "Vocal cord", "accepts": ["Vocal cord"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先找中央凹槽 Ventricle：上方含腺體、鋪 PsCCE 的是假聲帶；下方無腺體、鋪複層扁平上皮且含聲帶肌的是真聲帶。", "依位置與上皮／骨骼肌特徵鎖定 → Vocal cord。"], "others": ["False vocal cord (PsCCE)", "Vocal fold (SSE)", "Ventricle", "Vocal ligament", "Vocalis muscle"], "warn": ""}, {"id": "resp_23", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_23.png", "origFile": "Respiratory23.png", "ans": "Stratified squamous epithelium", "accepts": ["Stratified squamous epithelium"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先定位器官為 喉部 / 聲帶 (Larynx / Vocal cord)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Stratified squamous epithelium。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_24", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_24.png", "origFile": "Respiratory24.png", "ans": "Pseudostratified columnar ciliated epithelium", "accepts": ["Pseudostratified columnar ciliated epithelium"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_25", "sys": "resp", "sysLabel": "呼吸系統", "organ": "喉部 / 聲帶 (Larynx / Vocal cord)", "img": "images/resp_25.png", "origFile": "Respiratory25.png", "ans": "Vocalis muscle / Skeletal muscle", "accepts": ["Vocalis muscle / Skeletal muscle", "vocalis muscle", "vocal muscle", "skeletal muscle"], "steps": ["低倍見上下兩道皺褶夾著中央凹槽（Ventricle），下褶內含大塊骨骼肌 → 喉部 / 聲帶 (Larynx / Vocal cord)。", "先找中央凹槽 Ventricle：上方含腺體、鋪 PsCCE 的是假聲帶；下方無腺體、鋪複層扁平上皮且含聲帶肌的是真聲帶。", "依位置與上皮／骨骼肌特徵鎖定 → Vocalis muscle / Skeletal muscle。"], "others": ["False vocal cord (PsCCE)", "Vocal fold (SSE)", "Ventricle", "Vocal ligament", "Vocalis muscle"], "warn": ""}, {"id": "resp_26", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_26.png", "origFile": "Respiratory26.png", "ans": "Trachea", "accepts": ["Trachea"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Trachea。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_27", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_27.png", "origFile": "Respiratory27.png", "ans": "Pseudostratified columnar ciliated epithelium", "accepts": ["Pseudostratified columnar ciliated epithelium"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_28", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_28.png", "origFile": "Respiratory28.png", "ans": "Basement membrane", "accepts": ["Basement membrane"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Basement membrane。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_29", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_29.png", "origFile": "Respiratory29.png", "ans": "Lamina propria", "accepts": ["Lamina propria"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Lamina propria。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_30", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_30.png", "origFile": "Respiratory30.png", "ans": "Hyaline cartilage", "accepts": ["Hyaline cartilage"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Hyaline cartilage。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_31", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_31.png", "origFile": "Respiratory31.png", "ans": "Trachealis muscle", "accepts": ["Trachealis muscle"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "定位氣管 C 形透明軟骨環後方的「缺口處」。", "橫跨連接軟骨兩端缺口的平滑肌束 → Trachealis muscle（僅氣管有，支氣管叫 Smooth muscle）。"], "others": ["Hyaline cartilage (C形環)", "PsCCE", "Basement membrane", "Adventitia"], "warn": ""}, {"id": "resp_32", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_32.png", "origFile": "Respiratory32.png", "ans": "Adventitia", "accepts": ["Adventitia"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Adventitia。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_33", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_33.png", "origFile": "Respiratory33.png", "ans": "Pseudostratified columnar ciliated epithelium", "accepts": ["Pseudostratified columnar ciliated epithelium"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_34", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_34.png", "origFile": "Respiratory34.png", "ans": "Goblet cell", "accepts": ["Goblet cell"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "夾在深紫粉紅的假複層柱狀纖毛上皮之間。", "像高腳酒杯一樣、頂端鼓起淡白泡沫黏液的單細胞腺體 → Goblet cell。"], "others": ["PsCCE", "Basement membrane", "Lamina propria"], "warn": ""}, {"id": "resp_35", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_35.png", "origFile": "Respiratory35.png", "ans": "Trachea", "accepts": ["Trachea"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Trachea。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_36", "sys": "resp", "sysLabel": "呼吸系統", "organ": "氣管 (Trachea)", "img": "images/resp_36.png", "origFile": "Respiratory36.png", "ans": "Hyaline cartilage", "accepts": ["Hyaline cartilage"], "steps": ["單一大氣道橫切面，外包「完整 C 形透明軟骨環」（旁常黏著食道）→ 氣管 (Trachea)。", "先定位器官為 氣管 (Trachea)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Hyaline cartilage。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_37", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_37.png", "origFile": "Respiratory37.png", "ans": "Bronchus", "accepts": ["Bronchus"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "在肺泡蕾絲網中（或大氣道切面）繞管腔外圍掃一圈：只要還看得到「不連續軟骨板 (Cartilage plate)」或「腺體」，就還沒跨過退化紅線。", "具軟骨板／混合腺＋PsCCE → Bronchus。"], "others": ["Cartilage plate", "Mucus acinus (淡白)", "Serous acinus (深紫)", "PsCCE", "Bronchiole (無軟骨對比)"], "warn": "歷屆重複 7 次基本盤！"}, {"id": "resp_38", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_38.png", "origFile": "Respiratory38.png", "ans": "Mucus acinus", "accepts": ["Mucus acinus"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "定位支氣管黏膜下的混合腺體（Mixed glands），用顏色深淺 1 秒區分。", "細胞質淡白泡沫狀＝Mucus acinus；細胞質深紫粉紅狀＝Serous acinus。"], "others": ["Mucus acinus", "Serous acinus", "Gland duct", "Cartilage plate"], "warn": "只寫 Mucous 視為黏液直接 0 分，須寫完整 acinus！"}, {"id": "resp_39", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_39.png", "origFile": "Respiratory39.png", "ans": "Serous acinus", "accepts": ["Serous acinus"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "定位支氣管黏膜下的混合腺體（Mixed glands），用顏色深淺 1 秒區分。", "細胞質淡白泡沫狀＝Mucus acinus；細胞質深紫粉紅狀＝Serous acinus。"], "others": ["Mucus acinus", "Serous acinus", "Gland duct", "Cartilage plate"], "warn": "只寫 Mucous 視為黏液直接 0 分，須寫完整 acinus！"}, {"id": "resp_40", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_40.png", "origFile": "Respiratory40.png", "ans": "Pseudostratified columnar ciliated epithelium", "accepts": ["Pseudostratified columnar ciliated epithelium"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "大氣道（鼻腔呼吸區、會厭喉面、假聲帶、氣管、支氣管）的標準表層上皮。", "細胞核高低錯落如多層、頂端具明顯纖毛刷毛（常夾淡白杯狀細胞）→ Pseudostratified columnar ciliated epithelium。"], "others": ["Goblet cell", "Basement membrane (氣管特厚)", "Lamina propria"], "warn": "拼字極易手滑（不是 pseudostartified）！漏寫 columnar 只給半對，不可簡寫 epi.。"}, {"id": "resp_41", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_41.png", "origFile": "Respiratory41.png", "ans": "Goblet cell", "accepts": ["Goblet cell"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "夾在深紫粉紅的假複層柱狀纖毛上皮之間。", "像高腳酒杯一樣、頂端鼓起淡白泡沫黏液的單細胞腺體 → Goblet cell。"], "others": ["PsCCE", "Basement membrane", "Lamina propria"], "warn": ""}, {"id": "resp_42", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_42.png", "origFile": "Respiratory42.png", "ans": "Gland duct", "accepts": ["Gland duct"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "先定位器官為 支氣管 (Bronchus)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Gland duct。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_43", "sys": "resp", "sysLabel": "呼吸系統", "organ": "支氣管 (Bronchus)", "img": "images/resp_43.png", "origFile": "Respiratory43.png", "ans": "Cartilage plate", "accepts": ["Cartilage plate"], "steps": ["大氣道管壁可見「不連續的軟骨板（Cartilage plates）」＋黏膜下混合腺體 → 支氣管 (Bronchus)。", "先定位器官為 支氣管 (Bronchus)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Cartilage plate。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_44", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_44.png", "origFile": "Respiratory44.png", "ans": "Bronchus", "accepts": ["Bronchus"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "在肺泡蕾絲網中（或大氣道切面）繞管腔外圍掃一圈：只要還看得到「不連續軟骨板 (Cartilage plate)」或「腺體」，就還沒跨過退化紅線。", "具軟骨板／混合腺＋PsCCE → Bronchus。"], "others": ["Cartilage plate", "Mucus acinus (淡白)", "Serous acinus (深紫)", "PsCCE", "Bronchiole (無軟骨對比)"], "warn": "歷屆重複 7 次基本盤！"}, {"id": "resp_45", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_45.png", "origFile": "Respiratory45.png", "ans": "Bronchiole", "accepts": ["Bronchiole"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "周圍滿滿肺泡蕾絲網，繞管腔掃一圈確認「已無軟骨板、無腺體」，只剩一圈平滑肌。", "管壁上皮完整封閉呈波浪狀（若被肺泡打斷開洞則為 Respiratory bronchiole）→ Bronchiole。"], "others": ["Bronchus (有軟骨對比)", "Respiratory bronchiole (管壁不連續)", "Alveolus", "Type I alveolar cell"], "warn": ""}, {"id": "resp_46", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_46.png", "origFile": "Respiratory46.png", "ans": "Bronchus", "accepts": ["Bronchus"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "在肺泡蕾絲網中（或大氣道切面）繞管腔外圍掃一圈：只要還看得到「不連續軟骨板 (Cartilage plate)」或「腺體」，就還沒跨過退化紅線。", "具軟骨板／混合腺＋PsCCE → Bronchus。"], "others": ["Cartilage plate", "Mucus acinus (淡白)", "Serous acinus (深紫)", "PsCCE", "Bronchiole (無軟骨對比)"], "warn": "歷屆重複 7 次基本盤！"}, {"id": "resp_47", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_47.png", "origFile": "Respiratory47.png", "ans": "Bronchiole", "accepts": ["Bronchiole"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "周圍滿滿肺泡蕾絲網，繞管腔掃一圈確認「已無軟骨板、無腺體」，只剩一圈平滑肌。", "管壁上皮完整封閉呈波浪狀（若被肺泡打斷開洞則為 Respiratory bronchiole）→ Bronchiole。"], "others": ["Bronchus (有軟骨對比)", "Respiratory bronchiole (管壁不連續)", "Alveolus", "Type I alveolar cell"], "warn": ""}, {"id": "resp_48", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_48.png", "origFile": "Respiratory48.png", "ans": "Alveolus", "accepts": ["Alveolus", "alveoli"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "先定位器官為 肺臟 (Lung)，再由管腔上皮往外層軟骨／肌肉／結締組織逐層判讀。", "依箭頭位置與結構特徵鎖定 → Alveolus。"], "others": ["PsCCE", "Lamina propria", "Hyaline / Elastic cartilage", "Goblet cell"], "warn": ""}, {"id": "resp_49", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_49.png", "origFile": "Respiratory49.png", "ans": "Pleural mesothelium", "accepts": ["Pleural mesothelium"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "看肺臟切片最外緣邊界（貼著最外側肺泡的表面）。", "包覆肺表面的單層扁平上皮層 → Pleural mesothelium / Visceral pleura。"], "others": ["Alveolus", "Type I alveolar cell"], "warn": ""}, {"id": "resp_50", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_50.png", "origFile": "Respiratory50.png", "ans": "Visceral pleura", "accepts": ["Visceral pleura"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "看肺臟切片最外緣邊界（貼著最外側肺泡的表面）。", "包覆肺表面的單層扁平上皮層 → Pleural mesothelium / Visceral pleura。"], "others": ["Alveolus", "Type I alveolar cell"], "warn": ""}, {"id": "resp_51", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_51.png", "origFile": "Respiratory51.png", "ans": "Type II alveolar cell", "accepts": ["Type II alveolar cell", "type 2 alveolar cell", "type ii pneumocyte", "type 2 pneumocyte"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "高倍聚焦肺泡壁轉角處，尋找體積較圓胖、略微凸向管腔的細胞。", "圓核、胞質常帶微小空泡（分泌界面活性劑）→ Type II alveolar cell / Type II pneumocyte。"], "others": ["Type I alveolar cell (扁平核)", "Alveolus"], "warn": "須完整作答 Type II alveolar cell / pneumocyte。"}, {"id": "resp_52", "sys": "resp", "sysLabel": "呼吸系統", "organ": "肺臟 (Lung)", "img": "images/resp_52.png", "origFile": "Respiratory52.png", "ans": "Type I alveolar cell", "accepts": ["Type I alveolar cell", "type 1 alveolar cell", "type i pneumocyte", "type 1 pneumocyte"], "steps": ["滿視野白色（或 AZAN 藍紫）海綿蕾絲網狀肺泡，1 秒鎖定肺臟 (Lung)。", "高倍聚焦極薄的肺泡壁（Alveolar wall），比較貼壁的兩種細胞核。", "貼壁極為扁平細長的細胞核（負責氣體交換）→ Type I alveolar cell / Type I pneumocyte。"], "others": ["Type II alveolar cell (較圓胖立方形)", "Alveolus", "Capillary (內有紅血球)"], "warn": "須完整作答！只寫 Type I 或漏寫 alveolar cell 僅給半對。"}, {"id": "male_01", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_01.png", "origFile": "Male reproductive1.png", "ans": "Tunica albuginea", "accepts": ["Tunica albuginea"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "先確認器官為 睪丸 (Testis)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Tunica albuginea。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_02", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_02.png", "origFile": "Male reproductive2.png", "ans": "Tunica vasculosa", "accepts": ["Tunica vasculosa"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "先確認器官為 睪丸 (Testis)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Tunica vasculosa。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_03", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_03.png", "origFile": "Male reproductive3.png", "ans": "Spermatogonia", "accepts": ["Spermatogonia"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "沿著曲細精管最外圈、死貼著基底膜（Basement membrane）找。", "緊貼基底膜排成一圈、中等圓核或半圓核、染色均勻偏深 → Spermatogonia。"], "others": ["Primary spermatocyte", "Sertoli cell", "Early / Late spermatid"], "warn": ""}, {"id": "male_04", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_04.png", "origFile": "Male reproductive4.png", "ans": "Spermatocyte", "accepts": ["Spermatocyte", "primary spermatocyte", "spermatocytes"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "往曲細精管中間層看，鎖定「全場體積最大顆」的圓核。", "大正圓核、內部染色質呈明顯粗絲狀／毛線球／豹紋團塊 → Primary spermatocyte / Spermatocyte。"], "others": ["Spermatogonia", "Early spermatid", "Sertoli cell"], "warn": ""}, {"id": "male_05", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_05.png", "origFile": "Male reproductive5.png", "ans": "Early spermatids", "accepts": ["Early spermatids", "early spermatid"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "往曲細精管靠內側、接近管腔處找「圓核中體積最小」的細胞。", "小而正圓、染色均勻偏深、常成群聚集在近腔側 → Early spermatid。"], "others": ["Late spermatid (長條子彈頭)", "Primary spermatocyte", "Sertoli cell"], "warn": ""}, {"id": "male_06", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_06.png", "origFile": "Male reproductive6.png", "ans": "Late spermatids", "accepts": ["Late spermatids", "late spermatid"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "看最貼近管腔邊緣、已經濃縮變形的精子頭。", "極小、全黑高度濃縮呈長條／子彈頭狀，常成束帶尾巴伸向管腔 → Late spermatid。"], "others": ["Early spermatid (小圓核)", "Sertoli cell"], "warn": ""}, {"id": "male_07", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_07.png", "origFile": "Male reproductive7.png", "ans": "Sertoli cell", "accepts": ["Sertoli cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "在曲細精管內，找位置近基底膜略往內、全場最透亮的細胞核（看核型比位置準）。", "卵圓或略帶凹痕的「淡白透亮大核＋正中央單顆明顯大黑核仁（貓頭鷹眼）」→ Sertoli cell。"], "others": ["Spermatogonia (貼底深染)", "Primary spermatocyte (最大豹紋核)", "Early / Late spermatid", "Leydig cell (管外)"], "warn": "歷屆答對率 48.7%！口訣：淡白核＋單顆黑眼珠＝Sertoli cell。"}, {"id": "male_08", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_08.png", "origFile": "Male reproductive8.png", "ans": "Leydig cell", "accepts": ["Leydig cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "視線移出曲細精管，看管子與管子之間的三角形空隙（Interstitial tissue）。", "成群分布、體積大、淡粉紅嗜酸胞質、圓核（分泌睪固酮）→ Leydig cell。"], "others": ["Seminiferous tubule", "Sertoli cell", "Spermatogonia"], "warn": "只寫 interstitial cell 不給分！必須寫 Leydig cell。"}, {"id": "male_09", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_09.png", "origFile": "Male reproductive9.png", "ans": "Spermatogonia", "accepts": ["Spermatogonia"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "沿著曲細精管最外圈、死貼著基底膜（Basement membrane）找。", "緊貼基底膜排成一圈、中等圓核或半圓核、染色均勻偏深 → Spermatogonia。"], "others": ["Primary spermatocyte", "Sertoli cell", "Early / Late spermatid"], "warn": ""}, {"id": "male_10", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_10.png", "origFile": "Male reproductive10.png", "ans": "Sertoli cell", "accepts": ["Sertoli cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "在曲細精管內，找位置近基底膜略往內、全場最透亮的細胞核（看核型比位置準）。", "卵圓或略帶凹痕的「淡白透亮大核＋正中央單顆明顯大黑核仁（貓頭鷹眼）」→ Sertoli cell。"], "others": ["Spermatogonia (貼底深染)", "Primary spermatocyte (最大豹紋核)", "Early / Late spermatid", "Leydig cell (管外)"], "warn": "歷屆答對率 48.7%！口訣：淡白核＋單顆黑眼珠＝Sertoli cell。"}, {"id": "male_11", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_11.png", "origFile": "Male reproductive11.png", "ans": "Spermatocyte", "accepts": ["Spermatocyte", "primary spermatocyte", "spermatocytes"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "往曲細精管中間層看，鎖定「全場體積最大顆」的圓核。", "大正圓核、內部染色質呈明顯粗絲狀／毛線球／豹紋團塊 → Primary spermatocyte / Spermatocyte。"], "others": ["Spermatogonia", "Early spermatid", "Sertoli cell"], "warn": ""}, {"id": "male_12", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_12.png", "origFile": "Male reproductive12.png", "ans": "Spermatid", "accepts": ["Spermatid"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "靠近曲細精管管腔內側的晚期生殖細胞。", "小正圓核為 Early spermatid、濃縮拉長子彈頭為 Late spermatid → Spermatid。"], "others": ["Early spermatid", "Late spermatid", "Spermatocyte"], "warn": ""}, {"id": "male_13", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_13.png", "origFile": "Male reproductive13.png", "ans": "Myoid cell", "accepts": ["Myoid cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "緊貼曲細精管最外緣基底膜外（Tunica propria）的扁平紡錘細胞（似平滑肌）。", "註記：筆記標示 Myoid cell 不考，但千萬不可跟乳腺 Myoepithelial cell 搞混！"], "others": ["Leydig cell (管間)", "Spermatogonia (管內貼底)"], "warn": "絕對不要把乳腺的 Myoepithelial cell 誤寫成 Myoid cell（寫錯全錯）。"}, {"id": "male_14", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_14.png", "origFile": "Male reproductive14.png", "ans": "Leydig cell", "accepts": ["Leydig cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "視線移出曲細精管，看管子與管子之間的三角形空隙（Interstitial tissue）。", "成群分布、體積大、淡粉紅嗜酸胞質、圓核（分泌睪固酮）→ Leydig cell。"], "others": ["Seminiferous tubule", "Sertoli cell", "Spermatogonia"], "warn": "只寫 interstitial cell 不給分！必須寫 Leydig cell。"}, {"id": "male_15", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_15.png", "origFile": "Male reproductive15.png", "ans": "Sertoli cell", "accepts": ["Sertoli cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "在曲細精管內，找位置近基底膜略往內、全場最透亮的細胞核（看核型比位置準）。", "卵圓或略帶凹痕的「淡白透亮大核＋正中央單顆明顯大黑核仁（貓頭鷹眼）」→ Sertoli cell。"], "others": ["Spermatogonia (貼底深染)", "Primary spermatocyte (最大豹紋核)", "Early / Late spermatid", "Leydig cell (管外)"], "warn": "歷屆答對率 48.7%！口訣：淡白核＋單顆黑眼珠＝Sertoli cell。"}, {"id": "male_16", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_16.png", "origFile": "Male reproductive16.png", "ans": "Spermatogonia", "accepts": ["Spermatogonia"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "沿著曲細精管最外圈、死貼著基底膜（Basement membrane）找。", "緊貼基底膜排成一圈、中等圓核或半圓核、染色均勻偏深 → Spermatogonia。"], "others": ["Primary spermatocyte", "Sertoli cell", "Early / Late spermatid"], "warn": ""}, {"id": "male_17", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_17.png", "origFile": "Male reproductive17.png", "ans": "Spermatocyte", "accepts": ["Spermatocyte", "primary spermatocyte", "spermatocytes"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "往曲細精管中間層看，鎖定「全場體積最大顆」的圓核。", "大正圓核、內部染色質呈明顯粗絲狀／毛線球／豹紋團塊 → Primary spermatocyte / Spermatocyte。"], "others": ["Spermatogonia", "Early spermatid", "Sertoli cell"], "warn": ""}, {"id": "male_18", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_18.png", "origFile": "Male reproductive18.png", "ans": "Spermatid", "accepts": ["Spermatid"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "靠近曲細精管管腔內側的晚期生殖細胞。", "小正圓核為 Early spermatid、濃縮拉長子彈頭為 Late spermatid → Spermatid。"], "others": ["Early spermatid", "Late spermatid", "Spermatocyte"], "warn": ""}, {"id": "male_19", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_19.png", "origFile": "Male reproductive19.png", "ans": "Leydig cell", "accepts": ["Leydig cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "視線移出曲細精管，看管子與管子之間的三角形空隙（Interstitial tissue）。", "成群分布、體積大、淡粉紅嗜酸胞質、圓核（分泌睪固酮）→ Leydig cell。"], "others": ["Seminiferous tubule", "Sertoli cell", "Spermatogonia"], "warn": "只寫 interstitial cell 不給分！必須寫 Leydig cell。"}, {"id": "male_20", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_20.png", "origFile": "Male reproductive20.png", "ans": "Myoid cell", "accepts": ["Myoid cell"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "緊貼曲細精管最外緣基底膜外（Tunica propria）的扁平紡錘細胞（似平滑肌）。", "註記：筆記標示 Myoid cell 不考，但千萬不可跟乳腺 Myoepithelial cell 搞混！"], "others": ["Leydig cell (管間)", "Spermatogonia (管內貼底)"], "warn": "絕對不要把乳腺的 Myoepithelial cell 誤寫成 Myoid cell（寫錯全錯）。"}, {"id": "male_21", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸網 (Rete testis)", "img": "images/male_21.png", "origFile": "Male reproductive21.png", "ans": "Rete testis", "accepts": ["Rete testis"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "低倍找「唯一穿行在厚實緻密結締組織（Mediastinum）裡面」的不規則相連網狀管腔。", "單層立方上皮（受荷爾蒙影響常偏扁）穿在厚粉紅 CT 中 → Rete testis。"], "others": ["Seminiferous tubule", "Efferent tubules", "Tunica albuginea"], "warn": ""}, {"id": "male_22", "sys": "male", "sysLabel": "男性生殖系統", "organ": "睪丸 (Testis)", "img": "images/male_22.png", "origFile": "Male reproductive22.png", "ans": "Seminiferous tubule", "accepts": ["Seminiferous tubule"], "steps": ["低倍滿滿大型圓管（曲細精管），外包厚粉紅白膜（Tunica albuginea）→ 睪丸 (Testis)。", "先確認器官為 睪丸 (Testis)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Seminiferous tubule。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_23", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_23.png", "origFile": "Male reproductive23.png", "ans": "Epididymis", "accepts": ["Epididymis"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "管腔「圓滑平整」、上皮整齊一致，洞裡常堆滿精子團塊（對比星狀輸出小管）。", "高柱狀 Principal cell 頂端帶超長絨毛（Stereocilia，吸收功能），貼底小核為 Basal cell → Epididymis。"], "others": ["Principal cell", "Basal cell", "Stereocilia", "Spermatozoa", "Efferent tubule (星狀對比)"], "warn": ""}, {"id": "male_24", "sys": "male", "sysLabel": "男性生殖系統", "organ": "輸出小管 (Efferent tubules)", "img": "images/male_24.png", "origFile": "Male reproductive24.png", "ans": "Efferent tubule", "accepts": ["Efferent tubule", "efferent tubules", "efferent ductule", "efferent ductules"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "與副睪同片或單獨出現，關鍵看管腔輪廓呈「星星狀／波浪鋸齒狀」。", "由高個子有纖毛（Tall columnar ciliated cell）與矮個子微絨毛（Short unciliated cell）交替排列形成鋸齒 → Efferent tubule。"], "others": ["Epididymis (圓滑管腔對比)", "Tall columnar ciliated cell", "Short unciliated cell", "Pseudostratified columnar epithelium"], "warn": "歷屆答對率僅 39.0%！筆記標註必考，千萬不可拼成 afferent（寫錯全錯）。"}, {"id": "male_25", "sys": "male", "sysLabel": "男性生殖系統", "organ": "輸出小管 (Efferent tubules)", "img": "images/male_25.png", "origFile": "Male reproductive25.png", "ans": "Tall columnar ciliated cell", "accepts": ["Tall columnar ciliated cell"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "與副睪同片或單獨出現，關鍵看管腔輪廓呈「星星狀／波浪鋸齒狀」。", "由高個子有纖毛（Tall columnar ciliated cell）與矮個子微絨毛（Short unciliated cell）交替排列形成鋸齒 → Tall columnar ciliated cell。"], "others": ["Epididymis (圓滑管腔對比)", "Tall columnar ciliated cell", "Short unciliated cell", "Pseudostratified columnar epithelium"], "warn": "歷屆答對率僅 39.0%！筆記標註必考，千萬不可拼成 afferent（寫錯全錯）。"}, {"id": "male_26", "sys": "male", "sysLabel": "男性生殖系統", "organ": "輸出小管 (Efferent tubules)", "img": "images/male_26.png", "origFile": "Male reproductive26.png", "ans": "Short unciliated cell", "accepts": ["Short unciliated cell"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "與副睪同片或單獨出現，關鍵看管腔輪廓呈「星星狀／波浪鋸齒狀」。", "由高個子有纖毛（Tall columnar ciliated cell）與矮個子微絨毛（Short unciliated cell）交替排列形成鋸齒 → Short unciliated cell。"], "others": ["Epididymis (圓滑管腔對比)", "Tall columnar ciliated cell", "Short unciliated cell", "Pseudostratified columnar epithelium"], "warn": "歷屆答對率僅 39.0%！筆記標註必考，千萬不可拼成 afferent（寫錯全錯）。"}, {"id": "male_27", "sys": "male", "sysLabel": "男性生殖系統", "organ": "輸出小管 (Efferent tubules)", "img": "images/male_27.png", "origFile": "Male reproductive27.png", "ans": "Pseudostratified columnar epithelium", "accepts": ["Pseudostratified columnar epithelium"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "先確認器官為 輸出小管 (Efferent tubules)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Pseudostratified columnar epithelium。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_28", "sys": "male", "sysLabel": "男性生殖系統", "organ": "輸出小管 (Efferent tubules)", "img": "images/male_28.png", "origFile": "Male reproductive28.png", "ans": "Efferent tubules", "accepts": ["Efferent tubules", "efferent tubule", "efferent ductule", "efferent ductules"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "與副睪同片或單獨出現，關鍵看管腔輪廓呈「星星狀／波浪鋸齒狀」。", "由高個子有纖毛（Tall columnar ciliated cell）與矮個子微絨毛（Short unciliated cell）交替排列形成鋸齒 → Efferent tubules。"], "others": ["Epididymis (圓滑管腔對比)", "Tall columnar ciliated cell", "Short unciliated cell", "Pseudostratified columnar epithelium"], "warn": "歷屆答對率僅 39.0%！筆記標註必考，千萬不可拼成 afferent（寫錯全錯）。"}, {"id": "male_29", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_29.png", "origFile": "Male reproductive29.png", "ans": "Basal cell", "accepts": ["Basal cell"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "管腔「圓滑平整」、上皮整齊一致，洞裡常堆滿精子團塊（對比星狀輸出小管）。", "高柱狀 Principal cell 頂端帶超長絨毛（Stereocilia，吸收功能），貼底小核為 Basal cell → Basal cell。"], "others": ["Principal cell", "Basal cell", "Stereocilia", "Spermatozoa", "Efferent tubule (星狀對比)"], "warn": ""}, {"id": "male_30", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_30.png", "origFile": "Male reproductive30.png", "ans": "Principal cell", "accepts": ["Principal cell"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "管腔「圓滑平整」、上皮整齊一致，洞裡常堆滿精子團塊（對比星狀輸出小管）。", "高柱狀 Principal cell 頂端帶超長絨毛（Stereocilia，吸收功能），貼底小核為 Basal cell → Principal cell。"], "others": ["Principal cell", "Basal cell", "Stereocilia", "Spermatozoa", "Efferent tubule (星狀對比)"], "warn": ""}, {"id": "male_31", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_31.png", "origFile": "Male reproductive31.png", "ans": "Stereocilia", "accepts": ["Stereocilia"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "管腔「圓滑平整」、上皮整齊一致，洞裡常堆滿精子團塊（對比星狀輸出小管）。", "高柱狀 Principal cell 頂端帶超長絨毛（Stereocilia，吸收功能），貼底小核為 Basal cell → Stereocilia。"], "others": ["Principal cell", "Basal cell", "Stereocilia", "Spermatozoa", "Efferent tubule (星狀對比)"], "warn": ""}, {"id": "male_32", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_32.png", "origFile": "Male reproductive32.png", "ans": "Basal cell", "accepts": ["Basal cell"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "管腔「圓滑平整」、上皮整齊一致，洞裡常堆滿精子團塊（對比星狀輸出小管）。", "高柱狀 Principal cell 頂端帶超長絨毛（Stereocilia，吸收功能），貼底小核為 Basal cell → Basal cell。"], "others": ["Principal cell", "Basal cell", "Stereocilia", "Spermatozoa", "Efferent tubule (星狀對比)"], "warn": ""}, {"id": "male_33", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_33.png", "origFile": "Male reproductive33.png", "ans": "Principal cell", "accepts": ["Principal cell"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "管腔「圓滑平整」、上皮整齊一致，洞裡常堆滿精子團塊（對比星狀輸出小管）。", "高柱狀 Principal cell 頂端帶超長絨毛（Stereocilia，吸收功能），貼底小核為 Basal cell → Principal cell。"], "others": ["Principal cell", "Basal cell", "Stereocilia", "Spermatozoa", "Efferent tubule (星狀對比)"], "warn": ""}, {"id": "male_34", "sys": "male", "sysLabel": "男性生殖系統", "organ": "副睪 (Epididymis)", "img": "images/male_34.png", "origFile": "Male reproductive34.png", "ans": "Spermatozoa", "accepts": ["Spermatozoa"], "steps": ["成群中等大小單壁管子（無多層生殖上皮），看管腔是圓滑（副睪）還是星狀鋸齒（輸出小管）。", "先確認器官為 副睪 (Epididymis)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Spermatozoa。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_35", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精索 (Spermatic cord)", "img": "images/male_35.png", "origFile": "Male reproductive35.png", "ans": "Ductus deferens", "accepts": ["Ductus deferens", "vas deferens"], "steps": ["一大坨結締組織包著「超厚三層肌肉單管＋成群血管＋外緣粗骨骼肌」→ 精索 (Spermatic cord)。", "精索內全場最顯眼的單一厚壁圓管：平滑肌厚到誇張（內縱、中環、外縱三層）。", "管腔極小呈不規則星狀皺褶、假複層柱狀＋靜纖毛 → Ductus deferens (Vas deferens)。"], "others": ["Pampiniform plexus (3層肌靜脈叢)", "Testicular artery", "Cremaster muscle (骨骼肌)"], "warn": "歷屆答對率 52.6%，可寫 Ductus deferens 或 Vas deferens。"}, {"id": "male_36", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精索 (Spermatic cord)", "img": "images/male_36.png", "origFile": "Male reproductive36.png", "ans": "Pampiniform plexus and Testicular artery", "accepts": ["Pampiniform plexus and Testicular artery"], "steps": ["一大坨結締組織包著「超厚三層肌肉單管＋成群血管＋外緣粗骨骼肌」→ 精索 (Spermatic cord)。", "同在精索切面中，先認出超厚壁的 Ductus deferens，再看周圍配角。", "最外緣粗大骨骼肌＝Cremaster muscle；具波浪彈性膜動脈＝Testicular artery；成群厚壁（3 層平滑肌）靜脈叢＝Pampiniform plexus。"], "others": ["Ductus deferens", "Pampiniform plexus", "Testicular artery", "Cremaster muscle"], "warn": "Pampiniform plexus 只寫 testicular vein 僅給半對！"}, {"id": "male_37", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精索 (Spermatic cord)", "img": "images/male_37.png", "origFile": "Male reproductive37.png", "ans": "Testicular artery", "accepts": ["Testicular artery"], "steps": ["一大坨結締組織包著「超厚三層肌肉單管＋成群血管＋外緣粗骨骼肌」→ 精索 (Spermatic cord)。", "同在精索切面中，先認出超厚壁的 Ductus deferens，再看周圍配角。", "最外緣粗大骨骼肌＝Cremaster muscle；具波浪彈性膜動脈＝Testicular artery；成群厚壁（3 層平滑肌）靜脈叢＝Pampiniform plexus。"], "others": ["Ductus deferens", "Pampiniform plexus", "Testicular artery", "Cremaster muscle"], "warn": "Pampiniform plexus 只寫 testicular vein 僅給半對！"}, {"id": "male_38", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精索 (Spermatic cord)", "img": "images/male_38.png", "origFile": "Male reproductive38.png", "ans": "Pampiniform plexus", "accepts": ["Pampiniform plexus"], "steps": ["一大坨結締組織包著「超厚三層肌肉單管＋成群血管＋外緣粗骨骼肌」→ 精索 (Spermatic cord)。", "同在精索切面中，先認出超厚壁的 Ductus deferens，再看周圍配角。", "最外緣粗大骨骼肌＝Cremaster muscle；具波浪彈性膜動脈＝Testicular artery；成群厚壁（3 層平滑肌）靜脈叢＝Pampiniform plexus。"], "others": ["Ductus deferens", "Pampiniform plexus", "Testicular artery", "Cremaster muscle"], "warn": "Pampiniform plexus 只寫 testicular vein 僅給半對！"}, {"id": "male_39", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精索 (Spermatic cord)", "img": "images/male_39.png", "origFile": "Male reproductive39.png", "ans": "Testicular artery", "accepts": ["Testicular artery"], "steps": ["一大坨結締組織包著「超厚三層肌肉單管＋成群血管＋外緣粗骨骼肌」→ 精索 (Spermatic cord)。", "同在精索切面中，先認出超厚壁的 Ductus deferens，再看周圍配角。", "最外緣粗大骨骼肌＝Cremaster muscle；具波浪彈性膜動脈＝Testicular artery；成群厚壁（3 層平滑肌）靜脈叢＝Pampiniform plexus。"], "others": ["Ductus deferens", "Pampiniform plexus", "Testicular artery", "Cremaster muscle"], "warn": "Pampiniform plexus 只寫 testicular vein 僅給半對！"}, {"id": "male_40", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精索 (Spermatic cord)", "img": "images/male_40.png", "origFile": "Male reproductive40.png", "ans": "Cremaster muscles", "accepts": ["Cremaster muscles", "cremaster muscle"], "steps": ["一大坨結締組織包著「超厚三層肌肉單管＋成群血管＋外緣粗骨骼肌」→ 精索 (Spermatic cord)。", "同在精索切面中，先認出超厚壁的 Ductus deferens，再看周圍配角。", "最外緣粗大骨骼肌＝Cremaster muscle；具波浪彈性膜動脈＝Testicular artery；成群厚壁（3 層平滑肌）靜脈叢＝Pampiniform plexus。"], "others": ["Ductus deferens", "Pampiniform plexus", "Testicular artery", "Cremaster muscle"], "warn": "Pampiniform plexus 只寫 testicular vein 僅給半對！"}, {"id": "male_41", "sys": "male", "sysLabel": "男性生殖系統", "organ": "攝護腺 (Prostate gland)", "img": "images/male_41.png", "origFile": "Male reproductive41.png", "ans": "Prostate concretion", "accepts": ["Prostate concretion", "corpora amylacea", "prostatic concretion"], "steps": ["粉紅皺褶腺體＋大片厚實粉紅平滑肌間質＋腔內同心圓結石 → 攝護腺 (Prostate gland)。", "副性腺雙胞胎 PK：找「大片厚實粉紅肉質間質（Fibromuscular tissue）」＋「腔內同心圓粉紫結石（Prostate concretion）」。", "有結石＋厚間質直接鎖定攝護腺（排除儲精囊）→ Prostate concretion。"], "others": ["Prostate gland", "Prostate concretion (Corpora amylacea)", "Fibromuscular tissue"], "warn": ""}, {"id": "male_42", "sys": "male", "sysLabel": "男性生殖系統", "organ": "攝護腺 (Prostate gland)", "img": "images/male_42.png", "origFile": "Male reproductive42.png", "ans": "Prostate gland", "accepts": ["Prostate gland"], "steps": ["粉紅皺褶腺體＋大片厚實粉紅平滑肌間質＋腔內同心圓結石 → 攝護腺 (Prostate gland)。", "副性腺雙胞胎 PK：找「大片厚實粉紅肉質間質（Fibromuscular tissue）」＋「腔內同心圓粉紫結石（Prostate concretion）」。", "有結石＋厚間質直接鎖定攝護腺（排除儲精囊）→ Prostate gland。"], "others": ["Prostate gland", "Prostate concretion (Corpora amylacea)", "Fibromuscular tissue"], "warn": ""}, {"id": "male_43", "sys": "male", "sysLabel": "男性生殖系統", "organ": "攝護腺 (Prostate gland)", "img": "images/male_43.png", "origFile": "Male reproductive43.png", "ans": "Fibromuscular tissue", "accepts": ["Fibromuscular tissue"], "steps": ["粉紅皺褶腺體＋大片厚實粉紅平滑肌間質＋腔內同心圓結石 → 攝護腺 (Prostate gland)。", "副性腺雙胞胎 PK：找「大片厚實粉紅肉質間質（Fibromuscular tissue）」＋「腔內同心圓粉紫結石（Prostate concretion）」。", "有結石＋厚間質直接鎖定攝護腺（排除儲精囊）→ Fibromuscular tissue。"], "others": ["Prostate gland", "Prostate concretion (Corpora amylacea)", "Fibromuscular tissue"], "warn": ""}, {"id": "male_44", "sys": "male", "sysLabel": "男性生殖系統", "organ": "攝護腺 (Prostate gland)", "img": "images/male_44.png", "origFile": "Male reproductive44.png", "ans": "Prostate gland、Prostate concretion", "accepts": ["Prostate gland、Prostate concretion", "Prostate gland", "Prostate concretion", "Prostate gland, Prostate concretion", "Prostate gland Prostate concretion"], "steps": ["粉紅皺褶腺體＋大片厚實粉紅平滑肌間質＋腔內同心圓結石 → 攝護腺 (Prostate gland)。", "副性腺雙胞胎 PK：找「大片厚實粉紅肉質間質（Fibromuscular tissue）」＋「腔內同心圓粉紫結石（Prostate concretion）」。", "有結石＋厚間質直接鎖定攝護腺（排除儲精囊）→ Prostate gland、Prostate concretion。"], "others": ["Prostate gland", "Prostate concretion (Corpora amylacea)", "Fibromuscular tissue"], "warn": ""}, {"id": "male_45", "sys": "male", "sysLabel": "男性生殖系統", "organ": "儲精囊 (Seminal vesicle)", "img": "images/male_45.png", "origFile": "Male reproductive45.png", "ans": "Mucosal folds、Seminal vesicle", "accepts": ["Mucosal folds、Seminal vesicle", "Mucosal folds", "Seminal vesicle", "Mucosal folds, Seminal vesicle", "Mucosal folds Seminal vesicle"], "steps": ["極度密集分支的迷宮皺褶、幾乎無厚間質、無結石、外有明顯肌層 → 儲精囊 (Seminal vesicle)。", "副性腺雙胞胎 PK：無結石、幾乎無厚間質，整片塞滿「極度細密分支的黏膜皺褶迷宮」。", "常切不到大管腔、外包明顯平滑肌層、上皮為假複層柱狀 → Mucosal folds、Seminal vesicle。"], "others": ["Seminal vesicle", "Mucosal folds", "Pseudostratified columnar epithelium", "Muscular layer"], "warn": "極易與 Prostate gland 搞混！口訣：無石無厚肉、極密細皺褶＝Seminal vesicle。"}, {"id": "male_46", "sys": "male", "sysLabel": "男性生殖系統", "organ": "儲精囊 (Seminal vesicle)", "img": "images/male_46.png", "origFile": "Male reproductive46.png", "ans": "Pseudostratified columnar epithelium", "accepts": ["Pseudostratified columnar epithelium"], "steps": ["極度密集分支的迷宮皺褶、幾乎無厚間質、無結石、外有明顯肌層 → 儲精囊 (Seminal vesicle)。", "先確認器官為 儲精囊 (Seminal vesicle)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Pseudostratified columnar epithelium。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_47", "sys": "male", "sysLabel": "男性生殖系統", "organ": "儲精囊 (Seminal vesicle)", "img": "images/male_47.png", "origFile": "Male reproductive47.png", "ans": "Muscular layer", "accepts": ["Muscular layer"], "steps": ["極度密集分支的迷宮皺褶、幾乎無厚間質、無結石、外有明顯肌層 → 儲精囊 (Seminal vesicle)。", "先確認器官為 儲精囊 (Seminal vesicle)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Muscular layer。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "male_48", "sys": "male", "sysLabel": "男性生殖系統", "organ": "儲精囊 (Seminal vesicle)", "img": "images/male_48.png", "origFile": "Male reproductive48.png", "ans": "Seminal vesicle", "accepts": ["Seminal vesicle"], "steps": ["極度密集分支的迷宮皺褶、幾乎無厚間質、無結石、外有明顯肌層 → 儲精囊 (Seminal vesicle)。", "副性腺雙胞胎 PK：無結石、幾乎無厚間質，整片塞滿「極度細密分支的黏膜皺褶迷宮」。", "常切不到大管腔、外包明顯平滑肌層、上皮為假複層柱狀 → Seminal vesicle。"], "others": ["Seminal vesicle", "Mucosal folds", "Pseudostratified columnar epithelium", "Muscular layer"], "warn": "極易與 Prostate gland 搞混！口訣：無石無厚肉、極密細皺褶＝Seminal vesicle。"}, {"id": "male_49", "sys": "male", "sysLabel": "男性生殖系統", "organ": "精子抹片 (Spermatozoa smear)", "img": "images/male_49.png", "origFile": "Male reproductive49.png", "ans": "Spermatozoa", "accepts": ["Spermatozoa"], "steps": ["游離蝌蚪狀抹片（Iron hematoxylin 染色）→ 精子抹片 (Spermatozoa)。", "先確認器官為 精子抹片 (Spermatozoa smear)，依管腔輪廓與細胞核特徵判讀。", "鎖定目標 → Spermatozoa。"], "others": ["Tunica albuginea", "Seminiferous tubule", "Leydig cell", "Sertoli cell"], "warn": ""}, {"id": "female_01", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_01.png", "origFile": "Female Reproductive1.png", "ans": "Medulla、Cortex", "accepts": ["Medulla、Cortex", "Medulla", "Cortex", "Medulla, Cortex", "Medulla Cortex"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Medulla、Cortex。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_02", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_02.png", "origFile": "Female Reproductive2.png", "ans": "Germinal epithelium", "accepts": ["Germinal epithelium"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Germinal epithelium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_03", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_03.png", "origFile": "Female Reproductive3.png", "ans": "Tunica albuginea", "accepts": ["Tunica albuginea"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Tunica albuginea。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_04", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_04.png", "origFile": "Female Reproductive4.png", "ans": "Primordial follicle", "accepts": ["Primordial follicle"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "緊貼卵巢白膜下方的最淺層皮質，尋找成群最小顆的濾泡（無空腔 Antrum）。", "卵母細胞外僅包覆「單層扁平」濾泡細胞 → Primordial follicle。"], "others": ["Primary follicle (單層/多層立方)", "Tunica albuginea", "Germinal epithelium"], "warn": "注意拼字 Primordial（有 r，不是 Primodial）。"}, {"id": "female_05", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_05.png", "origFile": "Female Reproductive5.png", "ans": "Primary follicle", "accepts": ["Primary follicle"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "無濾泡空腔（Antrum），看卵子外圍濾泡細胞已變成「方方正正的立方細胞」。", "單層立方＝Early primary follicle；多層立方＋明顯粉紅透明帶＝Late primary follicle → Primary follicle。"], "others": ["Primordial follicle (扁平)", "Zona pellucida (粉紅厚帶)", "Secondary follicle (有小空腔)"], "warn": ""}, {"id": "female_06", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_06.png", "origFile": "Female Reproductive6.png", "ans": "Antrum", "accepts": ["Antrum"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Antrum。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_07", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_07.png", "origFile": "Female Reproductive7.png", "ans": "Primordial follicle", "accepts": ["Primordial follicle"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "緊貼卵巢白膜下方的最淺層皮質，尋找成群最小顆的濾泡（無空腔 Antrum）。", "卵母細胞外僅包覆「單層扁平」濾泡細胞 → Primordial follicle。"], "others": ["Primary follicle (單層/多層立方)", "Tunica albuginea", "Germinal epithelium"], "warn": "注意拼字 Primordial（有 r，不是 Primodial）。"}, {"id": "female_08", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_08.png", "origFile": "Female Reproductive8.png", "ans": "Primary follicle", "accepts": ["Primary follicle"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "無濾泡空腔（Antrum），看卵子外圍濾泡細胞已變成「方方正正的立方細胞」。", "單層立方＝Early primary follicle；多層立方＋明顯粉紅透明帶＝Late primary follicle → Primary follicle。"], "others": ["Primordial follicle (扁平)", "Zona pellucida (粉紅厚帶)", "Secondary follicle (有小空腔)"], "warn": ""}, {"id": "female_09", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_09.png", "origFile": "Female Reproductive9.png", "ans": "Zona pellucida", "accepts": ["Zona pellucida"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Zona pellucida。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_10", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_10.png", "origFile": "Female Reproductive10.png", "ans": "Follicle cell", "accepts": ["Follicle cell"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Follicle cell。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_11", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_11.png", "origFile": "Female Reproductive11.png", "ans": "Oocyte", "accepts": ["Oocyte"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Oocyte。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_12", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_12.png", "origFile": "Female Reproductive12.png", "ans": "Secondary follicle", "accepts": ["Secondary follicle"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "多層顆粒細胞之間開始出現「局部散在的粉紅液體小空腔（Antrum）」。", "已有 Antrum 但尚未融合成單一巨大空腔 → Secondary follicle。"], "others": ["Antrum", "Granulosa cell", "Zona pellucida", "Theca interna / externa"], "warn": ""}, {"id": "female_13", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_13.png", "origFile": "Female Reproductive13.png", "ans": "Granulosa cell", "accepts": ["Granulosa cell"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Granulosa cell。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_14", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_14.png", "origFile": "Female Reproductive14.png", "ans": "Antrum", "accepts": ["Antrum"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Antrum。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_15", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_15.png", "origFile": "Female Reproductive15.png", "ans": "Corona radiata", "accepts": ["Corona radiata"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "在成熟／次級濾泡的卵丘上，緊貼在粉紅透明帶（Zona pellucida）最外緣的第一圈細胞。", "如皇冠般放射狀緊貼卵子透明帶的最內層細胞圈 → Corona radiata。"], "others": ["Cumulus oophorus (整個卵丘)", "Zona pellucida", "Stratum granulosum", "Antrum"], "warn": "歷屆答對率 53.8%！問細胞層專有名稱不可只寫 granulosa cell（全錯）。"}, {"id": "female_16", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_16.png", "origFile": "Female Reproductive16.png", "ans": "Cumulus oophorus", "accepts": ["Cumulus oophorus"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "成熟濾泡單一大空腔內，把卵母細胞整顆托起來、突向空腔的細胞山丘。", "包含卵子周圍整座支撐丘狀結構 → Cumulus oophorus。"], "others": ["Corona radiata (最內一圈)", "Antrum", "Stratum granulosum"], "warn": "只寫 oophorus 不給分，須完整拼寫 Cumulus oophorus。"}, {"id": "female_17", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_17.png", "origFile": "Female Reproductive17.png", "ans": "Stratum granulosum、Theca interna、Theca externa", "accepts": ["Stratum granulosum、Theca interna、Theca externa", "Stratum granulosum", "Theca interna", "Theca externa", "Stratum granulosum, Theca interna, Theca externa", "Stratum granulosum Theca interna Theca externa"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "濾泡壁由內往外三層：無血管多層紫細胞（Stratum granulosum）→ 富含血管淡胖細胞（Theca interna）→ 最外纖維層（Theca externa）。", "依由內而外層次定位 → Stratum granulosum、Theca interna、Theca externa。"], "others": ["Stratum granulosum", "Theca interna", "Theca externa", "Antrum"], "warn": "Theca interna 歷屆答對率僅 40.4%，記住它在顆粒層正外側、具血管。"}, {"id": "female_18", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_18.png", "origFile": "Female Reproductive18.png", "ans": "Antrum", "accepts": ["Antrum"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Antrum。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_19", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_19.png", "origFile": "Female Reproductive19.png", "ans": "Granulosa lutein cells", "accepts": ["Granulosa lutein cells", "granulosa lutein cell"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "低倍是一大片淡粉紅皺褶實心肉塊（完全沒濾泡、沒管腔）→ 黃體 (Corpus luteum)。", "口訣「G 胖圓」：佔 80%、體積超大肥厚多角形淡粉紅細胞、圓淡核 → Granulosa lutein cell。"], "others": ["Theca lutein cell (外緣瘦小深染)", "Corpus albicans (淡粉疤痕)"], "warn": "歷屆答對率 42.0%！漏寫 lutein 直接 0 分；字首誤拼成 glomerulosa 也直接 0 分！"}, {"id": "female_20", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_20.png", "origFile": "Female Reproductive20.png", "ans": "Theca lutein cells", "accepts": ["Theca lutein cells", "theca lutein cell"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "黃體外圍折疊凹入處，對比旁邊肥大的 Granulosa lutein cell。", "口訣「T 瘦小深染」：位在外緣折痕、體積較小、染色較深 → Theca lutein cell。"], "others": ["Granulosa lutein cell (大而淡粉)"], "warn": ""}, {"id": "female_21", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_21.png", "origFile": "Female Reproductive21.png", "ans": "Corpus albicans", "accepts": ["Corpus albicans"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "卵巢內一大塊「幾乎沒有細胞核、均勻淡粉紅／偏白玻樣」的實心疤痕。", "黃體退化後的結締組織疤痕（Hyaline material）→ Corpus albicans。"], "others": ["Corpus luteum", "Ovary (post menopause)"], "warn": ""}, {"id": "female_22", "sys": "female", "sysLabel": "女性生殖系統", "organ": "卵巢 (Ovary)", "img": "images/female_22.png", "origFile": "Female Reproductive22.png", "ans": "Ovary (post menopause)", "accepts": ["Ovary (post menopause)", "ovary", "postmenopausal ovary", "post menopause ovary"], "steps": ["旋渦狀紫紅間質中散布圓球卵子／各期濾泡，或整片肥大淡粉紅實心黃體／疤痕白體 → 卵巢 (Ovary)。", "先定位器官為 卵巢 (Ovary)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Ovary (post menopause)。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_23", "sys": "female", "sysLabel": "女性生殖系統", "organ": "輸卵管 (Oviduct / Fallopian tube)", "img": "images/female_23.png", "origFile": "Female Reproductive23.png", "ans": "Mucosa", "accepts": ["Mucosa"], "steps": ["單一管腔內塞滿極長樹枝狀迷宮皺褶、無黏膜下層、外有平滑肌 → 輸卵管 (Oviduct)。", "先定位器官為 輸卵管 (Oviduct / Fallopian tube)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Mucosa。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_24", "sys": "female", "sysLabel": "女性生殖系統", "organ": "輸卵管 (Oviduct / Fallopian tube)", "img": "images/female_24.png", "origFile": "Female Reproductive24.png", "ans": "Peg cell", "accepts": ["Peg cell"], "steps": ["單一管腔內塞滿極長樹枝狀迷宮皺褶、無黏膜下層、外有平滑肌 → 輸卵管 (Oviduct)。", "高倍聚焦輸卵管分支皺褶的單層柱狀上皮，在滿排纖毛細胞之間找異類。", "沒有纖毛、體積細窄深染、細胞核常略往管腔凸出的分泌細胞 → Peg cell。"], "others": ["Ciliated simple columnar epithelium", "Lamina propria", "Mucosa"], "warn": ""}, {"id": "female_25", "sys": "female", "sysLabel": "女性生殖系統", "organ": "輸卵管 (Oviduct / Fallopian tube)", "img": "images/female_25.png", "origFile": "Female Reproductive25.png", "ans": "Ciliated simple columnar epithelium", "accepts": ["Ciliated simple columnar epithelium"], "steps": ["單一管腔內塞滿極長樹枝狀迷宮皺褶、無黏膜下層、外有平滑肌 → 輸卵管 (Oviduct)。", "先定位器官為 輸卵管 (Oviduct / Fallopian tube)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Ciliated simple columnar epithelium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_26", "sys": "female", "sysLabel": "女性生殖系統", "organ": "輸卵管 (Oviduct / Fallopian tube)", "img": "images/female_26.png", "origFile": "Female Reproductive26.png", "ans": "Lamina propria", "accepts": ["Lamina propria"], "steps": ["單一管腔內塞滿極長樹枝狀迷宮皺褶、無黏膜下層、外有平滑肌 → 輸卵管 (Oviduct)。", "先定位器官為 輸卵管 (Oviduct / Fallopian tube)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Lamina propria。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_27", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮 (Uterus)", "img": "images/female_27.png", "origFile": "Female Reproductive27.png", "ans": "Endometrium、Myometrium", "accepts": ["Endometrium、Myometrium", "Endometrium", "Myometrium", "Endometrium, Myometrium", "Endometrium Myometrium"], "steps": ["超厚粉紅平滑肌壁（Myometrium）＋內層具豐富管狀腺體的黏膜（Endometrium）→ 子宮 (Uterus)。", "先定位器官為 子宮 (Uterus)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Endometrium、Myometrium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_28", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮 (Uterus)", "img": "images/female_28.png", "origFile": "Female Reproductive28.png", "ans": "Myometrium、Endometrium", "accepts": ["Myometrium、Endometrium", "Myometrium", "Endometrium", "Myometrium, Endometrium", "Myometrium Endometrium"], "steps": ["超厚粉紅平滑肌壁（Myometrium）＋內層具豐富管狀腺體的黏膜（Endometrium）→ 子宮 (Uterus)。", "先定位器官為 子宮 (Uterus)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Myometrium、Endometrium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_29", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮 (Uterus)", "img": "images/female_29.png", "origFile": "Female Reproductive29.png", "ans": "Myometrium、Endometrium", "accepts": ["Myometrium、Endometrium", "Myometrium", "Endometrium", "Myometrium, Endometrium", "Myometrium Endometrium"], "steps": ["超厚粉紅平滑肌壁（Myometrium）＋內層具豐富管狀腺體的黏膜（Endometrium）→ 子宮 (Uterus)。", "先定位器官為 子宮 (Uterus)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Myometrium、Endometrium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_30", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮 (Uterus)", "img": "images/female_30.png", "origFile": "Female Reproductive30.png", "ans": "Simple columnar epithelium", "accepts": ["Simple columnar epithelium"], "steps": ["超厚粉紅平滑肌壁（Myometrium）＋內層具豐富管狀腺體的黏膜（Endometrium）→ 子宮 (Uterus)。", "先定位器官為 子宮 (Uterus)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Simple columnar epithelium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_31", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮 (Uterus)", "img": "images/female_31.png", "origFile": "Female Reproductive31.png", "ans": "Uterine gland", "accepts": ["Uterine gland"], "steps": ["超厚粉紅平滑肌壁（Myometrium）＋內層具豐富管狀腺體的黏膜（Endometrium）→ 子宮 (Uterus)。", "先定位器官為 子宮 (Uterus)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Uterine gland。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_32", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮 (Uterus)", "img": "images/female_32.png", "origFile": "Female Reproductive32.png", "ans": "Endometrium stroma", "accepts": ["Endometrium stroma"], "steps": ["超厚粉紅平滑肌壁（Myometrium）＋內層具豐富管狀腺體的黏膜（Endometrium）→ 子宮 (Uterus)。", "先定位器官為 子宮 (Uterus)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Endometrium stroma。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_33", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮頸 (Cervix)", "img": "images/female_33.png", "origFile": "Female Reproductive33.png", "ans": "Nabothian cysts", "accepts": ["Nabothian cysts", "nabothian cyst"], "steps": ["厚實纖維肌壁表面可見「單層柱狀 ↔ 複層扁平」化生交界，或大型黏液水球（Nabothian cyst）→ 子宮頸 (Cervix)。", "子宮頸特點：黏液腺體阻塞膨大成大型水球（Nabothian cyst），表面可見柱狀轉複層扁平的化生區。", "依化生上皮或大水球特徵鎖定 → Nabothian cysts。"], "others": ["Nabothian cyst", "Metaplastic stratified squamous epithelium", "Simple columnar epithelium", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_34", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮頸 (Cervix)", "img": "images/female_34.png", "origFile": "Female Reproductive34.png", "ans": "Metaplastic stratified squamous epithelium", "accepts": ["Metaplastic stratified squamous epithelium"], "steps": ["厚實纖維肌壁表面可見「單層柱狀 ↔ 複層扁平」化生交界，或大型黏液水球（Nabothian cyst）→ 子宮頸 (Cervix)。", "子宮頸特點：黏液腺體阻塞膨大成大型水球（Nabothian cyst），表面可見柱狀轉複層扁平的化生區。", "依化生上皮或大水球特徵鎖定 → Metaplastic stratified squamous epithelium。"], "others": ["Nabothian cyst", "Metaplastic stratified squamous epithelium", "Simple columnar epithelium", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_35", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮頸 (Cervix)", "img": "images/female_35.png", "origFile": "Female Reproductive35.png", "ans": "Simple columnar epithelium", "accepts": ["Simple columnar epithelium"], "steps": ["厚實纖維肌壁表面可見「單層柱狀 ↔ 複層扁平」化生交界，或大型黏液水球（Nabothian cyst）→ 子宮頸 (Cervix)。", "先定位器官為 子宮頸 (Cervix)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Simple columnar epithelium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_36", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮頸 (Cervix)", "img": "images/female_36.png", "origFile": "Female Reproductive36.png", "ans": "Stratified squamous epithelium", "accepts": ["Stratified squamous epithelium"], "steps": ["厚實纖維肌壁表面可見「單層柱狀 ↔ 複層扁平」化生交界，或大型黏液水球（Nabothian cyst）→ 子宮頸 (Cervix)。", "先定位器官為 子宮頸 (Cervix)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Stratified squamous epithelium。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_37", "sys": "female", "sysLabel": "女性生殖系統", "organ": "子宮頸 (Cervix)", "img": "images/female_37.png", "origFile": "Female Reproductive37.png", "ans": "Cervix", "accepts": ["Cervix"], "steps": ["厚實纖維肌壁表面可見「單層柱狀 ↔ 複層扁平」化生交界，或大型黏液水球（Nabothian cyst）→ 子宮頸 (Cervix)。", "子宮頸特點：黏液腺體阻塞膨大成大型水球（Nabothian cyst），表面可見柱狀轉複層扁平的化生區。", "依化生上皮或大水球特徵鎖定 → Cervix。"], "others": ["Nabothian cyst", "Metaplastic stratified squamous epithelium", "Simple columnar epithelium", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_38", "sys": "female", "sysLabel": "女性生殖系統", "organ": "陰道 (Vagina)", "img": "images/female_38.png", "origFile": "Female Reproductive38.png", "ans": "Mucosa layer、Muscular layer", "accepts": ["Mucosa layer、Muscular layer", "Mucosa layer", "Muscular layer", "Mucosa layer, Muscular layer", "Mucosa layer Muscular layer"], "steps": ["表層覆蓋厚實偏白亮的「非角質化複層扁平上皮」且黏膜下完全沒有腺體 → 陰道 (Vagina)。", "先定位器官為 陰道 (Vagina)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Mucosa layer、Muscular layer。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_39", "sys": "female", "sysLabel": "女性生殖系統", "organ": "陰道 (Vagina)", "img": "images/female_39.png", "origFile": "Female Reproductive39.png", "ans": "Connective epithelium junction", "accepts": ["Connective epithelium junction"], "steps": ["表層覆蓋厚實偏白亮的「非角質化複層扁平上皮」且黏膜下完全沒有腺體 → 陰道 (Vagina)。", "先定位器官為 陰道 (Vagina)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Connective epithelium junction。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_40", "sys": "female", "sysLabel": "女性生殖系統", "organ": "陰道 (Vagina)", "img": "images/female_40.png", "origFile": "Female Reproductive40.png", "ans": "Stratified squamous epithelium (non-keratinized)", "accepts": ["Stratified squamous epithelium (non-keratinized)", "stratified squamous epithelium", "non-keratinized stratified squamous epithelium"], "steps": ["表層覆蓋厚實偏白亮的「非角質化複層扁平上皮」且黏膜下完全沒有腺體 → 陰道 (Vagina)。", "先定位器官為 陰道 (Vagina)，依上皮型態與肌層／基質特徵判斷。", "鎖定目標 → Stratified squamous epithelium (non-keratinized)。"], "others": ["Endometrium", "Myometrium", "Lamina propria", "Stratified squamous epithelium"], "warn": ""}, {"id": "female_41", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_41.png", "origFile": "Female Reproductive41.png", "ans": "Inactive lobules", "accepts": ["Inactive lobules", "inactive lobule"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Inactive lobules。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "female_42", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_42.png", "origFile": "Female Reproductive42.png", "ans": "Mammary gland", "accepts": ["Mammary gland"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Mammary gland。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "female_43", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_43.png", "origFile": "Female Reproductive43.png", "ans": "Active lobules", "accepts": ["Active lobules", "active lobule"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Active lobules。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "female_44", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_44.png", "origFile": "Female Reproductive44.png", "ans": "Terminal duct lobule unit", "accepts": ["Terminal duct lobule unit", "tdlu", "terminal duct lobular unit"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Terminal duct lobule unit。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "female_45", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_45.png", "origFile": "Female Reproductive45.png", "ans": "Terminal duct lobule unit", "accepts": ["Terminal duct lobule unit", "tdlu", "terminal duct lobular unit"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Terminal duct lobule unit。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "female_46", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_46.png", "origFile": "Female Reproductive46.png", "ans": "Interlobular duct", "accepts": ["Interlobular duct"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Interlobular duct。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "female_47", "sys": "female", "sysLabel": "女性生殖系統", "organ": "乳腺 (Mammary gland)", "img": "images/female_47.png", "origFile": "Female Reproductive47.png", "ans": "Intralobular duct、Alveoli", "accepts": ["Intralobular duct、Alveoli", "Intralobular duct", "Alveoli", "Intralobular duct, Alveoli", "Intralobular duct Alveoli"], "steps": ["紫紅色腺體小葉被粉紅緻密結締組織隔板（Septa）切成群島、旁伴大片空白脂肪且無表皮 → 乳腺 (Mammary gland)。", "看粉紅緻密 CT 與腺體的比例：粉紅海佔多數＋零星小葉＝Inactive (TDLU)；小葉爆滿泡泡＋粉紅乳汁＋細隔板 Septa＝Active (Alveoli)。", "小葉內小管＝Intralobular duct、小葉間大管＝Interlobular duct、泌乳囊泡＝Alveoli（外緣扁核 Myoepithelial cell）→ Intralobular duct、Alveoli。"], "others": ["Myoepithelial cell (外緣扁核)", "Alveoli / Acini", "Intralobular duct", "Interlobular duct", "Septa"], "warn": "乳腺 Alveoli / Acini 歷屆答對率 39.7%，外緣扁核必寫 Myoepithelial cell（不可寫 myoid）。"}, {"id": "urinary_01", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_01.png", "origFile": "Urinary1.png", "ans": "Glomerulus", "accepts": ["Glomerulus"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "腎皮質內圓形腎小體（Renal corpuscle）正中央的微血管毛線球。", "由有孔微血管叢與足細胞構成 → Glomerulus。"], "others": ["Urinary space (Bowman's space)", "Parietal layer of Bowman's capsule", "Macula densa"], "warn": "注意拼字 Glomerulus（字首寫成 granu- 直接全錯！）。"}, {"id": "urinary_02", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_02.png", "origFile": "Urinary2.png", "ans": "Urinary space", "accepts": ["Urinary space", "bowman's space", "bowmans space"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "腎絲球毛線球與最外圈單層扁平囊壁之間的「白色空隙」。", "初始濾液匯集處 → Urinary space / Bowman's space。"], "others": ["Glomerulus", "The parietal layer of Bowman's capsule", "Macula densa"], "warn": ""}, {"id": "urinary_03", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_03.png", "origFile": "Urinary3.png", "ans": "The parietal layer of Bowman's capsule", "accepts": ["The parietal layer of Bowman's capsule", "parietal layer of bowman's capsule", "parietal layer of bowman's corpuscle", "the parietal layer of bowman's corpuscle"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "緊包在白色 Urinary space 最外圈的一層「單層扁平上皮」。", "須完整寫出層次與名稱 → The parietal layer of Bowman's capsule (corpuscle)。"], "others": ["Urinary space", "Glomerulus", "PCT"], "warn": "歷屆答對率僅 40.7%！務必寫出 parietal layer of Bowman's capsule。"}, {"id": "urinary_04", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_04.png", "origFile": "Urinary4.png", "ans": "Macula densa", "accepts": ["Macula densa"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "找緊貼腎絲球血管極旁的遠曲小管（DCT）切面。", "靠腎絲球側的細胞核突然變得「極度擁擠、深紫密密麻麻排成一排」→ Macula densa。"], "others": ["Glomerulus", "Afferent arteriole", "Distal convoluted tubule"], "warn": "萬年必考！絕對不可拼成 medulla densa（全錯），只寫 densa 不給分。"}, {"id": "urinary_05", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_05.png", "origFile": "Urinary5.png", "ans": "Macula densa", "accepts": ["Macula densa"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "找緊貼腎絲球血管極旁的遠曲小管（DCT）切面。", "靠腎絲球側的細胞核突然變得「極度擁擠、深紫密密麻麻排成一排」→ Macula densa。"], "others": ["Glomerulus", "Afferent arteriole", "Distal convoluted tubule"], "warn": "萬年必考！絕對不可拼成 medulla densa（全錯），只寫 densa 不給分。"}, {"id": "urinary_06", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_06.png", "origFile": "Urinary6.png", "ans": "Afferent arteriole", "accepts": ["Afferent arteriole"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "定位器官為 腎臟 (Kidney)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Afferent arteriole。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": "若問器官名稱必寫 Kidney，寫形容詞 renal 直接全錯！"}, {"id": "urinary_07", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_07.png", "origFile": "Urinary7.png", "ans": "Collecting tubule", "accepts": ["Collecting tubule", "collecting duct"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：單層立方上皮，管腔乾淨、胞質淡白透亮。", "最死特徵：「相鄰細胞之間的側邊界線像鉛筆描過一樣極為銳利清晰」→ Collecting tubule / Collecting duct。"], "others": ["DCT (界線模糊)", "PCT (紅糊毛渣)", "Thin segment / Vasa recta (髓質)"], "warn": "歷屆答對率 56.6%，寫 Collecting tubule 或 Collecting duct 皆可。"}, {"id": "urinary_08", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_08.png", "origFile": "Urinary8.png", "ans": "Distal convoluted tubule", "accepts": ["Distal convoluted tubule"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：細胞側邊界線較模糊（排除集尿管），與旁邊紅糊的 PCT 對比。", "管腔乾淨清澈＋細胞較矮偏淡＋同圈核數密集較多 → Distal convoluted tubule (DCT)。"], "others": ["Proximal convoluted tubule", "Collecting duct", "Macula densa"], "warn": ""}, {"id": "urinary_09", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_09.png", "origFile": "Urinary9.png", "ans": "Collecting tubule", "accepts": ["Collecting tubule", "collecting duct"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：單層立方上皮，管腔乾淨、胞質淡白透亮。", "最死特徵：「相鄰細胞之間的側邊界線像鉛筆描過一樣極為銳利清晰」→ Collecting tubule / Collecting duct。"], "others": ["DCT (界線模糊)", "PCT (紅糊毛渣)", "Thin segment / Vasa recta (髓質)"], "warn": "歷屆答對率 56.6%，寫 Collecting tubule 或 Collecting duct 皆可。"}, {"id": "urinary_10", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_10.png", "origFile": "Urinary10.png", "ans": "Proximal convoluted tubule", "accepts": ["Proximal convoluted tubule"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：細胞側邊界線模糊，套用「Proximal 3 點法」。", "管腔髒糊有毛渣（刷狀緣）＋細胞高大且染成亮粉紅＋同圈核數少 → Proximal convoluted tubule (PCT)。"], "others": ["Distal convoluted tubule (乾淨矮淡核多)", "Collecting duct (銳利鉛筆界線)", "Glomerulus"], "warn": ""}, {"id": "urinary_11", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_11.png", "origFile": "Urinary11.png", "ans": "Medulla", "accepts": ["Medulla"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "定位器官為 腎臟 (Kidney)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Medulla。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": "若問器官名稱必寫 Kidney，寫形容詞 renal 直接全錯！"}, {"id": "urinary_12", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_12.png", "origFile": "Urinary12.png", "ans": "Cortex", "accepts": ["Cortex"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "定位器官為 腎臟 (Kidney)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Cortex。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": "若問器官名稱必寫 Kidney，寫形容詞 renal 直接全錯！"}, {"id": "urinary_13", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_13.png", "origFile": "Urinary13.png", "ans": "Arcuate artery", "accepts": ["Arcuate artery"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "低倍定位「皮質（有腎絲球）與髓質（平行直管）的交界線」。", "橫行於皮髓交界處的大型血管切面 → Arcuate artery。"], "others": ["Cortex", "Medulla", "Medullary ray"], "warn": ""}, {"id": "urinary_14", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_14.png", "origFile": "Urinary14.png", "ans": "Renal corpuscle", "accepts": ["Renal corpuscle"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "定位器官為 腎臟 (Kidney)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Renal corpuscle。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": "若問器官名稱必寫 Kidney，寫形容詞 renal 直接全錯！"}, {"id": "urinary_15", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_15.png", "origFile": "Urinary15.png", "ans": "Vasa recta", "accepts": ["Vasa recta"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "腎髓質內，管壁為極薄單層扁平上皮的細管（區別 Thin segment）。", "管腔內看得到橘紅色「紅血球（RBC）」→ Vasa recta（空腔無血球則是 Thin segment）。"], "others": ["Thin segment", "Thick segment", "Collecting duct"], "warn": ""}, {"id": "urinary_16", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_16.png", "origFile": "Urinary16.png", "ans": "Proximal convoluted tubule", "accepts": ["Proximal convoluted tubule"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：細胞側邊界線模糊，套用「Proximal 3 點法」。", "管腔髒糊有毛渣（刷狀緣）＋細胞高大且染成亮粉紅＋同圈核數少 → Proximal convoluted tubule (PCT)。"], "others": ["Distal convoluted tubule (乾淨矮淡核多)", "Collecting duct (銳利鉛筆界線)", "Glomerulus"], "warn": ""}, {"id": "urinary_17", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_17.png", "origFile": "Urinary17.png", "ans": "Collecting tubule", "accepts": ["Collecting tubule", "collecting duct"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：單層立方上皮，管腔乾淨、胞質淡白透亮。", "最死特徵：「相鄰細胞之間的側邊界線像鉛筆描過一樣極為銳利清晰」→ Collecting tubule / Collecting duct。"], "others": ["DCT (界線模糊)", "PCT (紅糊毛渣)", "Thin segment / Vasa recta (髓質)"], "warn": "歷屆答對率 56.6%，寫 Collecting tubule 或 Collecting duct 皆可。"}, {"id": "urinary_18", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "腎臟 (Kidney)", "img": "images/urinary_18.png", "origFile": "Urinary18.png", "ans": "Distal convoluted tubule", "accepts": ["Distal convoluted tubule"], "steps": ["滿場圓管之間夾著圓球毛線球（腎絲球）或平行直管束 → 腎臟 (Kidney)。", "高倍腎小管三兄弟 PK：細胞側邊界線較模糊（排除集尿管），與旁邊紅糊的 PCT 對比。", "管腔乾淨清澈＋細胞較矮偏淡＋同圈核數密集較多 → Distal convoluted tubule (DCT)。"], "others": ["Proximal convoluted tubule", "Collecting duct", "Macula densa"], "warn": ""}, {"id": "urinary_19", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "輸尿管 (Ureter)", "img": "images/urinary_19.png", "origFile": "Urinary19.png", "ans": "Transitional epithelium", "accepts": ["Transitional epithelium"], "steps": ["低倍單一完整「星狀管腔」、移形上皮（傘狀細胞）＋較薄平滑肌（內縱外環）→ 輸尿管 (Ureter)。", "排尿管道（輸尿管、膀胱）專屬的特化上皮。", "最表層可見圓滾滾凸向管腔（有時雙核）的「傘狀細胞 (Umbrella cell)」→ Transitional epithelium。"], "others": ["Lamina propria", "Smooth muscle (內縱外環 / 交錯厚層)"], "warn": ""}, {"id": "urinary_20", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "輸尿管 (Ureter)", "img": "images/urinary_20.png", "origFile": "Urinary20.png", "ans": "Transitional epithelium", "accepts": ["Transitional epithelium"], "steps": ["低倍單一完整「星狀管腔」、移形上皮（傘狀細胞）＋較薄平滑肌（內縱外環）→ 輸尿管 (Ureter)。", "排尿管道（輸尿管、膀胱）專屬的特化上皮。", "最表層可見圓滾滾凸向管腔（有時雙核）的「傘狀細胞 (Umbrella cell)」→ Transitional epithelium。"], "others": ["Lamina propria", "Smooth muscle (內縱外環 / 交錯厚層)"], "warn": ""}, {"id": "urinary_21", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "輸尿管 (Ureter)", "img": "images/urinary_21.png", "origFile": "Urinary21.png", "ans": "Ureter", "accepts": ["Ureter"], "steps": ["低倍單一完整「星狀管腔」、移形上皮（傘狀細胞）＋較薄平滑肌（內縱外環）→ 輸尿管 (Ureter)。", "定位器官為 輸尿管 (Ureter)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Ureter。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "urinary_22", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "輸尿管 (Ureter)", "img": "images/urinary_22.png", "origFile": "Urinary22.png", "ans": "Ureter", "accepts": ["Ureter"], "steps": ["低倍單一完整「星狀管腔」、移形上皮（傘狀細胞）＋較薄平滑肌（內縱外環）→ 輸尿管 (Ureter)。", "定位器官為 輸尿管 (Ureter)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Ureter。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "urinary_23", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "輸尿管 (Ureter)", "img": "images/urinary_23.png", "origFile": "Urinary23.png", "ans": "Ureter、Transitional epithelium", "accepts": ["Ureter、Transitional epithelium", "Ureter", "Transitional epithelium", "Ureter, Transitional epithelium", "Ureter Transitional epithelium"], "steps": ["低倍單一完整「星狀管腔」、移形上皮（傘狀細胞）＋較薄平滑肌（內縱外環）→ 輸尿管 (Ureter)。", "排尿管道（輸尿管、膀胱）專屬的特化上皮。", "最表層可見圓滾滾凸向管腔（有時雙核）的「傘狀細胞 (Umbrella cell)」→ Transitional epithelium。"], "others": ["Lamina propria", "Smooth muscle (內縱外環 / 交錯厚層)"], "warn": ""}, {"id": "urinary_24", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "膀胱 (Urinary bladder)", "img": "images/urinary_24.png", "origFile": "Urinary24.png", "ans": "Transitional epithelium", "accepts": ["Transitional epithelium"], "steps": ["表層為移形上皮（傘狀細胞），底下無明顯黏膜下層、外有超厚交錯雜亂平滑肌束 → 膀胱 (Urinary bladder)。", "排尿管道（輸尿管、膀胱）專屬的特化上皮。", "最表層可見圓滾滾凸向管腔（有時雙核）的「傘狀細胞 (Umbrella cell)」→ Transitional epithelium。"], "others": ["Lamina propria", "Smooth muscle (內縱外環 / 交錯厚層)"], "warn": ""}, {"id": "urinary_25", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "膀胱 (Urinary bladder)", "img": "images/urinary_25.png", "origFile": "Urinary25.png", "ans": "Urinary bladder", "accepts": ["Urinary bladder"], "steps": ["表層為移形上皮（傘狀細胞），底下無明顯黏膜下層、外有超厚交錯雜亂平滑肌束 → 膀胱 (Urinary bladder)。", "定位器官為 膀胱 (Urinary bladder)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Urinary bladder。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "urinary_26", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "膀胱 (Urinary bladder)", "img": "images/urinary_26.png", "origFile": "Urinary26.png", "ans": "Transitional epithelium", "accepts": ["Transitional epithelium"], "steps": ["表層為移形上皮（傘狀細胞），底下無明顯黏膜下層、外有超厚交錯雜亂平滑肌束 → 膀胱 (Urinary bladder)。", "排尿管道（輸尿管、膀胱）專屬的特化上皮。", "最表層可見圓滾滾凸向管腔（有時雙核）的「傘狀細胞 (Umbrella cell)」→ Transitional epithelium。"], "others": ["Lamina propria", "Smooth muscle (內縱外環 / 交錯厚層)"], "warn": ""}, {"id": "urinary_27", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "女性尿道 (Female urethra)", "img": "images/urinary_27.png", "origFile": "Urinary27.png", "ans": "Stratified squamous epithelium", "accepts": ["Stratified squamous epithelium"], "steps": ["非移形上皮（複層扁平或偽複層柱狀）＋LP 含豐富靜脈血管與平滑肌＋最外層見骨骼肌 → 女性尿道 (Female urethra)。", "定位器官為 女性尿道 (Female urethra)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Stratified squamous epithelium。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "urinary_28", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "女性尿道 (Female urethra)", "img": "images/urinary_28.png", "origFile": "Urinary28.png", "ans": "Female urethra", "accepts": ["Female urethra"], "steps": ["非移形上皮（複層扁平或偽複層柱狀）＋LP 含豐富靜脈血管與平滑肌＋最外層見骨骼肌 → 女性尿道 (Female urethra)。", "定位器官為 女性尿道 (Female urethra)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Female urethra。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "urinary_29", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "輸尿管 (Ureter)", "img": "images/urinary_29.png", "origFile": "Urinary29.png", "ans": "Ureter", "accepts": ["Ureter"], "steps": ["低倍單一完整「星狀管腔」、移形上皮（傘狀細胞）＋較薄平滑肌（內縱外環）→ 輸尿管 (Ureter)。", "定位器官為 輸尿管 (Ureter)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Ureter。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "urinary_30", "sys": "urinary", "sysLabel": "泌尿系統", "organ": "女性尿道 (Female urethra)", "img": "images/urinary_30.png", "origFile": "Urinary30.png", "ans": "Fibromuscular tissue、Female urethra", "accepts": ["Fibromuscular tissue、Female urethra", "Fibromuscular tissue", "Female urethra", "Fibromuscular tissue, Female urethra", "Fibromuscular tissue Female urethra"], "steps": ["非移形上皮（複層扁平或偽複層柱狀）＋LP 含豐富靜脈血管與平滑肌＋最外層見骨骼肌 → 女性尿道 (Female urethra)。", "定位器官為 女性尿道 (Female urethra)，對照皮髓分界或排尿管道的管腔形狀與肌層厚度。", "鎖定目標 → Fibromuscular tissue、Female urethra。"], "others": ["Transitional epithelium", "Lamina propria", "Smooth muscle", "Skeletal muscle (女尿道)"], "warn": ""}, {"id": "endo_01", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_01.png", "origFile": "Endocrine1.png", "ans": "Pars distalis (Anterior lobe)", "accepts": ["Pars distalis (Anterior lobe)", "pars distalis", "anterior lobe", "anterior pituitary"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "腦下垂體染色深紅、充滿密集細胞團塊的前葉區域。", "三色拼盤區（嗜酸、嗜鹼、嫌色細胞）→ Pars distalis (Anterior lobe)。"], "others": ["Acidophil", "Basophil", "Chromophobe", "Pars intermedia", "Pars nervosa"], "warn": ""}, {"id": "endo_02", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_02.png", "origFile": "Endocrine2.png", "ans": "Pars intermedia", "accepts": ["Pars intermedia"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "夾在深紅前葉與淺白後葉正中間的交界細帶。", "常可見含粉紅膠質的小囊泡（Rathke's pouch 殘留濾泡）→ Pars intermedia。"], "others": ["Pars distalis", "Pars nervosa", "Follicle"], "warn": ""}, {"id": "endo_03", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_03.png", "origFile": "Endocrine3.png", "ans": "Pars nervosa (Posterior lobe)", "accepts": ["Pars nervosa (Posterior lobe)", "pars nervosa", "posterior lobe of pituitary gland", "neurohypophysis"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "腦下垂體低倍呈現「淺白淡紫」、像亂絲線神經纖維的後葉區域。", "內含無髓鞘軸突、散在 Pituicyte 核與粉紅 Herring body → Pars nervosa (Posterior lobe)。"], "others": ["Pituicyte (散在細胞核)", "Herring body (無核粉紅團塊)", "Axon"], "warn": "歷屆答對率最低僅 36.9%！只寫 posterior lobe 沒寫 pituitary gland 僅給半對，直接寫 Pars nervosa 最穩。"}, {"id": "endo_04", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_04.png", "origFile": "Endocrine4.png", "ans": "Basophil", "accepts": ["Basophil"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "腦下垂體前葉三色拼盤中，細胞質偏「深紫／藍紫色」。", "分泌 TSH / ACTH / FSH / LH 的嗜鹼性細胞 → Basophil。"], "others": ["Acidophil (鮮紅)", "Chromophobe (淡白無色)"], "warn": ""}, {"id": "endo_05", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_05.png", "origFile": "Endocrine5.png", "ans": "Acidophil", "accepts": ["Acidophil"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "腦下垂體前葉三色拼盤中，細胞質染成最顯眼的「鮮紅／亮橘紅色」。", "分泌 GH / Prolactin 的嗜酸性細胞 → Acidophil。"], "others": ["Basophil (紫藍)", "Chromophobe (淡白無色)"], "warn": ""}, {"id": "endo_06", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_06.png", "origFile": "Endocrine6.png", "ans": "Chromophobe", "accepts": ["Chromophobe"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "腦下垂體前葉三色拼盤中，細胞核圓且清楚，但周圍「細胞質極淡近乎透明無色」。", "像只剩一顆核浮在空白處的嫌色細胞 → Chromophobe。"], "others": ["Acidophil (鮮紅)", "Basophil (紫藍)"], "warn": ""}, {"id": "endo_07", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_07.png", "origFile": "Endocrine7.png", "ans": "Follicle", "accepts": ["Follicle"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "先鎖定內分泌器官 腦下垂體 (Pituitary gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Follicle。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_08", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_08.png", "origFile": "Endocrine8.png", "ans": "Herring body", "accepts": ["Herring body"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "在腦下垂體後葉（Pars nervosa）的淡紫神經纖維之間尋找。", "呈粉紅色、膨大且「內部完全沒有細胞核」的神經分泌團塊 → Herring body。"], "others": ["Pituicyte (有細胞核)", "Axon"], "warn": "千萬不可寫成 Herring cell（寫 cell 直接全錯！）。"}, {"id": "endo_09", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_09.png", "origFile": "Endocrine9.png", "ans": "Axon", "accepts": ["Axon"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "先鎖定內分泌器官 腦下垂體 (Pituitary gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Axon。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_10", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腦下垂體 (Pituitary gland)", "img": "images/endo_10.png", "origFile": "Endocrine10.png", "ans": "Pituicyte", "accepts": ["Pituicyte", "pituicytes"], "steps": ["低倍呈「陰陽雙色」：深紅細胞群（前葉）黏著淺白淡紫纖維區（後葉）→ 腦下垂體 (Pituitary gland)。", "在腦下垂體後葉（Pars nervosa）淡粉紅絲狀神經纖維之間。", "散在分布的卵圓／不規則紫藍細胞核（支持性神經膠細胞）→ Pituicyte。"], "others": ["Herring body (無核粉紅團塊)", "Pars nervosa"], "warn": ""}, {"id": "endo_11", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_11.png", "origFile": "Endocrine11.png", "ans": "Follicle", "accepts": ["Follicle"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "先鎖定內分泌器官 甲狀腺 (Thyroid gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Follicle。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_12", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_12.png", "origFile": "Endocrine12.png", "ans": "Colloid", "accepts": ["Colloid"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Colloid。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": ""}, {"id": "endo_13", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_13.png", "origFile": "Endocrine13.png", "ans": "Follicular cell、Simple cuboidal epithelium", "accepts": ["Follicular cell、Simple cuboidal epithelium", "Follicular cell", "Simple cuboidal epithelium", "Follicular cell, Simple cuboidal epithelium", "Follicular cell Simple cuboidal epithelium"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Follicular cell、Simple cuboidal epithelium。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": ""}, {"id": "endo_14", "sys": "endo", "sysLabel": "內分泌系統", "organ": "副甲狀腺 (Parathyroid gland)", "img": "images/endo_14.png", "origFile": "Endocrine14.png", "ans": "Parathyroid gland", "accepts": ["Parathyroid gland", "parathyroid"], "steps": ["緊貼甲狀腺旁、無濾泡膠質，由密集巢狀紫藍小細胞夾雜白色脂肪組成 → 副甲狀腺 (Parathyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Parathyroid gland。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": "問器官漏寫 gland 只給半對！請完整寫 Thyroid gland。"}, {"id": "endo_15", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_15.png", "origFile": "Endocrine15.png", "ans": "Thyroid gland", "accepts": ["Thyroid gland", "thyroid"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Thyroid gland。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": "問器官漏寫 gland 只給半對！請完整寫 Thyroid gland。"}, {"id": "endo_16", "sys": "endo", "sysLabel": "內分泌系統", "organ": "副甲狀腺 (Parathyroid gland)", "img": "images/endo_16.png", "origFile": "Endocrine16.png", "ans": "Chief cell", "accepts": ["Chief cell"], "steps": ["緊貼甲狀腺旁、無濾泡膠質，由密集巢狀紫藍小細胞夾雜白色脂肪組成 → 副甲狀腺 (Parathyroid gland)。", "緊貼甲狀腺旁、被被膜隔開的紫藍實心巢狀腺體（無果凍濾泡，常夾白色脂肪）。", "佔絕大多數、小而深紫＝Chief cell；偶見大而亮粉紅嗜酸＝Oxyphil cell → Chief cell。"], "others": ["Chief cell", "Oxyphil cell (大亮粉紅)", "Adipocyte", "Thyroid gland (鄰居)"], "warn": "去年 0 題今年必防補洞！問器官請寫完整 Parathyroid gland。"}, {"id": "endo_17", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_17.png", "origFile": "Endocrine17.png", "ans": "Capsule", "accepts": ["Capsule"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "先鎖定內分泌器官 甲狀腺 (Thyroid gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Capsule。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_18", "sys": "endo", "sysLabel": "內分泌系統", "organ": "副甲狀腺 (Parathyroid gland)", "img": "images/endo_18.png", "origFile": "Endocrine18.png", "ans": "Capsule", "accepts": ["Capsule"], "steps": ["緊貼甲狀腺旁、無濾泡膠質，由密集巢狀紫藍小細胞夾雜白色脂肪組成 → 副甲狀腺 (Parathyroid gland)。", "先鎖定內分泌器官 副甲狀腺 (Parathyroid gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Capsule。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_19", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_19.png", "origFile": "Endocrine19.png", "ans": "Follicle", "accepts": ["Follicle"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "先鎖定內分泌器官 甲狀腺 (Thyroid gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Follicle。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_20", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_20.png", "origFile": "Endocrine20.png", "ans": "Follicular cell", "accepts": ["Follicular cell"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Follicular cell。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": ""}, {"id": "endo_21", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_21.png", "origFile": "Endocrine21.png", "ans": "Colloid", "accepts": ["Colloid"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Colloid。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": ""}, {"id": "endo_22", "sys": "endo", "sysLabel": "內分泌系統", "organ": "副甲狀腺 (Parathyroid gland)", "img": "images/endo_22.png", "origFile": "Endocrine22.png", "ans": "Parathyroid gland", "accepts": ["Parathyroid gland", "parathyroid"], "steps": ["緊貼甲狀腺旁、無濾泡膠質，由密集巢狀紫藍小細胞夾雜白色脂肪組成 → 副甲狀腺 (Parathyroid gland)。", "滿視野圓形濾泡（Follicle），壁為單層立方 Follicular cell，腔內塞滿橘紅果凍 Colloid。", "依箭頭指在腔內果凍、管壁細胞或整塊腺體鎖定 → Parathyroid gland。"], "others": ["Follicle", "Colloid", "Follicular cell", "Parafollicular cell"], "warn": "問器官漏寫 gland 只給半對！請完整寫 Thyroid gland。"}, {"id": "endo_23", "sys": "endo", "sysLabel": "內分泌系統", "organ": "甲狀腺 (Thyroid gland)", "img": "images/endo_23.png", "origFile": "Endocrine23.png", "ans": "Parafollicular cell", "accepts": ["Parafollicular cell", "c cell", "parafollicular cells"], "steps": ["滿場圓泡泡裡面塞滿均勻「橘粉紅果凍（Colloid）」→ 甲狀腺 (Thyroid gland)。", "甲狀腺濾泡之間或濾泡壁基底處，對比旁邊深紫較小的濾泡細胞。", "體積明顯較大、細胞質與核「偏淡白」成群出現（分泌降鈣素）→ Parafollicular cell (C cell)。"], "others": ["Follicular cell (較小深紫)", "Colloid (橘紅果凍)", "Follicle"], "warn": ""}, {"id": "endo_24", "sys": "endo", "sysLabel": "內分泌系統", "organ": "松果體 (Pineal gland)", "img": "images/endo_24.png", "origFile": "Endocrine24.png", "ans": "Pinealocyte", "accepts": ["Pinealocyte"], "steps": ["均質紫色細胞團裡冒出超大顆「深紫黑色鈣化石頭（腦砂，常帶白裂痕）」→ 松果體 (Pineal gland)。", "松果體內由大量紫色細胞（Pinealocyte）包圍著超大深紫黑色鈣化結石（常有白裂痕）。", "深紫黑鈣化大石頭＝Brain sand (Corpora arenacea)；周圍主要實質細胞＝Pinealocyte → Pinealocyte。"], "others": ["Pineal gland (問器官必寫 gland)", "Brain sand", "Pinealocyte"], "warn": "若問器官名稱，漏寫 gland 只給半對！"}, {"id": "endo_25", "sys": "endo", "sysLabel": "內分泌系統", "organ": "松果體 (Pineal gland)", "img": "images/endo_25.png", "origFile": "Endocrine25.png", "ans": "Brain sand", "accepts": ["Brain sand", "corpora arenacea"], "steps": ["均質紫色細胞團裡冒出超大顆「深紫黑色鈣化石頭（腦砂，常帶白裂痕）」→ 松果體 (Pineal gland)。", "松果體內由大量紫色細胞（Pinealocyte）包圍著超大深紫黑色鈣化結石（常有白裂痕）。", "深紫黑鈣化大石頭＝Brain sand (Corpora arenacea)；周圍主要實質細胞＝Pinealocyte → Brain sand。"], "others": ["Pineal gland (問器官必寫 gland)", "Brain sand", "Pinealocyte"], "warn": "若問器官名稱，漏寫 gland 只給半對！"}, {"id": "endo_26", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_26.png", "origFile": "Endocrine26.png", "ans": "Zona glomerulosa、Zona fasciculata、Zona reticularis", "accepts": ["Zona glomerulosa、Zona fasciculata、Zona reticularis", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Zona glomerulosa, Zona fasciculata, Zona reticularis", "Zona glomerulosa Zona fasciculata Zona reticularis"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "腎上腺皮質由外而內三明治順序：外圈捲曲圓簇 → 中層最厚直條淡白泡沫 → 內層緊貼髓質變深紅網狀帶褐黃脂褐質。", "由外到內依序為 Zona glomerulosa → Zona fasciculata → Zona reticularis。"], "others": ["Capsule", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Adrenal medulla"], "warn": "漏寫 zona 半對、寫成 stratum 全錯！Zona glomerulosa 絕不可拼成 granulosa（全錯）。"}, {"id": "endo_27", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_27.png", "origFile": "Endocrine27.png", "ans": "Capsule", "accepts": ["Capsule"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "先鎖定內分泌器官 腎上腺 (Adrenal gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Capsule。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_28", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_28.png", "origFile": "Endocrine28.png", "ans": "Cortex", "accepts": ["Cortex"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "先鎖定內分泌器官 腎上腺 (Adrenal gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Cortex。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_29", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_29.png", "origFile": "Endocrine29.png", "ans": "Medulla", "accepts": ["Medulla"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "定位腎上腺最中央、顏色突然轉為「偏紫藍」且中央常伴隨巨大空洞（Medullary vein）的區域。", "大而偏紫藍成群的實質細胞為 Chromaffin cell（分泌腎上腺素）→ Medulla。"], "others": ["Zona reticularis (緊鄰外側深紅網狀)", "Medullary vein", "Chromaffin cell"], "warn": ""}, {"id": "endo_30", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_30.png", "origFile": "Endocrine30.png", "ans": "Medulla、Chromaffin cell", "accepts": ["Medulla、Chromaffin cell", "Medulla", "Chromaffin cell", "Medulla, Chromaffin cell", "Medulla Chromaffin cell"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "定位腎上腺最中央、顏色突然轉為「偏紫藍」且中央常伴隨巨大空洞（Medullary vein）的區域。", "大而偏紫藍成群的實質細胞為 Chromaffin cell（分泌腎上腺素）→ Medulla、Chromaffin cell。"], "others": ["Zona reticularis (緊鄰外側深紅網狀)", "Medullary vein", "Chromaffin cell"], "warn": ""}, {"id": "endo_31", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_31.png", "origFile": "Endocrine31.png", "ans": "Medullary vein", "accepts": ["Medullary vein"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "定位腎上腺最中央、顏色突然轉為「偏紫藍」且中央常伴隨巨大空洞（Medullary vein）的區域。", "大而偏紫藍成群的實質細胞為 Chromaffin cell（分泌腎上腺素）→ Medullary vein。"], "others": ["Zona reticularis (緊鄰外側深紅網狀)", "Medullary vein", "Chromaffin cell"], "warn": ""}, {"id": "endo_32", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_32.png", "origFile": "Endocrine32.png", "ans": "Medulla、Cortex", "accepts": ["Medulla、Cortex", "Medulla", "Cortex", "Medulla, Cortex", "Medulla Cortex"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "定位腎上腺最中央、顏色突然轉為「偏紫藍」且中央常伴隨巨大空洞（Medullary vein）的區域。", "大而偏紫藍成群的實質細胞為 Chromaffin cell（分泌腎上腺素）→ Medulla、Cortex。"], "others": ["Zona reticularis (緊鄰外側深紅網狀)", "Medullary vein", "Chromaffin cell"], "warn": ""}, {"id": "endo_33", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_33.png", "origFile": "Endocrine33.png", "ans": "Zona glomerulosa、Zona fasciculata、Zona reticularis", "accepts": ["Zona glomerulosa、Zona fasciculata、Zona reticularis", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Zona glomerulosa, Zona fasciculata, Zona reticularis", "Zona glomerulosa Zona fasciculata Zona reticularis"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "腎上腺皮質由外而內三明治順序：外圈捲曲圓簇 → 中層最厚直條淡白泡沫 → 內層緊貼髓質變深紅網狀帶褐黃脂褐質。", "由外到內依序為 Zona glomerulosa → Zona fasciculata → Zona reticularis。"], "others": ["Capsule", "Zona glomerulosa", "Zona fasciculata", "Zona reticularis", "Adrenal medulla"], "warn": "漏寫 zona 半對、寫成 stratum 全錯！Zona glomerulosa 絕不可拼成 granulosa（全錯）。"}, {"id": "endo_34", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_34.png", "origFile": "Endocrine34.png", "ans": "Capsule", "accepts": ["Capsule"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "先鎖定內分泌器官 腎上腺 (Adrenal gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Capsule。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_35", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_35.png", "origFile": "Endocrine35.png", "ans": "Adipocyte", "accepts": ["Adipocyte"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "先鎖定內分泌器官 腎上腺 (Adrenal gland)，依被膜、皮髓分界或細胞染色深淺定位。", "鎖定目標 → Adipocyte。"], "others": ["Capsule", "Cortex", "Medulla"], "warn": ""}, {"id": "endo_36", "sys": "endo", "sysLabel": "內分泌系統", "organ": "腎上腺 (Adrenal gland)", "img": "images/endo_36.png", "origFile": "Endocrine36.png", "ans": "Chromaffin cell", "accepts": ["Chromaffin cell"], "steps": ["實心紫紅肉塊呈明顯「千層蛋糕色階分層」（外捲、中直條泡沫、內深紅＋紫藍大靜脈髓質）→ 腎上腺 (Adrenal gland)。", "定位腎上腺最中央、顏色突然轉為「偏紫藍」且中央常伴隨巨大空洞（Medullary vein）的區域。", "大而偏紫藍成群的實質細胞為 Chromaffin cell（分泌腎上腺素）→ Chromaffin cell。"], "others": ["Zona reticularis (緊鄰外側深紅網狀)", "Medullary vein", "Chromaffin cell"], "warn": ""}];
+const PK_GROUPS = [{"title": "第 1 組｜泡泡與小管群（最容易跨系統誤判）", "killer": "看左上角有無表皮（皮膚）＋泡泡裡面是塞滿橘紅果凍（甲狀腺）還是空白漂淡粉紅乳汁（乳腺）。", "items": [{"label": "乳腺 (Mammary gland - Alveoli)", "img": "images/female_47.png", "clue": "無表皮、紫色小葉被厚粉紅 Septa 隔開、泡泡內偶見淡粉紅乳汁＋外緣貼扁核 Myoepithelial cell。"}, {"label": "皮膚小汗腺 (Eccrine sweat gland)", "img": "images/skin_35.png", "clue": "低倍頂端必有深紫波浪表皮；嵌在鮮紅真皮裡的小管群，混著深紫雙層導管。"}, {"label": "甲狀腺 (Thyroid gland - Colloid)", "img": "images/endo_12.png", "clue": "圓泡泡裡面「塞滿」均勻亮橘紅色果凍 (Colloid)，旁有大而淡白的 Parafollicular cell。"}]}, {"title": "第 2 組｜粉紅皺褶迷宮三兄弟", "killer": "有同心圓結石＋厚肉間質＝Prostate；無結石超密細皺褶＝Seminal vesicle；單一管腔樹枝迷宮＋纖毛/Peg cell＝Oviduct。", "items": [{"label": "攝護腺 (Prostate gland)", "img": "images/male_42.png", "clue": "腺腔間夾著大片厚實粉紅 Fibromuscular tissue，腔內常有深紫／粉紅同心圓結石 (Prostate concretion)。"}, {"label": "儲精囊 (Seminal vesicle)", "img": "images/male_48.png", "clue": "無結石、幾乎無厚間質、整片塞滿極度密集分支的 Mucosal folds（常切不到大管腔）。"}, {"label": "輸卵管 (Oviduct)", "img": "images/female_23.png", "clue": "單一管腔內塞滿極長分支迷宮皺褶、無黏膜下層；高倍見纖毛柱狀上皮＋細窄深染 Peg cell。"}]}, {"title": "第 3 組｜星狀／厚壁管腔三兄弟", "killer": "3 層誇張厚平滑肌＋靜纖毛＝Ductus deferens；移形上皮傘狀細胞＝Ureter；高矮交替鋸齒管腔＝Efferent tubule。", "items": [{"label": "輸精管 (Ductus deferens)", "img": "images/male_35.png", "clue": "平滑肌厚到誇張（內縱、中環、外縱三層），把中央星狀管腔擠得極小；假複層柱狀＋靜纖毛。"}, {"label": "輸尿管 (Ureter)", "img": "images/urinary_21.png", "clue": "明顯海星狀管腔、平滑肌較薄（內縱外環），表層為移形上皮（圓頂傘狀細胞）。"}, {"label": "輸出小管 (Efferent tubule)", "img": "images/male_24.png", "clue": "高纖毛與矮無纖毛細胞交替排列，管腔內緣呈星星／鋸齒狀，僅薄層平滑肌。"}]}, {"title": "第 4 組｜腎小管高倍三兄弟", "killer": "紅糊毛渣＝PCT；乾淨矮淡核多但無細胞界線＝DCT；淡白透亮＋鉛筆描邊界線＝Collecting tubule/duct。", "items": [{"label": "近曲小管 (PCT)", "img": "images/urinary_10.png", "clue": "Proximal 3 點法：管腔髒糊有刷狀緣＋細胞高大亮粉紅＋同圈核數少。"}, {"label": "遠曲小管 (DCT)", "img": "images/urinary_08.png", "clue": "管腔乾淨清澈、細胞較矮偏淡、同圈核數較多，但相鄰細胞膜界線模糊。"}, {"label": "集尿管 (Collecting tubule / duct)", "img": "images/urinary_07.png", "clue": "單層立方、胞質淡白透亮，最死特徵是「相鄰細胞側邊界線極度銳利清晰」。"}]}, {"title": "第 5 組｜肺內氣道雙胞胎", "killer": "繞著管腔外圍掃一圈：只要還看得到「紫色軟骨板 (Cartilage plate)」或「腺體」就是 Bronchus；通通沒有才是 Bronchiole。", "items": [{"label": "支氣管 (Bronchus)", "img": "images/resp_44.png", "clue": "管壁可見不連續紫藍軟骨板或混合腺體，上皮為 PsCCE。"}, {"label": "細支氣管 (Bronchiole)", "img": "images/resp_47.png", "clue": "周圍滿滿肺泡，完全無軟骨、無腺體，僅剩一圈平滑肌＋完整波浪狀上皮。"}]}, {"title": "第 6 組｜睪丸輸出管道雙胞胎", "killer": "管腔圓滑平整＋超長靜纖毛＝Epididymis；管腔高低不平像星星鋸齒＝Efferent tubule（筆記必考！）。", "items": [{"label": "副睪 (Epididymis)", "img": "images/male_23.png", "clue": "圓滾滾平整管腔、高柱狀 Principal cell 排超整齊＋超長 Stereocilia，腔內常塞滿精子。"}, {"label": "輸出小管 (Efferent tubule)", "img": "images/male_24.png", "clue": "高個子纖毛細胞與矮個子微絨毛細胞交替排列，形成星星／鋸齒狀管腔。"}]}, {"title": "第 7 組｜實心粉紅肉塊三兄弟（零管腔）", "killer": "整片均勻淡粉紅肥大細胞＝黃體；三層千層蛋糕色階＝腎上腺；鮮紅＋紫藍＋透明三色拼盤＝腦下垂體前葉。", "items": [{"label": "黃體 (Granulosa lutein cell)", "img": "images/female_19.png", "clue": "滿場超大顆肥胖淡粉紅多角形細胞、圓淡核、零管腔（絕不可漏寫 lutein 或拼成 glomerulosa）。"}, {"label": "腎上腺皮質 (Adrenal cortex)", "img": "images/endo_26.png", "clue": "明顯由外而內三層分層：圓簇 Glomerulosa → 直條泡沫 Fasciculata → 深紅網狀 Reticularis。"}, {"label": "腦下垂體前葉 (Pars distalis)", "img": "images/endo_05.png", "clue": "三色拼盤：鮮紅 Acidophil、紫藍 Basophil、透明無色 Chromophobe 混雜在一起。"}]}];
+const M113_DATA = [{"code": "Exam2-16", "sys": "皮膚", "organ": "薄皮 (Thin skin)", "ans": "thin skin, reticular layer", "note": "有毛囊為薄皮；雙箭頭指深部粗粉紅膠原束（核密度低）＝reticular layer。"}, {"code": "Exam2-17", "sys": "皮膚", "organ": "皮膚 (Skin)", "ans": "eccrine sweat gland", "note": "左上角有表皮；真皮深處緊密小腔圓管群（含深紫雙層導管）。"}, {"code": "Exam2-18", "sys": "皮膚", "organ": "皮膚 (Skin)", "ans": "Pacinian corpuscle", "note": "深層真皮／皮下層，洋蔥同心圓排列。漏寫 corpuscle 半對。"}, {"code": "Exam2-19", "sys": "皮膚", "organ": "薄皮 (Thin skin)", "ans": "arrector pili muscle", "note": "斜行連接於毛囊與皮脂腺旁的平滑肌束。"}, {"code": "Exam2-20", "sys": "皮膚", "organ": "薄皮 (Thin skin)", "ans": "sebaceous gland", "note": "緊貼毛囊、整袋淡白泡沫狀實心細胞。漏寫 gland 半對。"}, {"code": "Exam2-21", "sys": "呼吸", "organ": "肺臟 (Lung)", "ans": "bronchus", "note": "管腔旁有明顯紫藍色月牙軟骨板 (Cartilage plate)。"}, {"code": "Exam2-22", "sys": "呼吸", "organ": "氣管/支氣管", "ans": "lamina propria", "note": "緊貼假複層纖毛上皮基底膜下方的疏鬆結締組織層。"}, {"code": "Exam2-23", "sys": "呼吸", "organ": "肺臟 (Lung)", "ans": "bronchiole", "note": "旁為肺泡蕾絲網，無軟骨無腺體、完整波浪管腔。"}, {"code": "Exam2-24", "sys": "呼吸", "organ": "氣管/支氣管", "ans": "pseudostratified columnar ciliated epithelium", "note": "底下見透明軟骨與腺體；小心拼字不可漏 columnar 或拼錯。"}, {"code": "Exam2-25", "sys": "呼吸", "organ": "肺臟 (Lung)", "ans": "Type I pneumocyte (B)", "note": "貼在肺泡壁上極為扁平細長的細胞核。"}, {"code": "Exam3-01", "sys": "男性生殖", "organ": "攝護腺 (Prostate gland)", "ans": "prostate gland", "note": "不規則腺腔＋厚粉紅間質＋同心圓粉紫結石 (corpora amylacea)。今年防輪換 seminal vesicle！"}, {"code": "Exam3-02", "sys": "男性生殖", "organ": "睪丸 (Testis)", "ans": "(early) spermatid", "note": "靠管腔內側、圓核中體積最小且染色均勻偏深。"}, {"code": "Exam3-03", "sys": "男性生殖", "organ": "精索 (Spermatic cord)", "ans": "ductus deferens", "note": "超厚三層平滑肌＋極小星狀皺褶管腔。今年防輪換 pampiniform plexus / cremaster muscle。"}, {"code": "Exam3-04", "sys": "男性生殖", "organ": "副睪 (Epididymis)", "ans": "epididymis", "note": "圓滑平整管腔＋整齊修長靜纖毛。今年頭號輪換：efferent tubules（星狀管腔）！"}, {"code": "Exam3-05", "sys": "男性生殖", "organ": "睪丸 (Testis)", "ans": "Sertoli cell", "note": "基底膜附近略往內，淡白透亮大核＋單一深染核仁（貓頭鷹眼）。"}, {"code": "Exam3-06", "sys": "女性生殖", "organ": "卵巢 (Ovary)", "ans": "corona radiata", "note": "緊貼透明帶最內一圈細胞（不可只寫 granulosa cell，全錯）。"}, {"code": "Exam3-07", "sys": "女性生殖", "organ": "乳腺 (Mammary gland)", "ans": "myoepithelial cell", "note": "緊貼腺泡外緣與基底膜間的扁平深染核（絕不可寫 myoid cell，全錯）。"}, {"code": "Exam3-08", "sys": "女性生殖", "organ": "乳腺 (Mammary gland)", "ans": "alveoli / terminal tubule", "note": "被粉紅 Septa 隔開的小葉腺泡（泌乳期稱 alveoli / acini）。"}, {"code": "Exam3-09", "sys": "女性生殖", "organ": "卵巢-黃體 (Corpus luteum)", "ans": "granulosa lutein cell", "note": "大片均勻淡粉紅肥大多角形細胞、零管腔。漏寫 lutein 或拼成 glomerulosa 全錯！"}, {"code": "Exam3-10", "sys": "女性生殖", "organ": "卵巢 (Ovary)", "ans": "primary follicle", "note": "單層立方濾泡細胞包圍卵母細胞，無空腔（Early primary follicle）。"}, {"code": "Exam3-11", "sys": "泌尿", "organ": "膀胱 (Urinary bladder)", "ans": "urinary bladder", "note": "移形上皮＋厚實交錯雜亂平滑肌。今年頭號輪換：ureter / female urethra！"}, {"code": "Exam3-12", "sys": "泌尿", "organ": "腎臟 (Kidney)", "ans": "distal convoluted tubule", "note": "旁有腎絲球；管腔乾淨、矮淡、核多、細胞界線模糊。今年防輪換 PCT！"}, {"code": "Exam3-13", "sys": "泌尿", "organ": "腎臟 (Kidney)", "ans": "medullary ray", "note": "皮質內放射狀平行直行小管束、無腎小體。今年防輪換 cortical labyrinth。"}, {"code": "Exam3-14", "sys": "泌尿", "organ": "腎臟 (Kidney)", "ans": "collecting duct", "note": "單層立方、淡白透亮、相鄰細胞側邊界線如鉛筆描過般銳利。"}, {"code": "Exam3-15", "sys": "泌尿", "organ": "腎臟 (Kidney)", "ans": "macula densa", "note": "緊貼腎絲球血管極旁、核高度密集深染排成一排。不可拼成 medulla densa！"}, {"code": "Exam3-21", "sys": "內分泌", "organ": "松果體 (Pineal gland)", "ans": "pineal gland", "note": "紫色細胞群中見超大深紫黑鈣化腦砂（常伴白裂痕）。漏寫 gland 半對。"}, {"code": "Exam3-22", "sys": "內分泌", "organ": "甲狀腺 (Thyroid gland)", "ans": "parafollicular cell", "note": "濾泡旁成群、比濾泡細胞大且偏淡白。今年必防副甲狀腺 chief / oxyphil cell！"}, {"code": "Exam3-23", "sys": "內分泌", "organ": "腦下垂體後葉 (Pars nervosa)", "ans": "pituicyte", "note": "陰陽雙色小圖鎖定淺白後葉；神經纖維間散在細胞核（無核粉紅團為 Herring body）。"}, {"code": "Exam3-24", "sys": "內分泌", "organ": "腎上腺 (Adrenal gland)", "ans": "zona reticularis", "note": "緊貼紫藍髓質正下方、深紅帶褐黃脂褐質網狀層。今年防輪換 glomerulosa / fasciculata。"}, {"code": "Exam3-25", "sys": "內分泌", "organ": "腦下垂體前葉 (Pars distalis)", "ans": "chromophobe", "note": "核圓清楚、胞質極淡近乎透明無色。今年防輪換 acidophil / basophil。"}];
+
+const STORAGE_KEY = 'kmu_histo_lab3_v3_state';
+let state = { wrongIds: [], stats: { right: 0, half: 0, wrong: 0 } };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (saved && Array.isArray(saved.wrongIds)) state = saved;
+} catch(e) {}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateStatsUI();
+}
+
+let deck = [];
+let curIdx = 0;
+let sessionRight = 0, sessionHalf = 0;
+let flipMode = false;
+let timerInterval = null;
+let timerSec = 0;
+let pkBlind = false;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '🌙 深色' : '☀️ 淺色';
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  const idxMap = { quiz:0, pk:1, basics:2, m113:3, browse:4, sync:5 };
+  document.querySelectorAll('.tab-btn')[idxMap[name]].classList.add('active');
+  if (name === 'pk') renderPK(false);
+  if (name === 'browse') renderBrowse();
+  if (name === 'sync') renderWrongList();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  const mode = document.getElementById('modeSelect').value;
+  clearInterval(timerInterval);
+  const timerEl = document.getElementById('qTimer');
+  timerEl.style.display = 'none';
+
+  if (mode === 'mock25') {
+    const quotas = { skin:4, resp:4, male:4, female:5, urinary:4, endo:4 };
+    let picked = [];
+    for (const [sys, q] of Object.entries(quotas)) {
+      picked = picked.concat(shuffle(CARDS.filter(c => c.sys === sys)).slice(0, q));
+    }
+    deck = shuffle(picked);
+    timerSec = 0;
+    timerEl.style.display = 'inline-block';
+    timerEl.textContent = '⏱️ 00:00';
+    timerInterval = setInterval(() => {
+      timerSec++;
+      const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+      const s = String(timerSec%60).padStart(2,'0');
+      timerEl.textContent = `⏱️ ${m}:${s}`;
+    }, 1000);
+  } else if (mode === 'all') {
+    deck = shuffle(CARDS);
+  } else if (mode === 'wrong') {
+    deck = shuffle(CARDS.filter(c => state.wrongIds.includes(c.id)));
+  } else {
+    deck = shuffle(CARDS.filter(c => c.sys === mode));
+  }
+
+  curIdx = 0;
+  sessionRight = 0;
+  sessionHalf = 0;
+  renderCard();
+}
+
+function currentCard() { return deck[curIdx]; }
+
+function updateStatsUI() {
+  document.getElementById('qProgress').textContent = deck.length ? `題號 ${curIdx+1} / ${deck.length}` : '題號 0 / 0';
+  document.getElementById('qCorrect').textContent = `本輪答對 ${sessionRight}`;
+  document.getElementById('qHalf').textContent = `半對 ${sessionHalf}`;
+  document.getElementById('qWrongCount').textContent = `錯題本 ${state.wrongIds.length} 題`;
+}
+
+function handleImgError(imgEl) {
+  imgEl.style.display = 'none';
+  const err = document.getElementById('quizImgErr');
+  err.style.display = 'block';
+  document.getElementById('missingPath').textContent = currentCard() ? currentCard().img : '';
+}
+
+function renderCard() {
+  updateStatsUI();
+  const emptyEl = document.getElementById('quizEmptyMsg');
+  const mainEl = document.getElementById('quizMain');
+  if (!deck.length) {
+    emptyEl.style.display = 'block';
+    mainEl.style.display = 'none';
+    return;
+  }
+  emptyEl.style.display = 'none';
+  mainEl.style.display = 'grid';
+
+  const c = currentCard();
+  const imgEl = document.getElementById('quizImg');
+  document.getElementById('quizImgErr').style.display = 'none';
+  imgEl.style.display = 'block';
+  imgEl.src = c.img;
+  document.getElementById('cardBadge').textContent = `${c.id.toUpperCase()}`;
+
+  document.getElementById('ansInput').value = '';
+  document.getElementById('hintContainer').innerHTML = '';
+  document.getElementById('resultContainer').style.display = 'none';
+  document.getElementById('resultContainer').innerHTML = '';
+  updateBookmarkBtn();
+  if (!flipMode) setTimeout(() => document.getElementById('ansInput').focus(), 50);
+}
+
+function updateBookmarkBtn() {
+  if (!deck.length) return;
+  const inWrong = state.wrongIds.includes(currentCard().id);
+  document.getElementById('bookmarkBtn').textContent = inWrong ? '✅ 已在錯題本（點此移出）' : '⭐ 加入錯題本';
+}
+
+function toggleWrongManual() {
+  if (!deck.length) return;
+  const id = currentCard().id;
+  if (state.wrongIds.includes(id)) {
+    state.wrongIds = state.wrongIds.filter(x => x !== id);
+    showToast('已從錯題本移出');
+  } else {
+    state.wrongIds.push(id);
+    showToast('已加入錯題本');
+  }
+  saveState();
+  updateBookmarkBtn();
+}
+
+function toggleAnswerMode() {
+  flipMode = !flipMode;
+  document.getElementById('studyTypeBtn').textContent = flipMode ? '👁️ 目前：翻牌自評模式' : '⌨️ 目前：英文填空批改';
+  document.getElementById('typingArea').style.display = flipMode ? 'none' : 'block';
+  document.getElementById('flipArea').style.display = flipMode ? 'block' : 'none';
+}
+
+function showHint(stepIdx) {
+  const c = currentCard();
+  const labels = ['Step 1｜低倍鎖器官', 'Step 2｜中倍特徵排除'];
+  const box = document.getElementById('hintContainer');
+  if (box.innerHTML.includes(labels[stepIdx])) return;
+  box.innerHTML += `<div class="hint-box"><b>${labels[stepIdx]}：</b>${c.steps[stepIdx]}</div>`;
+}
+
+function norm(s) {
+  return s.toLowerCase().replace(/['’`\-]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function evaluateAnswer(userRaw, card) {
+  const u = norm(userRaw);
+  if (!u) return { status: 'wrong', msg: '尚未作答，請參考下方標準答案與 3 步推導。' };
+
+  const target = norm(card.ans);
+  // Fatal KMU 0-point traps
+  if (target.includes('mucosa') && u.includes('mucous')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：mucous 是黏液，必須寫 mucosa（黏膜）！' };
+  if (target.includes('granulosa') && u.includes('glomerulosa')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：卵巢／黃體是 Granulosa，不是腎上腺的 Glomerulosa！' };
+  if (target.includes('glomerulosa') && u.includes('granulosa')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：腎上腺是 Zona glomerulosa，不是 Granulosa！' };
+  if (target.includes('myoepithelial') && u.includes('myoid')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：乳腺是 Myoepithelial cell，Myoid cell 在睪丸！' };
+  if (target.includes('efferent') && u.includes('afferent')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：拼成 afferent 了，應該是 Efferent！' };
+  if (target.includes('macula densa') && u.includes('medulla')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：是 Macula densa，寫成 medulla 直接 0 分！' };
+  if (target.includes('herring body') && u.includes('cell')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：Herring body 不是細胞，寫 cell 直接 0 分！' };
+  if (target.includes('granulosa lutein') && !u.includes('lutein')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：黃體細胞漏寫 lutein 不給分！' };
+  if (target.includes('leydig') && u.includes('interstitial')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：interstitial cell 不只一種，必須寫 Leydig cell！' };
+  if (target.includes('zona') && u.includes('stratum')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：腎上腺分層用 Zona，寫成 Stratum 全錯！' };
+  if (target.includes('stratum') && u.includes('lamina')) return { status: 'wrong', msg: '❌ 高醫 0 分雷：表皮分層用 Stratum，寫成 Lamina 全錯！' };
+
+  // Exact match against accepts
+  for (const acc of card.accepts) {
+    const na = norm(acc);
+    if (u === na || u + 's' === na || u === na + 's') {
+      return { status: 'correct', msg: '✅ 完全正確！拼字過關！' };
+    }
+  }
+
+  // Half-credit unit omission checks
+  const unitWords = ['gland', 'corpuscle', 'stratum', 'zona', 'tubule', 'duct', 'cell', 'cells', 'layer', 'epithelium'];
+  for (const acc of card.accepts) {
+    const na = norm(acc);
+    let stripped = na;
+    for (const w of unitWords) stripped = stripped.replace(new RegExp('\b' + w + '\b', 'g'), '').replace(/\s+/g, ' ').trim();
+    if (stripped.length >= 4 && (u === stripped || u + 's' === stripped || u === stripped + 's')) {
+      return { status: 'half', msg: `⚠️ 高醫半對警告：漏寫單位字（如 gland / corpuscle / stratum / zona / cell）或未寫全名！` };
+    }
+  }
+  if (target.includes('pseudostratified columnar') && u.includes('pseudostratified') && !u.includes('columnar')) {
+    return { status: 'half', msg: '⚠️ 高醫半對警告：漏寫 columnar 只給半對！' };
+  }
+  if (target.includes('pampiniform') && u.includes('testicular')) {
+    return { status: 'half', msg: '⚠️ 高醫半對警告：寫 testicular vein 只給半對，請寫 Pampiniform plexus！' };
+  }
+
+  return { status: 'wrong', msg: '❌ 答錯或拼字有誤（已自動收入錯題本）。' };
+}
+
+function checkAnswer() {
+  const c = currentCard();
+  const userVal = document.getElementById('ansInput').value;
+  const res = evaluateAnswer(userVal, c);
+  if (res.status === 'correct') {
+    sessionRight++;
+    if (document.getElementById('modeSelect').value === 'wrong') {
+      state.wrongIds = state.wrongIds.filter(id => id !== c.id);
+      showToast('🎉 錯題答對！已自動移出錯題本');
+    }
+  } else {
+    if (res.status === 'half') sessionHalf++;
+    if (!state.wrongIds.includes(c.id)) state.wrongIds.push(c.id);
+  }
+  saveState();
+  updateBookmarkBtn();
+  renderResultBox(res.status, res.msg, c);
+}
+
+function revealAnswer() {
+  const c = currentCard();
+  renderResultBox('info', '📖 完整詳解與 3 步推導', c);
+}
+
+function renderResultBox(status, headerMsg, c) {
+  const box = document.getElementById('resultContainer');
+  box.style.display = 'block';
+  const cls = status === 'correct' ? 'correct' : status === 'half' ? 'half' : status === 'wrong' ? 'wrong' : '';
+  const othersHtml = c.others.map(o => `<span class="chip">${o}</span>`).join('');
+  const warnHtml = c.warn ? `<div class="warn-alert">🚨 防雷提醒：${c.warn}</div>` : '';
+  const selfEval = flipMode ? `
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button class="btn btn-green" onclick="markSelf(true)">✅ 我認得（下一題）</button>
+      <button class="btn btn-red" onclick="markSelf(false)">❌ 不熟，收進錯題本</button>
+    </div>` : '';
+
+  box.innerHTML = `
+    <div class="result-box ${cls}">
+      <div style="font-weight:700; font-size:0.92rem;">${headerMsg}</div>
+      <div class="organ-banner">🧬 所屬組織與器官：${c.sysLabel} ｜ ${c.organ}</div>
+      <div class="ans-title">${c.ans}</div>
+      <ul class="step-list">
+        <li><span class="step-tag">Step 1</span>${c.steps[0]}</li>
+        <li><span class="step-tag">Step 2</span>${c.steps[1]}</li>
+        <li><span class="step-tag">Step 3</span>${c.steps[2]}</li>
+      </ul>
+      <div class="others-box">
+        <b>🎯 同張切片／該器官其他必考熱點：</b><br>${othersHtml}
+      </div>
+      ${warnHtml}
+      ${selfEval}
+      <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-gemini" onclick="askGemini('${c.id}')">✨ 問 Gemini 這張切片</button>
+        <button class="btn" onclick="nextCard()">下一題 ➡️</button>
+      </div>
+    </div>
+  `;
+}
+
+function markSelf(ok) {
+  const c = currentCard();
+  if (ok) {
+    sessionRight++;
+    if (document.getElementById('modeSelect').value === 'wrong') {
+      state.wrongIds = state.wrongIds.filter(id => id !== c.id);
+    }
+  } else {
+    if (!state.wrongIds.includes(c.id)) state.wrongIds.push(c.id);
+  }
+  saveState();
+  nextCard();
+}
+
+function nextCard() {
+  if (!deck.length) return;
+  curIdx = (curIdx + 1) % deck.length;
+  renderCard();
+}
+
+function prevCard() {
+  if (!deck.length) return;
+  curIdx = (curIdx - 1 + deck.length) % deck.length;
+  renderCard();
+}
+
+function askGemini(cardId) {
+  const c = CARDS.find(x => x.id === cardId);
+  if (!c) return;
+  const prompt = `我正在複習高醫第三次組織學實驗跑台，這張切片我有點卡關，請幫我用白話解釋怎麼一眼辨認並區分容易搞混的構造：
+- 題號：${c.id.toUpperCase()}（原檔名：${c.origFile}）
+- 所屬系統與器官：${c.sysLabel}｜${c.organ}
+- 標準答案：${c.ans}
+- 目前推導要點：${c.steps.join(' / ')}
+我想請問：`;
+  navigator.clipboard.writeText(prompt).then(() => {
+    showToast('✅ 已複製提問內容！即將開啟 Gemini，直接貼上即可提問');
+    setTimeout(() => window.open('https://gemini.google.com/app', '_blank'), 450);
+  }).catch(() => {
+    window.open('https://gemini.google.com/app', '_blank');
+  });
+}
+
+// PK Rendering
+function togglePkBlind() {
+  pkBlind = !pkBlind;
+  document.getElementById('pkBlindBtn').textContent = pkBlind ? '👁️ 關閉遮名（顯示名稱）' : '🙈 開啟遮名盲測 PK';
+  renderPK(pkBlind);
+}
+
+function renderPK(doShuffle) {
+  const el = document.getElementById('pkContainer');
+  el.innerHTML = PK_GROUPS.map((g, gi) => {
+    const items = doShuffle ? shuffle(g.items) : g.items;
+    return `
+      <div class="card pk-group" style="background:var(--surface);">
+        <h3 style="color:var(--accent);">${g.title}</h3>
+        <div class="hint-box" style="margin:8px 0 10px;">⚡ <b>1 秒秒殺口訣：</b>${g.killer}</div>
+        <div class="pk-cards">
+          ${items.map((it, ii) => `
+            <div class="pk-item">
+              <img src="${it.img}" alt="${it.label}" onclick="openModal('${it.img}')" onerror="this.alt='尚未搬入圖片: ${it.img}'">
+              <div class="pk-body">
+                <div class="pk-label ${pkBlind ? 'pk-hidden' : ''}" onclick="this.classList.remove('pk-hidden')">${it.label}</div>
+                <div style="font-size:0.86rem; color:var(--muted);" class="${pkBlind ? 'pk-hidden' : ''}" onclick="this.classList.remove('pk-hidden')">${it.clue}</div>
+                ${pkBlind ? '<div style="font-size:0.75rem; color:var(--yellow); margin-top:4px;">👆 點模糊字揭曉答案</div>' : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// M113 Table
+function renderM113() {
+  document.getElementById('m113Body').innerHTML = M113_DATA.map(r => `
+    <tr>
+      <td><b>${r.code}</b></td>
+      <td>${r.sys}<br><span style="color:var(--muted); font-size:0.82rem;">${r.organ}</span></td>
+      <td style="color:var(--accent); font-weight:700;">${r.ans}</td>
+      <td>${r.note}</td>
+    </tr>
+  `).join('');
+}
+
+// Browse Gallery
+function renderBrowse() {
+  const sys = document.getElementById('browseSys').value;
+  const kw = document.getElementById('browseSearch').value.trim().toLowerCase();
+  const list = CARDS.filter(c => (sys === 'all' || c.sys === sys) && (!kw || (c.ans + c.organ + c.sysLabel + c.steps.join('')).toLowerCase().includes(kw)));
+  document.getElementById('browseCount').textContent = `顯示 ${list.length} 題`;
+  document.getElementById('galleryGrid').innerHTML = list.map(c => `
+    <div class="g-card">
+      <img src="${c.img}" loading="lazy" alt="${c.ans}" onclick="openModal('${c.img}')">
+      <div class="g-body">
+        <div>
+          <div style="font-size:0.76rem; color:var(--accent); font-weight:700;">${c.id.toUpperCase()} · ${c.organ}</div>
+          <div style="font-size:1rem; font-weight:800; margin:2px 0 6px;">${c.ans}</div>
+          <div style="font-size:0.82rem; color:var(--muted);">${c.steps[2]}</div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:6px;">
+          <button class="btn btn-gemini" style="padding:5px 10px; font-size:0.78rem;" onclick="askGemini('${c.id}')">✨ 問 Gemini</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Wrong Book & Sync
+function renderWrongList() {
+  const box = document.getElementById('wrongListBox');
+  const list = CARDS.filter(c => state.wrongIds.includes(c.id));
+  if (!list.length) {
+    box.innerHTML = '<p style="color:var(--green);">目前沒有錯題！</p>';
+    return;
+  }
+  box.innerHTML = `<div class="gallery-grid">` + list.map(c => `
+    <div class="g-card">
+      <img src="${c.img}" loading="lazy" alt="${c.ans}" onclick="openModal('${c.img}')">
+      <div class="g-body">
+        <div>
+          <div style="font-size:0.76rem; color:var(--red); font-weight:700;">${c.id.toUpperCase()} · ${c.organ}</div>
+          <div style="font-size:1rem; font-weight:800; margin:2px 0 6px;">${c.ans}</div>
+          <div style="font-size:0.82rem; color:var(--muted);">${c.steps[2]}</div>
+        </div>
+        <button class="btn" style="margin-top:8px; font-size:0.8rem;" onclick="removeWrong('${c.id}')">✅ 標記已學會（移出）</button>
+      </div>
+    </div>
+  `).join('') + `</div>`;
+}
+
+function removeWrong(id) {
+  state.wrongIds = state.wrongIds.filter(x => x !== id);
+  saveState();
+  renderWrongList();
+}
+
+function clearWrongBook() {
+  if (!confirm('確定要清空所有錯題紀錄嗎？')) return;
+  state.wrongIds = [];
+  saveState();
+  renderWrongList();
+  showToast('已清空錯題本');
+}
+
+function exportSyncCode() {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  document.getElementById('syncText').value = code;
+  navigator.clipboard.writeText(code).then(() => showToast('✅ 進度碼已複製！換裝置貼上按「匯入」即可同步'));
+}
+
+function importSyncCode() {
+  const raw = document.getElementById('syncText').value.trim();
+  if (!raw) return showToast('⚠️ 請先貼上進度碼');
+  try {
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (!Array.isArray(parsed.wrongIds)) throw new Error('bad');
+    state = parsed;
+    saveState();
+    renderWrongList();
+    showToast(`✅ 同步成功！已載入 ${state.wrongIds.length} 題錯題本`);
+  } catch(e) {
+    showToast('❌ 進度碼格式不正確，請重新複製');
+  }
+}
+
+function openModal(src) {
+  document.getElementById('modalImg').src = src;
+  document.getElementById('imgModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('imgModal').classList.remove('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// Init
+renderM113();
+startQuiz();
+</script>
+</body>
+</html>
