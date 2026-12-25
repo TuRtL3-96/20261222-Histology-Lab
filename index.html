@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>高醫組織學全學期圖譜｜665片全收錄＋M113真題＋考訊PDF</title>
+<title>高醫組織學全學期終極圖譜｜1,066張（665跑台＋401講義）自由勾選單元</title>
 <style>
 :root {
   --bg: #0f172a;
@@ -459,15 +459,61 @@ body.light .scope-btn.active { color: #fff; }
   background: rgba(129,140,248,0.18); color: #a5b4fc; border: 1px solid rgba(129,140,248,0.4);
 }
 body.light .exam-pill { color: #4338ca; }
+
+/* === 1066 Master: 16-Unit Custom Scope + Source Filter === */
+.source-scope-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; justify-content: space-between;
+}
+.source-group, .scope-actions {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.src-btn {
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  transition: all 0.15s;
+}
+.src-btn:hover { color: var(--text); border-color: var(--accent); }
+.src-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+body.light .src-btn.active { color: #fff; }
+
+.unit-check-grid {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+}
+.unit-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.77rem; font-weight: 700; cursor: pointer;
+  transition: all 0.14s; user-select: none;
+}
+.unit-chip:hover { border-color: var(--accent); color: var(--text); }
+.unit-chip.checked {
+  background: rgba(56,189,248,0.16); color: var(--text); border-color: rgba(56,189,248,0.65);
+}
+.unit-chip.checked.done {
+  background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.65); color: var(--green);
+}
+.unit-chip .u-cnt {
+  font-size: 0.71rem; opacity: 0.82; font-weight: 600;
+}
+.src-badge-anki {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+  background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45);
+}
+body.light .src-badge-anki { color: #0369a1; }
+.src-badge-handout {
+  display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+  background: rgba(167,139,250,0.18); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.48);
+}
+body.light .src-badge-handout { color: #6d28d9; }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="brand">🔬 高醫組織學 <span>全學期 665 片圖譜</span> <span class="verified-pill">一段87＋二段315＋三段263</span></div>
+  <div class="brand">🔬 高醫組織學 <span>終極 1,066 圖譜</span> <span class="verified-pill">665跑台全審核＋401講義原圖</span></div>
   <div class="nav-tabs">
-    <button class="tab-btn active" data-tab="quiz" onclick="switchTab('quiz')">⚡ 665片速看</button>
-    <button class="tab-btn" data-tab="browse" onclick="switchTab('browse')">🔎 跨系統搜尋 (665)</button>
+    <button class="tab-btn active" data-tab="quiz" onclick="switchTab('quiz')">⚡ 1066圖譜速看</button>
+    <button class="tab-btn" data-tab="browse" onclick="switchTab('browse')">🔎 跨系統搜尋 (1066)</button>
     <button class="tab-btn m113-tab" data-tab="m113" onclick="switchTab('m113')">🏛️ M113真題 (30圖)</button>
     <button class="tab-btn pdf-tab" data-tab="classmate" onclick="switchTab('classmate')">📄 考訊PDF (10頁)</button>
     <button class="tab-btn fire-tab" data-tab="mustknow" onclick="switchTab('mustknow')">🔥 必看榜 (42)</button>
@@ -485,57 +531,60 @@ body.light .exam-pill { color: #4338ca; }
 
   <div class="progress-card">
     <div class="prog-head">
-      <div class="prog-title" id="seenProgressText">📊 全學期 665 片速看進度：已看過 0 / 665 片 (0%)</div>
+      <div class="prog-title" id="seenProgressText">📊 已勾選 16/16 單元（全部圖譜）：已看過 0 / 1066 張 (0%)</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn" style="padding:4px 10px; font-size:0.78rem;" id="toggleSideBtn" onclick="toggleSidePanel()">📋 隱藏右側必看清單</button>
         <button class="btn" style="padding:4px 10px; font-size:0.78rem;" onclick="resetSeenOnly()">🔄 重置已看進度（保留錯題本）</button>
       </div>
     </div>
-    <div class="exam-scope-bar">
-      <button class="scope-btn active" data-scope="all" onclick="setProgressScope('all')">📚 全學期 (665)</button>
-      <button class="scope-btn" data-scope="1" onclick="setProgressScope('1')">1️⃣ 一段・四大組織 (87)</button>
-      <button class="scope-btn" data-scope="2" onclick="setProgressScope('2')">2️⃣ 二段・神循免消 (315)</button>
-      <button class="scope-btn" data-scope="3" onclick="setProgressScope('3')">3️⃣ 三段・皮呼生泌內 (263)</button>
+
+    <div class="source-scope-bar">
+      <div class="source-group">
+        <button class="src-btn active" data-src="all" onclick="setSourceScope('all')">📚 全部圖譜 (1,066)</button>
+        <button class="src-btn" data-src="anki" onclick="setSourceScope('anki')">🎴 跑台切片 Anki (665)</button>
+        <button class="src-btn" data-src="handout" onclick="setSourceScope('handout')">📖 講義原圖 (401)</button>
+      </div>
+      <div class="scope-actions">
+        <button class="btn" style="padding:4px 10px; font-size:0.77rem;" onclick="selectAllUnits()">✅ 全選 16 單元</button>
+        <button class="btn" style="padding:4px 10px; font-size:0.77rem;" onclick="clearAllUnits()">⬜ 清空重選</button>
+        <button class="btn btn-primary" style="padding:4px 10px; font-size:0.77rem;" onclick="applyScopeAndStart()">⚡ 依勾選開始速看</button>
+      </div>
     </div>
+
     <div class="prog-track"><div class="prog-fill" id="seenProgressBar"></div></div>
-    <div class="sys-chips" id="sysProgressChips"></div>
+    <div style="font-size:0.76rem; color:var(--muted); margin-top:4px;">💡 點擊下方任一單元標籤即可自由勾選／取消，自訂這次考試範圍（會自動記住你的勾選）：</div>
+    <div class="unit-check-grid" id="sysProgressChips"></div>
   </div>
 
   <div class="workspace-layout" id="workspaceLayout">
     <div class="card" style="margin-bottom:0;">
       <div class="controls-bar">
         <select id="modeSelect" onchange="startQuiz()">
-          <optgroup label="⚡ 快速清單與混考">
-            <option value="tour_unseen">⚡ 全學期 665 片速看（未看優先）</option>
-            <option value="exam1_all">1️⃣ 一段全範圍速刷 (87片)</option>
-            <option value="exam2_all">2️⃣ 二段全範圍速刷 (315片)</option>
-            <option value="exam3_all">3️⃣ 三段全範圍速刷 (263片)</option>
-            <option value="must_s">🔥 三段「老師必考鐵盤」(70片)</option>
-            <option value="must_all">⚡ 三段「必考＋高頻輪換」(115片)</option>
-            <option value="wrong">🚨 只刷錯題本（全學期紀錄）</option>
-            <option value="mock25">⏱️ 三段 25 題模擬跑台 (4+4+4+5+4+4)</option>
-            <option value="all">🎲 全學期 665 片大亂鬥隨機混考</option>
+          <optgroup label="⚡ 依上方勾選範圍自由刷題">
+            <option value="scope_unseen">⚡ 已勾選範圍速看（未看優先）</option>
+            <option value="scope_random">🎲 已勾選範圍隨機混考</option>
+            <option value="scope_mock25">⏱️ 已勾選範圍 25 題模擬跑台（計時）</option>
+            <option value="wrong">🚨 只刷錯題本（完整保留紀錄）</option>
+            <option value="must_s">🔥 考訊「必考鐵盤」(70片)</option>
+            <option value="must_all">⚡ 考訊「必考＋高頻輪換」(115片)</option>
           </optgroup>
-          <optgroup label="1️⃣ 一段｜基礎四大組織 (87片)">
-            <option value="epi">上皮組織 (17片)</option>
-            <option value="cnt">結締組織與血球 (20片)</option>
-            <option value="mus">肌肉組織 (17片)</option>
-            <option value="bone">軟骨與硬骨 (33片)</option>
-          </optgroup>
-          <optgroup label="2️⃣ 二段｜神經・循環免疫・消化 (315片)">
-            <option value="nerve">神經系統 (47片)</option>
-            <option value="ci">循環與免疫系統 (85片)</option>
-            <option value="oral">口腔與唾液腺 (58片)</option>
-            <option value="gi">消化道：食道／胃／小腸 (84片)</option>
-            <option value="lgp">大腸與肝膽胰 (41片)</option>
-          </optgroup>
-          <optgroup label="3️⃣ 三段｜皮膚・呼吸・生殖・泌尿・內分泌 (263片 ✅目視審核)">
-            <option value="skin">皮膚系統 (49片)</option>
-            <option value="resp">呼吸系統 (52片)</option>
-            <option value="male">男性生殖系統 (49片)</option>
-            <option value="female">女性生殖系統 (47片)</option>
-            <option value="urinary">泌尿系統 (30片)</option>
-            <option value="endo">內分泌系統 (36片)</option>
+          <optgroup label="📚 直接單刷單一單元（受上方來源切換控制）">
+            <option value="intro">00 課程規範與顯微鏡 (講義 7)</option>
+            <option value="epi">01 上皮組織 (跑台 17＋講義 12)</option>
+            <option value="cnt">02 結締組織與血球 (跑台 20＋講義 27)</option>
+            <option value="mus">03 肌肉組織 (跑台 17＋講義 25)</option>
+            <option value="bone">04 軟骨與硬骨 (跑台 33＋講義 22)</option>
+            <option value="nerve">05 神經系統 (跑台 47＋講義 38)</option>
+            <option value="ci">06 循環與免疫系統 (跑台 85＋講義 45)</option>
+            <option value="oral">07 口腔與唾液腺 (跑台 58＋講義 20)</option>
+            <option value="gi">08 消化道：食道／胃／小腸 (跑台 84＋講義 27)</option>
+            <option value="lgp">09 大腸與肝膽胰 (跑台 41＋講義 26)</option>
+            <option value="skin">10 皮膚系統 (跑台 49＋講義 21)</option>
+            <option value="resp">11 呼吸系統 (跑台 52＋講義 31)</option>
+            <option value="male">12 男性生殖系統 (跑台 49＋講義 23)</option>
+            <option value="female">13 女性生殖系統 (跑台 47＋講義 33)</option>
+            <option value="urinary">14 泌尿系統 (跑台 30＋講義 27)</option>
+            <option value="endo">15 內分泌系統 (跑台 36＋講義 17)</option>
           </optgroup>
         </select>
 
@@ -549,8 +598,8 @@ body.light .exam-pill { color: #4338ca; }
       </div>
 
       <div class="stats-strip">
-        <span class="pill" id="qProgress">第 1 / 665 片</span>
-        <span class="pill good" id="qSeenPill">已看 0 / 665</span>
+        <span class="pill" id="qProgress">第 1 / 1066 張</span>
+        <span class="pill good" id="qSeenPill">已看 0 / 1066</span>
         <span class="pill bad" id="qWrongCount">錯題本 0 題</span>
         <span class="pill" id="qCorrect" style="display:none;">本輪答對 0</span>
         <span class="pill warn" id="qHalf" style="display:none;">半對 0</span>
@@ -559,8 +608,8 @@ body.light .exam-pill { color: #4338ca; }
 
       <div id="quizEmptyMsg" style="display:none; padding:30px; text-align:center;">
         <h3 id="emptyTitle">🎉 太棒了！這個清單已經全部看完了！</h3>
-        <p id="emptySub" style="color:var(--muted); margin:8px 0 14px;">你可以切換其他段考單元，或去「🔎 跨系統搜尋 (665)」直接查任何構造。</p>
-        <button class="btn btn-primary" onclick="document.getElementById('modeSelect').value='all'; startQuiz();">🎲 全學期 665 片隨機混考</button>
+        <p id="emptySub" style="color:var(--muted); margin:8px 0 14px;">你可以勾選其他單元，或去「🔎 跨系統搜尋 (1066)」直接查任何構造。</p>
+        <button class="btn btn-primary" onclick="selectAllUnits();">✅ 全選 16 單元開始速看</button>
       </div>
 
       <div id="quizMain" class="quiz-grid">
@@ -576,21 +625,21 @@ body.light .exam-pill { color: #4338ca; }
             </div>
           </div>
           <div class="img-stage" id="imgStage" onclick="openModal(document.getElementById('quizImg').src)">
-            <img id="quizImg" src="" alt="組織學切片" onerror="handleImgError(this)">
+            <img id="quizImg" src="" alt="組織學圖譜" onerror="handleImgError(this)">
             <div id="quizImgErr" class="img-error" style="display:none;">
               ⚠️ 找不到圖片 <code id="missingPath"></code><br>
-              請執行 <code>sync_all_images.ps1</code> 並確認 <code>images/</code> 資料夾已上傳至 GitHub。
+              跑台切片請執行 <code>sync_all_images.ps1</code>；講義原圖請確認已把 2 包講義圖解壓進 <code>images/</code> 並上傳至 GitHub。
             </div>
           </div>
           <div class="nav-primary-row">
-            <button class="btn" onclick="prevCard()">⬅️ 上一片</button>
-            <button class="btn btn-primary" onclick="markSeenAndNext()">看懂了，下一片 ➡️</button>
+            <button class="btn" onclick="prevCard()">⬅️ 上一張</button>
+            <button class="btn btn-primary" onclick="markSeenAndNext()">看懂了，下一張 ➡️</button>
           </div>
           <div class="nav-secondary-row">
             <button class="btn" id="seenToggleBtn" onclick="toggleSeenManual()">⬜ 標記已看過</button>
             <button class="btn btn-red" id="bookmarkBtn" onclick="toggleWrongManual()">⭐ 加入錯題本</button>
           </div>
-          <div class="kbd-hint">快捷鍵：<kbd>→</kbd> 看懂了下一片 · <kbd>←</kbd> 上一片 · <kbd>Space</kbd> 翻牌 · <kbd>S</kbd> 收入錯題本</div>
+          <div class="kbd-hint">快捷鍵：<kbd>→</kbd> 看懂了下一張 · <kbd>←</kbd> 上一張 · <kbd>Space</kbd> 翻牌 · <kbd>S</kbd> 收入錯題本</div>
         </div>
 
         <div>
@@ -606,8 +655,8 @@ body.light .exam-pill { color: #4338ca; }
           </div>
 
           <div id="hintButtons" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
-            <button class="btn" onclick="showHint(0)">💡 Step 1（器官定位）</button>
-            <button class="btn" onclick="showHint(1)">🔍 Step 2（特徵設計）</button>
+            <button class="btn" onclick="showHint(0)">💡 Step 1（定位與來源）</button>
+            <button class="btn" onclick="showHint(1)">🔍 Step 2（特徵判讀）</button>
             <button class="btn" onclick="revealAnswer()">👁️ 直接看詳解</button>
           </div>
 
@@ -619,7 +668,7 @@ body.light .exam-pill { color: #4338ca; }
 
     <aside class="side-panel" id="sidePanel">
       <div class="side-head">
-        <h3>🔥 三段考前必看榜 (42)</h3>
+        <h3>🔥 考前必看榜 (42)</h3>
         <button class="mini-pill" onclick="switchTab('mustknow')">展開全頁 ↗</button>
       </div>
       <div class="side-filters" id="sideFilters">
@@ -641,8 +690,8 @@ body.light .exam-pill { color: #4338ca; }
   <div class="card">
     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
       <div>
-        <h2>🔥 三段必考｜考前必看懂 42 大核心清單（含中英文＋真實切片）</h2>
-        <p style="color:var(--muted); font-size:0.88rem;">依據《組織實第三次.pdf》歷屆 9 份考訊頻率＋M113 真題輪換規律＋6 單元講義 Summary 精選。</p>
+        <h2>🔥 考前必看懂 42 大核心清單（含中英文＋真實切片）</h2>
+        <p style="color:var(--muted); font-size:0.88rem;">依據《組織實第三次.pdf》歷屆 9 份考訊頻率＋M113 真題輪換規律＋講義 Summary 精選。</p>
       </div>
       <div class="controls-bar" style="margin:0;">
         <select id="mkFullSys" onchange="renderMustFull()">
@@ -654,7 +703,7 @@ body.light .exam-pill { color: #4338ca; }
           <option value="urinary">泌尿系統 (6)</option>
           <option value="endo">內分泌系統 (7)</option>
         </select>
-        <button class="btn btn-primary" onclick="document.getElementById('modeSelect').value='must_s'; switchTab('quiz'); startQuiz();">⚡ 去刷 70 片老師必考玻片</button>
+        <button class="btn btn-primary" onclick="document.getElementById('modeSelect').value='must_s'; switchTab('quiz'); startQuiz();">⚡ 去刷 70 片考訊必考玻片</button>
       </div>
     </div>
     <div id="mkFullGrid" class="mk-full-grid"></div>
@@ -779,6 +828,8 @@ body.light .exam-pill { color: #4338ca; }
     </div>
   </div>
 </div>
+
+
 
 
 
@@ -922,43 +973,40 @@ body.light .exam-pill { color: #4338ca; }
 
 
 
-<!-- ==================== VIEW 6: CROSS-SYSTEM SEARCH & BROWSE ALL 665 ==================== -->
+
+
+<!-- ==================== VIEW 6: CROSS-SYSTEM SEARCH & BROWSE ALL 1066 ==================== -->
 <div id="view-browse" class="view">
   <div class="card">
     <div style="margin-bottom:10px;">
-      <h2>🔎 全學期 665 片跨系統圖譜搜尋</h2>
-      <p style="color:var(--muted); font-size:0.86rem;">輸入任何構造中英文（如 <code>Goblet cell</code>、<code>Lamina propria</code>、<code>Lymphatic nodule</code>、<code>平滑肌</code>、<code>小葉</code>），立刻橫跨一段・二段・三段全部對照！</p>
+      <h2>🔎 全學期 1,066 張跨系統圖譜搜尋（665 跑台＋401 講義）</h2>
+      <p style="color:var(--muted); font-size:0.86rem;">輸入任何構造中英文（如 <code>Goblet cell</code>、<code>Purkinje</code>、<code>Brunner</code>、<code>Intercalated disc</code>、<code>顯微鏡</code>），橫跨 16 個單元＋跑台與講義全部對照！</p>
     </div>
     <div class="controls-bar">
-      <select id="browseExam" onchange="renderBrowse()">
-        <option value="all">全部三段 (665片)</option>
-        <option value="1">1️⃣ 一段基礎 (87片)</option>
-        <option value="2">2️⃣ 二段神循免消 (315片)</option>
-        <option value="3">3️⃣ 三段皮呼生泌內 (263片)</option>
+      <select id="browseSource" onchange="renderBrowse()">
+        <option value="all">📚 全部來源 (1,066張)</option>
+        <option value="anki">🎴 跑台切片 Anki (665片)</option>
+        <option value="handout">📖 講義原圖 (401張)</option>
       </select>
       <select id="browseSys" onchange="renderBrowse()">
-        <option value="all">全部 15 個單元</option>
-        <optgroup label="1️⃣ 一段 (87片)">
-          <option value="epi">上皮組織 (17)</option>
-          <option value="cnt">結締組織與血球 (20)</option>
-          <option value="mus">肌肉組織 (17)</option>
-          <option value="bone">軟骨與硬骨 (33)</option>
-        </optgroup>
-        <optgroup label="2️⃣ 二段 (315片)">
-          <option value="nerve">神經系統 (47)</option>
-          <option value="ci">循環與免疫系統 (85)</option>
-          <option value="oral">口腔與唾液腺 (58)</option>
-          <option value="gi">消化道：食道胃小腸 (84)</option>
-          <option value="lgp">大腸與肝膽胰 (41)</option>
-        </optgroup>
-        <optgroup label="3️⃣ 三段 (263片)">
-          <option value="skin">皮膚系統 (49)</option>
-          <option value="resp">呼吸系統 (52)</option>
-          <option value="male">男性生殖 (49)</option>
-          <option value="female">女性生殖 (47)</option>
-          <option value="urinary">泌尿系統 (30)</option>
-          <option value="endo">內分泌系統 (36)</option>
-        </optgroup>
+        <option value="all">全部 16 個單元</option>
+        <option value="selected">☑️ 套用首頁已勾選單元</option>
+        <option value="intro">00 課程規範與顯微鏡 (7)</option>
+        <option value="epi">01 上皮組織 (29)</option>
+        <option value="cnt">02 結締組織與血球 (47)</option>
+        <option value="mus">03 肌肉組織 (42)</option>
+        <option value="bone">04 軟骨與硬骨 (55)</option>
+        <option value="nerve">05 神經系統 (85)</option>
+        <option value="ci">06 循環與免疫系統 (130)</option>
+        <option value="oral">07 口腔與唾液腺 (78)</option>
+        <option value="gi">08 消化道：食道胃小腸 (111)</option>
+        <option value="lgp">09 大腸與肝膽胰 (67)</option>
+        <option value="skin">10 皮膚系統 (70)</option>
+        <option value="resp">11 呼吸系統 (83)</option>
+        <option value="male">12 男性生殖 (72)</option>
+        <option value="female">13 女性生殖 (80)</option>
+        <option value="urinary">14 泌尿系統 (57)</option>
+        <option value="endo">15 內分泌系統 (53)</option>
       </select>
       <select id="browseFilter" onchange="renderBrowse()">
         <option value="all">全部狀態</option>
@@ -967,8 +1015,8 @@ body.light .exam-pill { color: #4338ca; }
         <option value="unseen">⬜ 只看還沒看過</option>
         <option value="seen">✅ 只看已經看過</option>
       </select>
-      <input type="text" id="browseSearch" placeholder="跨系統搜尋中英文（如 Goblet、Purkinje、Lymphatic、軟骨）" oninput="renderBrowse()" style="flex:1; min-width:220px;">
-      <span class="pill" id="browseCount">顯示 665 / 665 片</span>
+      <input type="text" id="browseSearch" placeholder="跨系統搜尋中英文（如 Goblet、Purkinje、Lymphatic、軟骨、顯微鏡）" oninput="renderBrowse()" style="flex:1; min-width:220px;">
+      <span class="pill" id="browseCount">顯示 1066 / 1066 張</span>
     </div>
     <div id="galleryGrid" class="gallery-grid"></div>
   </div>
@@ -978,7 +1026,7 @@ body.light .exam-pill { color: #4338ca; }
 <div id="view-sync" class="view">
   <div class="card">
     <h2>🚨 錯題本與已看紀錄管理（完整保留你先前的紀錄）</h2>
-    <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">凡是答錯、半對或手動標記的題目都在這裡；同時也會同步保存你的「已看過 263 片」進度。</p>
+    <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">凡是答錯、半對或手動標記的題目都在這裡；同時也會同步保存你的「全圖譜已看過」進度。</p>
     <div class="controls-bar">
       <button class="btn btn-primary" onclick="document.getElementById('modeSelect').value='wrong'; switchTab('quiz'); startQuiz();">🔥 立刻開始只刷錯題本</button>
       <button class="btn" onclick="resetSeenOnly()">🔄 只重置已看過進度</button>
@@ -989,7 +1037,7 @@ body.light .exam-pill { color: #4338ca; }
 
   <div class="card">
     <h2>🔄 跨裝置同步（電腦 ↔ 手機 3 秒搬運錯題＋已看進度）</h2>
-    <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">換裝置時按「產生並複製進度碼」，貼到另一台裝置按「匯入」即可把錯題本和 263 片已看進度一起帶過去！</p>
+    <p style="color:var(--muted); font-size:0.9rem; margin:6px 0 12px;">換裝置時按「產生並複製進度碼」，貼到另一台裝置按「匯入」即可把錯題本和 所有已看進度一起帶過去！</p>
     <div class="controls-bar">
       <button class="btn btn-primary" onclick="exportSyncCode()">📤 產生並複製進度碼</button>
       <button class="btn btn-green" onclick="importSyncCode()">📥 匯入下方進度碼</button>
@@ -1002,6 +1050,8 @@ body.light .exam-pill { color: #4338ca; }
 
 
 
+
+
 <!-- ZOOM MODAL -->
 <div class="modal" id="imgModal" onclick="closeModal()">
   <button class="modal-close" onclick="closeModal()">✕</button>
@@ -1010,15 +1060,17 @@ body.light .exam-pill { color: #4338ca; }
 <div class="toast" id="toast"></div>
 
 <!-- MODULAR DATA FILES -->
-<script src="data/exam1.js?v=665"></script>
-<script src="data/exam2.js?v=665"></script>
-<script src="data/exam3.js?v=665"></script>
-<script src="data/m113_pdf.js?v=665"></script>
+<script src="data/anki_part1.js"></script>
+<script src="data/anki_part2.js"></script>
+<script src="data/anki_part3.js"></script>
+<script src="data/handouts.js"></script>
+<script src="data/m113_pdf.js"></script>
 <script>
 const CARDS = []
-  .concat(window.EXAM1_CARDS || [])
-  .concat(window.EXAM2_CARDS || [])
-  .concat(window.EXAM3_CARDS || []);
+  .concat(window.ANKI_PART1_CARDS || [])
+  .concat(window.ANKI_PART2_CARDS || [])
+  .concat(window.ANKI_PART3_CARDS || [])
+  .concat(window.HANDOUT_CARDS || []);
 const PK_GROUPS = window.PK_GROUPS || [];
 const MUST_KNOW = window.MUST_KNOW || [];
 const M113_DATA = window.M113_DATA || [];
@@ -1026,28 +1078,107 @@ const CLASSMATE_PAGES = window.CLASSMATE_PAGES || [];
 const PAST_STATS = window.PAST_STATS || [];
 
 const SYS_META = [
-  { key: 'epi',     exam: 1, label: '上皮組織' },
-  { key: 'cnt',     exam: 1, label: '結締/血球' },
-  { key: 'mus',     exam: 1, label: '肌肉組織' },
-  { key: 'bone',    exam: 1, label: '軟骨/硬骨' },
-  { key: 'nerve',   exam: 2, label: '神經系統' },
-  { key: 'ci',      exam: 2, label: '循環/免疫' },
-  { key: 'oral',    exam: 2, label: '口腔/唾液腺' },
-  { key: 'gi',      exam: 2, label: '食道胃小腸' },
-  { key: 'lgp',     exam: 2, label: '大腸肝膽胰' },
-  { key: 'skin',    exam: 3, label: '皮膚' },
-  { key: 'resp',    exam: 3, label: '呼吸' },
-  { key: 'male',    exam: 3, label: '男生殖' },
-  { key: 'female',  exam: 3, label: '女生殖' },
-  { key: 'urinary', exam: 3, label: '泌尿' },
-  { key: 'endo',    exam: 3, label: '內分泌' },
+  { key: 'intro',   label: '導論/顯微鏡' },
+  { key: 'epi',     label: '上皮組織' },
+  { key: 'cnt',     label: '結締/血球' },
+  { key: 'mus',     label: '肌肉組織' },
+  { key: 'bone',    label: '軟骨/硬骨' },
+  { key: 'nerve',   label: '神經系統' },
+  { key: 'ci',      label: '循環/免疫' },
+  { key: 'oral',    label: '口腔/唾液腺' },
+  { key: 'gi',      label: '食道胃小腸' },
+  { key: 'lgp',     label: '大腸肝膽胰' },
+  { key: 'skin',    label: '皮膚' },
+  { key: 'resp',    label: '呼吸' },
+  { key: 'male',    label: '男生殖' },
+  { key: 'female',  label: '女生殖' },
+  { key: 'urinary', label: '泌尿' },
+  { key: 'endo',    label: '內分泌' },
 ];
-let progressScope = 'all';
+const ALL_SYS_KEYS = SYS_META.map(m => m.key);
+const SCOPE_KEY = 'kmu_histo_custom_scope_v1';
 
-function setProgressScope(sc) {
-  progressScope = sc;
-  document.querySelectorAll('.scope-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === sc));
+let sourceScope = 'all'; // 'all' | 'anki' | 'handout'
+let selectedUnits = ALL_SYS_KEYS.slice();
+
+try {
+  const scSaved = JSON.parse(localStorage.getItem(SCOPE_KEY) || 'null');
+  if (scSaved && typeof scSaved === 'object') {
+    if (['all', 'anki', 'handout'].includes(scSaved.sourceScope)) sourceScope = scSaved.sourceScope;
+    if (Array.isArray(scSaved.selectedUnits)) {
+      const valid = scSaved.selectedUnits.filter(k => ALL_SYS_KEYS.includes(k));
+      selectedUnits = valid;
+    }
+  }
+} catch(e) {}
+
+function saveScope() {
+  try {
+    localStorage.setItem(SCOPE_KEY, JSON.stringify({ sourceScope, selectedUnits }));
+  } catch(e) {}
+}
+
+function getScopedCards() {
+  const unitSet = new Set(selectedUnits);
+  return CARDS.filter(c => {
+    if (!unitSet.has(c.sys)) return false;
+    if (sourceScope === 'anki' && c.source !== 'anki') return false;
+    if (sourceScope === 'handout' && c.source !== 'handout') return false;
+    return true;
+  });
+}
+
+function setSourceScope(sc) {
+  sourceScope = sc;
+  document.querySelectorAll('.src-btn').forEach(b => b.classList.toggle('active', b.dataset.src === sc));
+  saveScope();
   renderProgressBanner();
+  const mode = document.getElementById('modeSelect').value;
+  if (mode === 'scope_unseen' || mode === 'scope_random' || mode === 'scope_mock25' || ALL_SYS_KEYS.includes(mode)) {
+    startQuiz();
+  }
+}
+
+function toggleUnitSelect(sysKey) {
+  if (selectedUnits.includes(sysKey)) {
+    selectedUnits = selectedUnits.filter(k => k !== sysKey);
+  } else {
+    selectedUnits = ALL_SYS_KEYS.filter(k => selectedUnits.includes(k) || k === sysKey);
+  }
+  saveScope();
+  renderProgressBanner();
+  const mode = document.getElementById('modeSelect').value;
+  if (mode === 'scope_unseen' || mode === 'scope_random' || mode === 'scope_mock25') {
+    startQuiz();
+  }
+}
+
+function selectAllUnits() {
+  selectedUnits = ALL_SYS_KEYS.slice();
+  saveScope();
+  renderProgressBanner();
+  document.getElementById('modeSelect').value = 'scope_unseen';
+  startQuiz();
+  showToast('✅ 已全選 16 個單元');
+}
+
+function clearAllUnits() {
+  selectedUnits = [];
+  saveScope();
+  renderProgressBanner();
+  document.getElementById('modeSelect').value = 'scope_unseen';
+  startQuiz();
+  showToast('⬜ 已清空勾選，請點選你想複習的單元');
+}
+
+function applyScopeAndStart() {
+  if (!selectedUnits.length) {
+    showToast('⚠️ 請至少勾選 1 個單元');
+    return;
+  }
+  document.getElementById('modeSelect').value = 'scope_unseen';
+  startQuiz();
+  showToast(`⚡ 已載入 ${selectedUnits.length} 個單元（共 ${getScopedCards().length} 張）`);
 }
 
 function imgFallback(imgEl, origSrc) {
@@ -1131,24 +1262,30 @@ function shuffle(arr) {
 
 function renderProgressBanner() {
   const seenSet = new Set(state.seenIds);
-  const scopedCards = progressScope === 'all' ? CARDS : CARDS.filter(c => String(c.exam) === progressScope);
-  const total = scopedCards.length || 1;
+  const scopedCards = getScopedCards();
+  const total = scopedCards.length;
   const seenCount = scopedCards.filter(c => seenSet.has(c.id)).length;
-  const pct = Math.round((seenCount / total) * 100);
-  const scopeLabel = progressScope === 'all' ? '全學期 665 片' : `第 ${progressScope} 段 (${total} 片)`;
-  document.getElementById('seenProgressText').textContent = `📊 ${scopeLabel} 速看進度：已看過 ${seenCount} / ${total} 片 (${pct}%)`;
+  const pct = total ? Math.round((seenCount / total) * 100) : 0;
+  const srcName = sourceScope === 'anki' ? 'Anki 跑台切片' : sourceScope === 'handout' ? '講義原圖' : '全部圖譜';
+  document.getElementById('seenProgressText').textContent =
+    `📊 已勾選 ${selectedUnits.length}/${ALL_SYS_KEYS.length} 單元（${srcName}）：已看過 ${seenCount} / ${total} 張 (${pct}%)`;
   document.getElementById('seenProgressBar').style.width = pct + '%';
 
-  const visibleSys = progressScope === 'all' ? SYS_META : SYS_META.filter(m => String(m.exam) === progressScope);
-  document.getElementById('sysProgressChips').innerHTML = visibleSys.map(m => {
-    const sub = CARDS.filter(c => c.sys === m.key);
+  const unitSet = new Set(selectedUnits);
+  document.getElementById('sysProgressChips').innerHTML = SYS_META.map(m => {
+    const sub = CARDS.filter(c => c.sys === m.key && (sourceScope === 'all' || c.source === sourceScope));
     const done = sub.filter(c => seenSet.has(c.id)).length;
+    const isChecked = unitSet.has(m.key);
     const isDone = sub.length > 0 && done === sub.length;
-    return `<button class="sys-chip ${isDone ? 'done' : ''}" onclick="jumpToSys('${m.key}')">${isDone ? '✅ ' : ''}${m.label} ${done}/${sub.length}</button>`;
+    const mark = isChecked ? (isDone ? '✅' : '☑️') : '⬜';
+    return `<button type="button" class="unit-chip ${isChecked ? 'checked' : ''} ${isDone ? 'done' : ''}" onclick="toggleUnitSelect('${m.key}')" title="點此勾選／取消 ${m.label}">${mark} ${m.label} <span class="u-cnt">${done}/${sub.length}</span></button>`;
   }).join('');
 }
 
 function jumpToSys(sys) {
+  selectedUnits = [sys];
+  saveScope();
+  renderProgressBanner();
   document.getElementById('modeSelect').value = sys;
   startQuiz();
 }
@@ -1175,42 +1312,37 @@ function startQuiz() {
   timerEl.style.display = 'none';
   const seenSet = new Set(state.seenIds);
 
-  if (mode === 'tour_unseen') {
-    const unseen = CARDS.filter(c => !seenSet.has(c.id));
-    deck = unseen.length ? unseen : CARDS.slice();
-  } else if (mode === 'exam1_all' || mode === 'exam2_all' || mode === 'exam3_all') {
-    const exNum = Number(mode[4]);
-    const sub = CARDS.filter(c => c.exam === exNum);
-    const unseen = sub.filter(c => !seenSet.has(c.id));
-    deck = unseen.length ? unseen.concat(sub.filter(c => seenSet.has(c.id))) : sub.slice();
+  if (mode === 'scope_unseen') {
+    const scoped = getScopedCards();
+    const unseen = scoped.filter(c => !seenSet.has(c.id));
+    deck = unseen.length ? unseen : scoped.slice();
+  } else if (mode === 'scope_random') {
+    deck = shuffle(getScopedCards());
+  } else if (mode === 'scope_mock25') {
+    const scoped = getScopedCards();
+    const pickN = Math.min(25, scoped.length);
+    deck = shuffle(scoped).slice(0, pickN);
+    if (deck.length) {
+      timerSec = 0;
+      timerEl.style.display = 'inline-block';
+      timerEl.textContent = '⏱️ 00:00';
+      timerInterval = setInterval(() => {
+        timerSec++;
+        const m = String(Math.floor(timerSec/60)).padStart(2,'0');
+        const s = String(timerSec%60).padStart(2,'0');
+        timerEl.textContent = `⏱️ ${m}:${s}`;
+      }, 1000);
+    }
   } else if (mode === 'must_s') {
     const sub = CARDS.filter(c => c.examTier === 'S');
     deck = sub.filter(c => !seenSet.has(c.id)).concat(sub.filter(c => seenSet.has(c.id)));
   } else if (mode === 'must_all') {
     const sub = CARDS.filter(c => c.examTier === 'S' || c.examTier === 'A');
     deck = sub.filter(c => !seenSet.has(c.id)).concat(sub.filter(c => seenSet.has(c.id)));
-  } else if (mode === 'mock25') {
-    const quotas = { skin:4, resp:4, male:4, female:5, urinary:4, endo:4 };
-    let picked = [];
-    for (const [sys, q] of Object.entries(quotas)) {
-      picked = picked.concat(shuffle(CARDS.filter(c => c.sys === sys)).slice(0, q));
-    }
-    deck = shuffle(picked);
-    timerSec = 0;
-    timerEl.style.display = 'inline-block';
-    timerEl.textContent = '⏱️ 00:00';
-    timerInterval = setInterval(() => {
-      timerSec++;
-      const m = String(Math.floor(timerSec/60)).padStart(2,'0');
-      const s = String(timerSec%60).padStart(2,'0');
-      timerEl.textContent = `⏱️ ${m}:${s}`;
-    }, 1000);
-  } else if (mode === 'all') {
-    deck = shuffle(CARDS);
   } else if (mode === 'wrong') {
     deck = CARDS.filter(c => state.wrongIds.includes(c.id));
   } else {
-    const sub = CARDS.filter(c => c.sys === mode);
+    const sub = CARDS.filter(c => c.sys === mode && (sourceScope === 'all' || c.source === sourceScope));
     deck = sub.filter(c => !seenSet.has(c.id)).concat(sub.filter(c => seenSet.has(c.id)));
   }
 
@@ -1270,13 +1402,16 @@ function renderCard() {
     const mode = document.getElementById('modeSelect').value;
     if (mode === 'wrong') {
       document.getElementById('emptyTitle').textContent = '🎉 目前錯題本是空的！';
-      document.getElementById('emptySub').textContent = '沒有待複習的錯題，可以切回「全部 263 片速看一遍」或「老師必考鐵盤」。';
+      document.getElementById('emptySub').textContent = '沒有待複習的錯題，可以切回「已勾選範圍速看」繼續複習。';
     } else if (!CARDS.length) {
       document.getElementById('emptyTitle').textContent = '⚠️ 找不到 data/ 題庫資料夾！';
-      document.getElementById('emptySub').textContent = '請確認 data/exam1.js、exam2.js、exam3.js、m113_pdf.js 已與 index.html 放在同一個資料夾並上傳至 GitHub。';
+      document.getElementById('emptySub').textContent = '請確認 data/anki_part1.js、anki_part2.js、anki_part3.js、handouts.js、m113_pdf.js 已與 index.html 放在同一個資料夾並上傳至 GitHub。';
+    } else if (!selectedUnits.length) {
+      document.getElementById('emptyTitle').textContent = '☑️ 尚未勾選任何單元';
+      document.getElementById('emptySub').textContent = '請在上方點選你想複習的單元標籤，或按「✅ 全選 16 單元」立刻開始！';
     } else {
-      document.getElementById('emptyTitle').textContent = '🎉 太棒了！這個清單已經全部看完了！';
-      document.getElementById('emptySub').textContent = '可以切換成「🔥 只刷老師必考鐵盤」或「🚨 只刷錯題本」做最後強化。';
+      document.getElementById('emptyTitle').textContent = 'ℹ️ 此篩選條件下沒有符合的圖片';
+      document.getElementById('emptySub').textContent = '例如「導論/顯微鏡」只有講義原圖、沒有 Anki 切片，請切換來源為「全部圖譜」或「講義原圖」。';
     }
     return;
   }
@@ -1298,13 +1433,17 @@ function renderCard() {
   if (c.examTier === 'S') {
     stage.classList.add('tier-s');
     examBadge.classList.add('tier-s');
-    examBadge.textContent = '🔥 老師必考鐵盤';
+    examBadge.textContent = '🔥 考訊必考鐵盤';
   } else if (c.examTier === 'A') {
     stage.classList.add('tier-a');
     examBadge.classList.add('tier-a');
-    examBadge.textContent = '⚡ 高頻／今年輪換';
+    examBadge.textContent = '⚡ 高頻輪換';
+  } else if (c.source === 'handout') {
+    examBadge.className = 'src-badge-handout';
+    examBadge.textContent = '📖 講義原圖';
   } else {
-    examBadge.textContent = '';
+    examBadge.className = 'src-badge-anki';
+    examBadge.textContent = '🎴 跑台切片';
   }
 
   // Seen badge
@@ -1511,7 +1650,7 @@ function renderResultBox(status, headerMsg, c) {
     <div class="result-box ${cls}">
       ${examBannerHtml}
       <div style="font-weight:700; font-size:0.86rem; color:var(--muted);">${headerMsg}</div>
-      <div class="organ-banner">🧬 第 ${c.exam} 段・${c.sysLabel} ｜ ${c.organ}</div>
+      <div class="organ-banner">${c.source === 'handout' ? '📖 講義原圖' : '🎴 跑台切片'}・${c.sysLabel} ｜ ${c.organ}</div>
       <div class="ans-zh">${c.zh}</div>
       <div class="ans-title">${c.ans}</div>
       <ul class="step-list">
@@ -1557,9 +1696,9 @@ function prevCard() {
 function askGemini(cardId) {
   const c = CARDS.find(x => x.id === cardId);
   if (!c) return;
-  const prompt = `我正在複習高醫第三次組織學實驗跑台，這張切片我有點卡關，請幫我用白話解釋怎麼一眼辨認並區分容易搞混的構造：
-- 題號：${c.id.toUpperCase()}（原檔名：${c.origFile}）
-- 所屬系統與器官：${c.sysLabel}｜${c.organ}
+  const prompt = `我正在複習高醫組織學（${c.sysLabel}｜${c.source === 'handout' ? '講義原圖' : '跑台切片'}），這張圖譜我有點卡關，請幫我用白話解釋怎麼一眼辨認並區分容易搞混的構造：
+- 編號：${c.id.toUpperCase()}（來源：${c.origFile}）
+- 系統與器官：${c.sysLabel}｜${c.organ}
 - 標準答案：${c.zh} / ${c.ans}
 - 目前推導要點：${c.steps.join(' / ')}
 我想請問：`;
@@ -1911,36 +2050,43 @@ function renderPastStats() {
   }).join('');
 }
 
-// Browse & Cross-System Search All 665 Slides
+// Browse & Cross-System Search All 1066 Cards
 function renderBrowse() {
-  const examFlt = document.getElementById('browseExam').value;
+  const srcFlt = document.getElementById('browseSource').value;
   const sys = document.getElementById('browseSys').value;
   const flt = document.getElementById('browseFilter').value;
   const kw = (document.getElementById('browseSearch').value || '').trim().toLowerCase();
   const seenSet = new Set(state.seenIds);
+  const unitSet = new Set(selectedUnits);
 
   const list = CARDS.filter(c => {
-    if (examFlt !== 'all' && String(c.exam) !== examFlt) return false;
-    if (sys !== 'all' && c.sys !== sys) return false;
+    if (srcFlt !== 'all' && c.source !== srcFlt) return false;
+    if (sys === 'selected') {
+      if (!unitSet.has(c.sys)) return false;
+    } else if (sys !== 'all' && c.sys !== sys) {
+      return false;
+    }
     if (flt === 'must_s' && c.examTier !== 'S') return false;
     if (flt === 'must_all' && c.examTier !== 'S' && c.examTier !== 'A') return false;
     if (flt === 'unseen' && seenSet.has(c.id)) return false;
     if (flt === 'seen' && !seenSet.has(c.id)) return false;
     if (kw) {
-      const hay = (c.ans + ' ' + c.zh + ' ' + c.organ + ' ' + c.sysLabel + ' ' + c.id + ' ' + (c.steps ? c.steps.join(' ') : '')).toLowerCase();
+      const hay = (c.ans + ' ' + c.zh + ' ' + c.organ + ' ' + c.sysLabel + ' ' + c.id + ' ' + (c.sourceLabel || '') + ' ' + (c.steps ? c.steps.join(' ') : '')).toLowerCase();
       if (!hay.includes(kw)) return false;
     }
     return true;
   });
 
-  document.getElementById('browseCount').textContent = `顯示 ${list.length} / ${CARDS.length} 片`;
+  document.getElementById('browseCount').textContent = `顯示 ${list.length} / ${CARDS.length} 張`;
   document.getElementById('galleryGrid').innerHTML = list.map(c => {
     const isSeen = seenSet.has(c.id);
     const tierTag = c.examTier === 'S'
-      ? '<span class="g-tag tier-s">🔥 老師必考</span>'
+      ? '<span class="g-tag tier-s">🔥 必考鐵盤</span>'
       : c.examTier === 'A'
       ? '<span class="g-tag tier-a">⚡ 高頻輪換</span>'
-      : `<span class="exam-pill">第 ${c.exam} 段</span>`;
+      : c.source === 'handout'
+      ? '<span class="src-badge-handout">📖 講義原圖</span>'
+      : '<span class="src-badge-anki">🎴 跑台切片</span>';
     return `
     <div class="g-card ${c.examTier === 'S' ? 'tier-s' : c.examTier === 'A' ? 'tier-a' : ''}">
       <div class="g-top-bar">
@@ -1950,13 +2096,13 @@ function renderBrowse() {
       <img src="${c.img}" loading="lazy" alt="${c.zh} ${c.ans}" onclick="openModal(this.src)" onerror="imgFallback(this,'${c.img}')">
       <div class="g-body">
         <div>
-          <div style="font-size:0.75rem; color:var(--accent); font-weight:700;">第 ${c.exam} 段・${c.sysLabel} · ${c.id.toUpperCase()}</div>
+          <div style="font-size:0.75rem; color:var(--accent); font-weight:700;">${c.sysLabel} · ${c.id.toUpperCase()}</div>
           <div style="font-size:0.92rem; font-weight:800; color:var(--green); margin-top:2px;">${c.zh}</div>
           <div style="font-size:0.98rem; font-weight:800; margin:1px 0 4px;">${c.ans}</div>
           <div style="font-size:0.78rem; color:var(--muted);">${c.organ}</div>
         </div>
         <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-primary" style="padding:4px 9px; font-size:0.76rem;" onclick="jumpToCard('${c.id}')">跳去這片 ↗</button>
+          <button class="btn btn-primary" style="padding:4px 9px; font-size:0.76rem;" onclick="jumpToCard('${c.id}')">跳去這張 ↗</button>
           <button class="btn btn-gemini" style="padding:4px 9px; font-size:0.76rem;" onclick="askGemini('${c.id}')">✨ 問 Gemini</button>
         </div>
       </div>
@@ -2002,7 +2148,7 @@ function removeWrong(id) {
 }
 
 function resetSeenOnly() {
-  if (!confirm('要重置「已看過 263 片」進度重新刷一遍嗎？（你的錯題本會完整保留！）')) return;
+  if (!confirm('要重置「所有圖譜已看過」進度重新刷一遍嗎？（你的錯題本會完整保留！）')) return;
   state.seenIds = [];
   saveState();
   startQuiz();
@@ -2076,10 +2222,12 @@ document.addEventListener('keydown', e => {
 });
 
 // Init
+document.querySelectorAll('.src-btn').forEach(b => b.classList.toggle('active', b.dataset.src === sourceScope));
 renderM113Progress();
 renderSideMustList();
 setStudyMode('direct');
 startQuiz();
+
 
 </script>
 </body>
